@@ -33,4 +33,49 @@ public class Server {
         }
     }
 
+    private static void handleClient(Socket clientSocket) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+                PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
+
+            String request = reader.readLine();
+
+            if (request.startsWith("LOGIN")) {
+                handleLogin(writer, request.substring(6));
+            } else if (request.startsWith("CREATE_ACCOUNT")) {
+                handleCreateAccount(writer, request.substring(15));
+            } else {
+                writer.println("Invalid request");
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void handleLogin(PrintWriter writer, String credentials) {
+        String[] parts = credentials.split(",");
+        String emailOrUsername = parts[0];
+        String password = parts[1];
+
+        if (verifyLogin(emailOrUsername, password)) {
+            writer.println("LOGIN_SUCCESS");
+        } else {
+            writer.println("LOGIN_FAILED");
+        }
+    }
+
+    private static void handleCreateAccount(PrintWriter writer, String credentials) {
+        String[] parts = credentials.split(",");
+        String email = parts[0];
+        String password = parts[1];
+        String name = parts[2];
+        String username = parts[3];
+
+        if (isValidEmail(email) && !userExists(username)) {
+            createUser(username, name, email, password);
+            writer.println("ACCOUNT_CREATED");
+        } else {
+            writer.println("INVALID_INPUT");
+        }
+    }
 }
