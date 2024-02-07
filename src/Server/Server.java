@@ -120,4 +120,40 @@ public class Server {
         }
         return false;
     }
+
+    private static void createUser(String username, String password, String email, String name) {
+        try {
+            File usersFolder = new File(USERS_FOLDER);
+            if (!usersFolder.exists()) {
+                usersFolder.mkdirs(); // Creates the 'users' directory if it doesn't exist
+            }
+
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document document = builder.newDocument();
+
+            Element root = document.createElement("user");
+            root.setAttribute("username", username);
+            root.setAttribute("password", password);
+            root.setAttribute("email", email);
+            root.setAttribute("name", name);
+
+            document.appendChild(root);
+
+            // Create the XML file using standard file I/O
+            try (OutputStream outputStream = new FileOutputStream(USERS_FOLDER + "/" + username + ".xml")) {
+                TransformerFactory transformerFactory = TransformerFactory.newInstance();
+                Transformer transformer = transformerFactory.newTransformer();
+                transformer.transform(new DOMSource(document), new StreamResult(outputStream));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static boolean userExists(String username) {
+        File file = new File(USERS_FOLDER + username + ".xml");
+        return file.exists();
+    }
 }
