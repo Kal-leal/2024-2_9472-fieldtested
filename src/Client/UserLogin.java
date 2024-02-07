@@ -34,4 +34,25 @@ public class UserLogin {
         }
     }
 
+    private static void login(PrintWriter writer, Scanner scanner) {
+        System.out.println("Enter email or username:");
+        String emailOrUsername = scanner.nextLine();
+        System.out.println("Enter password:");
+        String password = scanner.nextLine();
+
+        writer.println("LOGIN," + emailOrUsername + "," + password);
+    }
+
+    private static void createAccount(PrintWriter writer, Scanner scanner) {
+        System.out.println("Enter email:");
+        String email = scanner.nextLine();
+        System.out.println("Enter name");
+        String name = scanner.nextLine();
+        System.out.println("Enter username:");
+        String username = scanner.nextLine();
+        System.out.println("Enter password:");
+        String password = scanner.nextLine();
+
+        writer.println("CREATE_ACCOUNT," + email + "," + name + "," + password + "," + username);
+    }
 }
