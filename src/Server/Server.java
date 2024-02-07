@@ -78,4 +78,46 @@ public class Server {
             writer.println("INVALID_INPUT");
         }
     }
+
+    private static boolean verifyLogin(String emailOrUsername, String password) {
+        try {
+            if (isValidEmail(emailOrUsername)) {
+                DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+                DocumentBuilder builder = factory.newDocumentBuilder();
+
+                File[] userFiles = new File(USERS_FOLDER).listFiles();
+                if (userFiles != null) {
+                    for (File userFile : userFiles) {
+                        Document document = builder.parse(userFile);
+                        Element userElement = document.getDocumentElement();
+
+                        String storedEmail = userElement.getAttribute("email");
+                        String storedUsername = userElement.getAttribute("username");
+                        String storedPassword = userElement.getAttribute("password");
+
+                        if (storedEmail.equals(emailOrUsername) && storedPassword.equals(password)) {
+                            return true;
+                        }
+
+                        if (storedUsername.equals(emailOrUsername) && storedPassword.equals(password)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            return false;
+        }
+
+        return false;
+    }
+
+    private static boolean isValidEmail(String email) {
+        for (String allowedDomain : ALLOWED_EMAIL_DOMAINS) {
+            if (email.endsWith("@" + allowedDomain)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
