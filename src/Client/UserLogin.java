@@ -23,9 +23,9 @@ public class UserLogin {
 
     public static void main(String[] args) {
         try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-                PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
-                Scanner scanner = new Scanner(System.in)) {
+             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+             Scanner scanner = new Scanner(System.in)) {
 
             System.out.println("1. Login\n2. Create Account");
             System.out.print(":: ");
@@ -58,6 +58,7 @@ public class UserLogin {
     }
 
     private static void createAccount(PrintWriter writer, Scanner scanner) {
+        String confirmPassword;
         System.out.print("Enter email: ");
         String email = scanner.nextLine();
         System.out.print("Enter name: ");
@@ -67,6 +68,15 @@ public class UserLogin {
         System.out.print("Enter password: ");
         String password = scanner.nextLine();
 
-        writer.println("CREATE_ACCOUNT," + email + "," + name + "," + password + "," + username);
+        do {
+            System.out.print("Re-enter password: ");
+            confirmPassword = scanner.nextLine();
+
+            if (confirmPassword.equals(password)){
+                writer.println("CREATE_ACCOUNT," + email + "," + name + "," + password + "," + username);
+            } else {
+                System.out.println("Password did not match. Try again.");
+            }
+        } while (!confirmPassword.equals(password));
     }
 }
