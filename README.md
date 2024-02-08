@@ -1,6 +1,4 @@
 # WorkEase
-## Description
-
 WorkEase is an advanced Project Management Tool that empowers teams to seamlessly collaborate on planning, executing, and monitoring projects. With each team member possessing a unique login, the server's role extends to efficiently managing user accounts, including the addition, removal, or unbanning of users.
 
 The Project Management Tool is designed to provide an integrated platform for comprehensive project oversight, fostering effective communication and task management. It facilitates the creation of projects, tasks, and milestones, with robust features for progress tracking and collaboration.
@@ -30,7 +28,7 @@ The Project Management Tool is designed to provide an integrated platform for co
 * Delete
     - Removing projects or tasks when necessary
 ## Sample Interface of the Project
-![Sample_Interface](https://google.com)
+![Sample_Interface](https://i.imgur.com/JrzEli0.jpeg)
 ---
 ## Group Members
 * **Alvariño**, Lennox
