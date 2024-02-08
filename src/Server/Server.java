@@ -14,7 +14,7 @@ public class Server {
 
     private static final int PORT = 8888;
     private static final String USERS_FOLDER = "users/";
-    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "outlook.com", "slu.edu.ph" };
+    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com", "msn.com", "slu.edu.ph" };
 
     public static void main(String[] args) {
         startServer();
