@@ -13,8 +13,9 @@ import org.w3c.dom.*;
 public class Server {
 
     private static final int PORT = 8888;
-    private static final String USERS_FOLDER = "users/";
-    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com", "msn.com", "slu.edu.ph" };
+    private static final String USERS_FOLDER = "LoginInfo/";
+    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com",
+            "msn.com", "slu.edu.ph" };
 
     public static void main(String[] args) {
         startServer();
@@ -57,11 +58,8 @@ public class Server {
         String emailOrUsername = parts[0];
         String password = parts[1];
 
-        if (verifyLogin(emailOrUsername, password)) {
-            writer.println("LOGIN_SUCCESS");
-        } else {
-            writer.println("LOGIN_FAILED");
-        }
+        String loginResult = verifyLogin(emailOrUsername, password);
+        writer.println(loginResult);
     }
 
     private static void handleCreateAccount(PrintWriter writer, String credentials) {
@@ -79,37 +77,42 @@ public class Server {
         }
     }
 
-    private static boolean verifyLogin(String emailOrUsername, String password) {
+    private static String verifyLogin(String emailOrUsername, String password) {
         try {
             if (isValidEmail(emailOrUsername)) {
                 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
                 DocumentBuilder builder = factory.newDocumentBuilder();
 
-                File[] userFiles = new File(USERS_FOLDER).listFiles();
-                if (userFiles != null) {
-                    for (File userFile : userFiles) {
-                        Document document = builder.parse(userFile);
-                        Element userElement = document.getDocumentElement();
+                File usersFile = new File(USERS_FOLDER + "users.xml");
+
+                if (usersFile.exists()) {
+                    Document document = builder.parse(usersFile);
+                    NodeList userList = document.getElementsByTagName("user");
+
+                    for (int i = 0; i < userList.getLength(); i++) {
+                        Element userElement = (Element) userList.item(i);
 
                         String storedEmail = userElement.getAttribute("email");
                         String storedUsername = userElement.getAttribute("username");
                         String storedPassword = userElement.getAttribute("password");
 
-                        if (storedEmail.equals(emailOrUsername) && storedPassword.equals(password)) {
-                            return true;
-                        }
-
-                        if (storedUsername.equals(emailOrUsername) && storedPassword.equals(password)) {
-                            return true;
+                        if (storedEmail.equalsIgnoreCase(emailOrUsername)
+                                || storedUsername.equalsIgnoreCase(emailOrUsername)) {
+                            if (storedPassword.equals(password)) {
+                                return "LOGIN_SUCCESS";
+                            } else {
+                                return "LOGIN_FAILED";
+                            }
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            return false;
+            e.printStackTrace();
+            return "LOGIN_FAILED";
         }
 
-        return false;
+        return "LOGIN_FAILED";
     }
 
     private static boolean isValidEmail(String email) {
