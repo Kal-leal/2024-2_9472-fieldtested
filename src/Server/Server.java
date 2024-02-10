@@ -65,16 +65,12 @@ public class Server {
     private static void handleCreateAccount(PrintWriter writer, String credentials) {
         String[] parts = credentials.split(",");
         String email = parts[0];
-        String password = parts[1];
-        String name = parts[2];
-        String username = parts[3];
+        String name = parts[1];
+        String username = parts[2];
+        String password = parts[3];
 
-        if (isValidEmail(email) && !userExists(username)) {
-            createUser(username, name, email, password);
-            writer.println("ACCOUNT_CREATED");
-        } else {
-            writer.println("INVALID_INPUT");
-        }
+        String createAccountResult = createAccount(username, password, email, name);
+        writer.println(createAccountResult);
     }
 
     private static String verifyLogin(String emailOrUsername, String password) {
@@ -124,39 +120,45 @@ public class Server {
         return false;
     }
 
-    private static void createUser(String username, String password, String email, String name) {
+    private static String createAccount(String username, String password, String email, String name) {
         try {
-            File usersFolder = new File(USERS_FOLDER);
-            if (!usersFolder.exists()) {
-                usersFolder.mkdirs(); // Creates the 'users' directory if it doesn't exist
-            }
+            File usersFile = new File(USERS_FOLDER + "users.xml");
 
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
-            Document document = builder.newDocument();
 
-            Element root = document.createElement("user");
-            root.setAttribute("username", username);
-            root.setAttribute("password", password);
-            root.setAttribute("email", email);
-            root.setAttribute("name", name);
+            Document document;
+            Element root;
 
-            document.appendChild(root);
+            if (usersFile.exists()) {
+                document = builder.parse(usersFile);
+                root = document.getDocumentElement();
+            } else {
+                document = builder.newDocument();
+                root = document.createElement("users");
+                document.appendChild(root);
+            }
 
-            // Create the XML file using standard file I/O
-            try (OutputStream outputStream = new FileOutputStream(USERS_FOLDER + "/" + username + ".xml")) {
+            Element user = document.createElement("user");
+            user.setAttribute("email", email);
+            user.setAttribute("name", name);
+            user.setAttribute("username", username);
+            user.setAttribute("password", password);
+
+            root.appendChild(user);
+
+            // Update the XML file
+            try (OutputStream outputStream = new FileOutputStream(usersFile)) {
                 TransformerFactory transformerFactory = TransformerFactory.newInstance();
                 Transformer transformer = transformerFactory.newTransformer();
                 transformer.transform(new DOMSource(document), new StreamResult(outputStream));
             }
 
+            return "ACCOUNT_CREATED";
+
         } catch (Exception e) {
             e.printStackTrace();
+            return "INVALID_INPUT";
         }
-    }
-
-    private static boolean userExists(String username) {
-        File file = new File(USERS_FOLDER + username + ".xml");
-        return file.exists();
     }
 }

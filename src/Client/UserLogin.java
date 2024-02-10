@@ -8,10 +8,6 @@ import java.util.Scanner;
 * errors:
 * When logging in using username LOGIN_FAILED message is sent.
 *
-* todo: make it loop.
-* todo: if username or email entered does not exist, write user does not exist message.
-* todo: if username or email is already registered, write user already exists message.
-* todo: when we know how to edit xml files, make it so that all users are written in the same xml file
 * todo: serialize xml files into object files so that there is some form of encryption.
 * todo: exception handling.
 *
