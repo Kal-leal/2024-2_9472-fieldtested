@@ -22,30 +22,52 @@ public class UserLogin {
     private static final int PORT = 8888;
 
     public static void main(String[] args) {
-        try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
-             Scanner scanner = new Scanner(System.in)) {
+        Scanner scanner = new Scanner(System.in);
 
-            System.out.println("1. Login\n2. Create Account");
-            System.out.print(":: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+        while (true) {
+            try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                    PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)) {
 
-            if (choice == 1) {
-                login(writer, scanner);
-            } else if (choice == 2) {
-                createAccount(writer, scanner);
-            } else {
-                System.out.println("Invalid choice");
+                System.out.println("1. Login\n2. Create Account\n3. Exit");
+                System.out.print(":: ");
+                int choice = scanner.nextInt();
+                scanner.nextLine(); // consume newline
+
+                if (choice == 1) {
+                    login(writer, scanner);
+                } else if (choice == 2) {
+                    createAccount(writer, scanner);
+                } else if (choice == 3) {
+                    System.out.println("Exiting the program. Goodbye!");
+                    break;
+                } else {
+                    System.out.println("Invalid choice");
+                    continue; // Added to restart the loop
+                }
+
+                String response = reader.readLine();
+
+                if ("LOGIN_SUCCESS".equals(response)) {
+                    System.out.println("Login successful!");
+                    break; // Added to exit the loop on successful login
+                } else if ("LOGIN_FAILED".equals(response)) {
+                    System.out.println("Login failed. User does not exist or incorrect password.");
+                } else if ("USER_NOT_FOUND".equals(response)) {
+                    System.out.println("User does not exist.");
+                } else if ("ACCOUNT_CREATED".equals(response)) {
+                    System.out.println("Account created successfully!");
+                } else if ("INVALID_INPUT".equals(response)) {
+                    System.out.println("Invalid input. User already exists or invalid email format.");
+                } else {
+                    System.out.println("Unexpected response from server: " + response);
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-
-            String response = reader.readLine();
-            System.out.println(response);
-
-        } catch (IOException e) {
-            e.printStackTrace();
         }
+        scanner.close();
     }
 
     private static void login(PrintWriter writer, Scanner scanner) {
@@ -72,8 +94,8 @@ public class UserLogin {
             System.out.print("Re-enter password: ");
             confirmPassword = scanner.nextLine();
 
-            if (confirmPassword.equals(password)){
-                writer.println("CREATE_ACCOUNT," + email + "," + name + "," + password + "," + username);
+            if (confirmPassword.equals(password)) {
+                writer.println("CREATE_ACCOUNT," + email + "," + name + "," + username + "," + password);
             } else {
                 System.out.println("Password did not match. Try again.");
             }
