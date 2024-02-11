@@ -25,21 +25,33 @@ public class UserLogin {
                     BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                     PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)) {
 
+                int choice;
+                boolean loop = true;
                 System.out.println("1. Login\n2. Create Account\n3. Exit");
-                System.out.print(":: ");
-                int choice = scanner.nextInt();
-                scanner.nextLine(); // consume newline
 
-                if (choice == 1) {
-                    login(writer, scanner);
-                } else if (choice == 2) {
-                    createAccount(writer, scanner);
-                } else if (choice == 3) {
-                    System.out.println("Exiting the program. Goodbye!");
-                    break;
-                } else {
-                    System.out.println("Invalid choice");
-                    continue; // Added to restart the loop
+                while (loop) {
+                    System.out.print(":: ");
+                    choice = scanner.nextInt();
+                    scanner.nextLine(); // consume newline
+
+                    switch (choice) {
+                        case 1:
+                            login(writer, scanner);
+                            loop = false;
+                            break;
+
+                        case 2:
+                            createAccount(writer, scanner);
+                            loop = false;
+                            break;
+
+                        case 3:
+                            System.out.println("Exiting the program. Goodbye!");
+                            System.exit(0);
+
+                        default:
+                            System.out.println("Invalid choice.");
+                    }
                 }
 
                 String response = reader.readLine();
@@ -76,17 +88,17 @@ public class UserLogin {
     }
 
     private static void createAccount(PrintWriter writer, Scanner scanner) {
-        String confirmPassword;
+        String password, confirmPassword;
         System.out.print("Enter email: ");
         String email = scanner.nextLine();
         System.out.print("Enter name: ");
         String name = scanner.nextLine();
         System.out.print("Enter username: ");
         String username = scanner.nextLine();
-        System.out.print("Enter password: ");
-        String password = scanner.nextLine();
 
         do {
+            System.out.print("Enter password: ");
+            password = scanner.nextLine();
             System.out.print("Re-enter password: ");
             confirmPassword = scanner.nextLine();
 
