@@ -8,10 +8,6 @@ import java.util.Scanner;
 * errors:
 * When logging in using username LOGIN_FAILED message is sent.
 *
-* todo: make it loop.
-* todo: if username or email entered does not exist, write user does not exist message.
-* todo: if username or email is already registered, write user already exists message.
-* todo: when we know how to edit xml files, make it so that all users are written in the same xml file
 * todo: serialize xml files into object files so that there is some form of encryption.
 * todo: exception handling.
 *
@@ -22,30 +18,64 @@ public class UserLogin {
     private static final int PORT = 8888;
 
     public static void main(String[] args) {
-        try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
-             Scanner scanner = new Scanner(System.in)) {
+        Scanner scanner = new Scanner(System.in);
 
-            System.out.println("1. Login\n2. Create Account");
-            System.out.print(":: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+        while (true) {
+            try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                    PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)) {
 
-            if (choice == 1) {
-                login(writer, scanner);
-            } else if (choice == 2) {
-                createAccount(writer, scanner);
-            } else {
-                System.out.println("Invalid choice");
+                int choice;
+                boolean loop = true;
+                System.out.println("1. Login\n2. Create Account\n3. Exit");
+
+                while (loop) {
+                    System.out.print(":: ");
+                    choice = scanner.nextInt();
+                    scanner.nextLine(); // consume newline
+
+                    switch (choice) {
+                        case 1:
+                            login(writer, scanner);
+                            loop = false;
+                            break;
+
+                        case 2:
+                            createAccount(writer, scanner);
+                            loop = false;
+                            break;
+
+                        case 3:
+                            System.out.println("Exiting the program. Goodbye!");
+                            System.exit(0);
+
+                        default:
+                            System.out.println("Invalid choice.");
+                    }
+                }
+
+                String response = reader.readLine();
+
+                if ("LOGIN_SUCCESS".equals(response)) {
+                    System.out.println("Login successful!");
+                    break; // Added to exit the loop on successful login
+                } else if ("LOGIN_FAILED".equals(response)) {
+                    System.out.println("Login failed. User does not exist or incorrect password.");
+                } else if ("USER_NOT_FOUND".equals(response)) {
+                    System.out.println("User does not exist.");
+                } else if ("ACCOUNT_CREATED".equals(response)) {
+                    System.out.println("Account created successfully!");
+                } else if ("INVALID_INPUT".equals(response)) {
+                    System.out.println("Invalid input. User already exists or invalid email format.");
+                } else {
+                    System.out.println("Unexpected response from server: " + response);
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-
-            String response = reader.readLine();
-            System.out.println(response);
-
-        } catch (IOException e) {
-            e.printStackTrace();
         }
+        scanner.close();
     }
 
     private static boolean login(PrintWriter writer, Scanner scanner) {
@@ -65,22 +95,22 @@ public class UserLogin {
     }
 
     private static void createAccount(PrintWriter writer, Scanner scanner) {
-        String confirmPassword;
+        String password, confirmPassword;
         System.out.print("Enter email: ");
         String email = scanner.nextLine();
         System.out.print("Enter name: ");
         String name = scanner.nextLine();
         System.out.print("Enter username: ");
         String username = scanner.nextLine();
-        System.out.print("Enter password: ");
-        String password = scanner.nextLine();
 
         do {
+            System.out.print("Enter password: ");
+            password = scanner.nextLine();
             System.out.print("Re-enter password: ");
             confirmPassword = scanner.nextLine();
 
-            if (confirmPassword.equals(password)){
-                writer.println("CREATE_ACCOUNT," + email + "," + name + "," + password + "," + username);
+            if (confirmPassword.equals(password)) {
+                writer.println("CREATE_ACCOUNT," + email + "," + name + "," + username + "," + password);
             } else {
                 System.out.println("Password did not match. Try again.");
             }

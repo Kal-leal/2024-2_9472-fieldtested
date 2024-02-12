@@ -13,8 +13,9 @@ import org.w3c.dom.*;
 public class Server {
 
     private static final int PORT = 8888;
-    private static final String USERS_FOLDER = "users/";
-    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com", "msn.com", "slu.edu.ph" };
+    private static final String USERS_FOLDER = "LoginInfo/";
+    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com",
+            "msn.com", "slu.edu.ph" };
 
     public static void main(String[] args) {
         startServer();
@@ -57,59 +58,57 @@ public class Server {
         String emailOrUsername = parts[0];
         String password = parts[1];
 
-        if (verifyLogin(emailOrUsername, password)) {
-            writer.println("LOGIN_SUCCESS");
-        } else {
-            writer.println("LOGIN_FAILED");
-        }
+        String loginResult = verifyLogin(emailOrUsername, password);
+        writer.println(loginResult);
     }
 
     private static void handleCreateAccount(PrintWriter writer, String credentials) {
         String[] parts = credentials.split(",");
         String email = parts[0];
-        String password = parts[1];
-        String name = parts[2];
-        String username = parts[3];
+        String name = parts[1];
+        String username = parts[2];
+        String password = parts[3];
 
-        if (isValidEmail(email) && !userExists(username)) {
-            createUser(username, name, email, password);
-            writer.println("ACCOUNT_CREATED");
-        } else {
-            writer.println("INVALID_INPUT");
-        }
+        String createAccountResult = createAccount(username, password, email, name);
+        writer.println(createAccountResult);
     }
 
-    private static boolean verifyLogin(String emailOrUsername, String password) {
+    private static String verifyLogin(String emailOrUsername, String password) {
         try {
             if (isValidEmail(emailOrUsername)) {
                 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
                 DocumentBuilder builder = factory.newDocumentBuilder();
 
-                File[] userFiles = new File(USERS_FOLDER).listFiles();
-                if (userFiles != null) {
-                    for (File userFile : userFiles) {
-                        Document document = builder.parse(userFile);
-                        Element userElement = document.getDocumentElement();
+                File usersFile = new File(USERS_FOLDER + "users.xml");
+
+                if (usersFile.exists()) {
+                    Document document = builder.parse(usersFile);
+                    NodeList userList = document.getElementsByTagName("user");
+
+                    for (int i = 0; i < userList.getLength(); i++) {
+                        Element userElement = (Element) userList.item(i);
 
                         String storedEmail = userElement.getAttribute("email");
                         String storedUsername = userElement.getAttribute("username");
                         String storedPassword = userElement.getAttribute("password");
 
-                        if (storedEmail.equals(emailOrUsername) && storedPassword.equals(password)) {
-                            return true;
-                        }
-
-                        if (storedUsername.equals(emailOrUsername) && storedPassword.equals(password)) {
-                            return true;
+                        if (storedEmail.equalsIgnoreCase(emailOrUsername)
+                                || storedUsername.equalsIgnoreCase(emailOrUsername)) {
+                            if (storedPassword.equals(password)) {
+                                return "LOGIN_SUCCESS";
+                            } else {
+                                return "LOGIN_FAILED";
+                            }
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            return false;
+            e.printStackTrace();
+            return "LOGIN_FAILED";
         }
 
-        return false;
+        return "LOGIN_FAILED";
     }
 
     private static boolean isValidEmail(String email) {
@@ -121,39 +120,45 @@ public class Server {
         return false;
     }
 
-    private static void createUser(String username, String password, String email, String name) {
+    private static String createAccount(String username, String password, String email, String name) {
         try {
-            File usersFolder = new File(USERS_FOLDER);
-            if (!usersFolder.exists()) {
-                usersFolder.mkdirs(); // Creates the 'users' directory if it doesn't exist
-            }
+            File usersFile = new File(USERS_FOLDER + "users.xml");
 
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
-            Document document = builder.newDocument();
 
-            Element root = document.createElement("user");
-            root.setAttribute("username", username);
-            root.setAttribute("password", password);
-            root.setAttribute("email", email);
-            root.setAttribute("name", name);
+            Document document;
+            Element root;
 
-            document.appendChild(root);
+            if (usersFile.exists()) {
+                document = builder.parse(usersFile);
+                root = document.getDocumentElement();
+            } else {
+                document = builder.newDocument();
+                root = document.createElement("users");
+                document.appendChild(root);
+            }
 
-            // Create the XML file using standard file I/O
-            try (OutputStream outputStream = new FileOutputStream(USERS_FOLDER + "/" + username + ".xml")) {
+            Element user = document.createElement("user");
+            user.setAttribute("email", email);
+            user.setAttribute("name", name);
+            user.setAttribute("username", username);
+            user.setAttribute("password", password);
+
+            root.appendChild(user);
+
+            // Update the XML file
+            try (OutputStream outputStream = new FileOutputStream(usersFile)) {
                 TransformerFactory transformerFactory = TransformerFactory.newInstance();
                 Transformer transformer = transformerFactory.newTransformer();
                 transformer.transform(new DOMSource(document), new StreamResult(outputStream));
             }
 
+            return "ACCOUNT_CREATED";
+
         } catch (Exception e) {
             e.printStackTrace();
+            return "INVALID_INPUT";
         }
-    }
-
-    private static boolean userExists(String username) {
-        File file = new File(USERS_FOLDER + username + ".xml");
-        return file.exists();
     }
 }
