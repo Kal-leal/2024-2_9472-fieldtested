@@ -48,13 +48,20 @@ public class UserLogin {
         }
     }
 
-    private static void login(PrintWriter writer, Scanner scanner) {
+    private static boolean login(PrintWriter writer, Scanner scanner) {
         System.out.print("Enter email or username: ");
         String emailOrUsername = scanner.nextLine();
         System.out.print("Enter password: ");
         String password = scanner.nextLine();
 
         writer.println("LOGIN," + emailOrUsername + "," + password);
+
+        return true; 
+    }
+
+    private static void redirectToDashboard() {
+        // go to the WhatToDo class dashboard
+        WhatToDo.showDashboard();
     }
 
     private static void createAccount(PrintWriter writer, Scanner scanner) {
