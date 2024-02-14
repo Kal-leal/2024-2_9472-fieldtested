@@ -1,21 +1,26 @@
 package Server;
 
-import java.io.*;
-import java.net.ServerSocket;
-import java.net.Socket;
-import javax.xml.parsers.*;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.OutputKeys;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-import org.w3c.dom.*;
+import java.io.*;
+import java.net.ServerSocket;
+import java.net.Socket;
 
-public class Server {
+public class UserMgmtServer {
 
     private static final int PORT = 8888;
     private static final String USERS_FOLDER = "LoginInfo/";
-    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com",
-            "msn.com", "slu.edu.ph" };
+    private static final String[] ALLOWED_EMAIL_DOMAINS = {"gmail.com", "yahoo.com", "hotmail.com", "aol.com",
+            "msn.com", "slu.edu.ph"};
 
     public static void main(String[] args) {
         startServer();
@@ -36,7 +41,7 @@ public class Server {
 
     private static void handleClient(Socket clientSocket) {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-                PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
+             PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
 
             String request = reader.readLine();
 
@@ -151,6 +156,9 @@ public class Server {
             try (OutputStream outputStream = new FileOutputStream(usersFile)) {
                 TransformerFactory transformerFactory = TransformerFactory.newInstance();
                 Transformer transformer = transformerFactory.newTransformer();
+
+                // Enable indentation for proper formatting
+                transformer.setOutputProperty(OutputKeys.INDENT, "yes");
                 transformer.transform(new DOMSource(document), new StreamResult(outputStream));
             }
 
@@ -162,3 +170,6 @@ public class Server {
         }
     }
 }
+
+
+//main listener for client connections

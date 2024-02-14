@@ -1,1 +1,9 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><users><user email="test@gmail.com" name="testerunit1" password="12321" username="testerunit1"/></users>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<users>
+        
+    <user email="test@gmail.com" name="testerunit1" password="12321" username="testerunit1"/>
+        
+    <user email="testuser2@yahoo.com" name="test user the second" password="password123" username="testuser2"/>
+    
+    <user email="yes1@gmail.com" name="test user 3" password="password3" username="testuser3"/>
+</users>
