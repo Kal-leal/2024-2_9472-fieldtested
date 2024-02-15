@@ -48,7 +48,7 @@
                </font>
             </Label>
             <PasswordField fx:id="confirmPassField" layoutX="18.0" layoutY="286.0" prefHeight="26.0" prefWidth="240.0" />
-            <Label layoutX="18.0" layoutY="449.0" onMouseClicked="#login" text="Login">
+            <Label layoutX="18.0" layoutY="449.0" onMouseClicked="#login" text="Login Here" underline="true">
                <font>
                   <Font name="Torus Pro Regular" size="12.0" />
                </font>
