@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="540.0" style="-fx-background-color: EBFFEC;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="540.0" style="-fx-background-color: EBFFEC;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.EntryController">
    <left>
       <AnchorPane prefHeight="480.0" prefWidth="337.0" BorderPane.alignment="CENTER">
          <children>
@@ -37,6 +37,11 @@
                   <Font name="Torus Pro SemiBold Italic" size="15.0" />
                </font>
             </Label>
+            <Text fx:id="registerText" layoutX="18.0" layoutY="462.0" onMouseClicked="#register" strokeType="OUTSIDE" strokeWidth="0.0" text="Register">
+               <font>
+                  <Font name="Torus Pro Regular" size="12.0" />
+               </font>
+            </Text>
          </children>
       </AnchorPane>
    </left>
