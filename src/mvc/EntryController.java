@@ -8,6 +8,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
 
+import java.awt.event.ActionEvent;
+
 public class EntryController extends Application {
     private Stage stage = new Stage();
     private Scene scene;
@@ -24,9 +26,9 @@ public class EntryController extends Application {
         stage.show();
     }
 
-    public void login(MouseEvent event) throws Exception {
+    public void login(MouseEvent mouseEvent) throws Exception {
         root = FXMLLoader.load(getClass().getResource("Login.fxml"));
-        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
         stage.centerOnScreen();
@@ -35,9 +37,9 @@ public class EntryController extends Application {
         stage.show();
     }
 
-    public void register(MouseEvent event) throws Exception {
+    public void register(MouseEvent mouseEvent) throws Exception {
         root = FXMLLoader.load(getClass().getResource("Register.fxml"));
-        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
         stage.centerOnScreen();
@@ -45,6 +47,52 @@ public class EntryController extends Application {
         stage.setScene(scene);
         stage.show();
     }
+
+    public void landingPage(ActionEvent actionEvent) throws Exception {
+        root = FXMLLoader.load(getClass().getResource("Landing.fxml"));
+        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.setTitle("WorkEase | Main");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void projectDashboard(ActionEvent actionEvent) throws Exception {
+        root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
+        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.setTitle("WorkEase | Dashboard");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void createProject(ActionEvent actionEvent) throws Exception {
+        root = FXMLLoader.load(getClass().getResource("CreateProject.fxml"));
+        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.setTitle("WorkEase | Create Project");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void createTask(ActionEvent actionEvent) throws Exception {
+        root = FXMLLoader.load(getClass().getResource("CreateTask.fxml"));
+        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.setTitle("WorkEase | Create Task");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+
 
 
     public static void main(String[] args) {
