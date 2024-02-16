@@ -14,6 +14,7 @@ public class UserMgmtClient {
         public static void main(String[] args) {
             Scanner scanner = new Scanner(System.in);
 
+            label:
             while (true) {
                 try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
                      BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -50,19 +51,26 @@ public class UserMgmtClient {
 
                     String response = reader.readLine();
 
-                    if ("LOGIN_SUCCESS".equals(response)) {
-                        System.out.println("Login successful!");
-                        break; // Added to exit the loop on successful login
-                    } else if ("LOGIN_FAILED".equals(response)) {
-                        System.out.println("Login failed. User does not exist or incorrect password.");
-                    } else if ("USER_NOT_FOUND".equals(response)) {
-                        System.out.println("User does not exist.");
-                    } else if ("ACCOUNT_CREATED".equals(response)) {
-                        System.out.println("Account created successfully!");
-                    } else if ("INVALID_INPUT".equals(response)) {
-                        System.out.println("Invalid input. User already exists or invalid email format.");
-                    } else {
-                        System.out.println("Unexpected response from server: " + response);
+                    switch (response) {
+                        case "LOGIN_SUCCESS":
+                            System.out.println("Login successful!");
+                            break label; // Added to exit the loop on successful login
+                        case "LOGIN_FAILED":
+                            System.out.println("Login failed. User does not exist or incorrect password.");
+                            break;
+                        case "USER_NOT_FOUND":
+                            System.out.println("User does not exist.");
+                            break;
+                        case "ACCOUNT_CREATED":
+                            System.out.println("Account created successfully!");
+                            break;
+                        case "INVALID_INPUT":
+                            System.out.println("Invalid input. User already exists or invalid email format.");
+                            break;
+                        case null:
+                        default:
+                            System.out.println("Unexpected response from server: " + response);
+                            break;
                     }
 
                 } catch (IOException e) {
