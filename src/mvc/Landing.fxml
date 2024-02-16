@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: EBFFEC;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.EntryController">
+   <top>
+      <AnchorPane prefHeight="60.0" prefWidth="1080.0" BorderPane.alignment="CENTER">
+         <children>
+            <Text layoutX="14.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Work">
+               <font>
+                  <Font name="Torus Pro SemiBold" size="40.0" />
+               </font>
+            </Text>
+            <Text fill="#22f32d" layoutX="108.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Ease">
+               <font>
+                  <Font name="Torus Pro SemiBold" size="40.0" />
+               </font>
+            </Text>
+            <Separator layoutY="56.0" prefWidth="1080.0" />
+            <TextField layoutX="577.0" layoutY="18.0" prefHeight="26.0" prefWidth="382.0" promptText="Search">
+               <font>
+                  <Font name="Torus Pro Regular" size="12.0" />
+               </font>
+            </TextField>
+            <Text layoutX="241.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Workspaces">
+               <font>
+                  <Font name="Torus Pro Italic" size="20.0" />
+               </font>
+            </Text>
+            <Text layoutX="382.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Recent">
+               <font>
+                  <Font name="Torus Pro Italic" size="20.0" />
+               </font>
+            </Text>
+            <Button layoutX="486.0" layoutY="15.0" mnemonicParsing="false" text="Create" textAlignment="CENTER" underline="true">
+               <font>
+                  <Font name="Torus Pro Bold" size="19.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+   </top>
+   <center>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label layoutX="376.0" layoutY="14.0" text="Your Workspaces:">
+               <font>
+                  <Font name="Torus Pro SemiBold" size="40.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
