@@ -74,7 +74,7 @@ public class EntryController extends Application {
     }
 
     public void createProject(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("CreateProject.fxml"));
+        root = FXMLLoader.load(getClass().getResource("ProjectCreation.fxml"));
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);

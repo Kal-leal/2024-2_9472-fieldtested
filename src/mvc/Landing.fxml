@@ -39,7 +39,7 @@
                   <Font name="Torus Pro Italic" size="20.0" />
                </font>
             </Text>
-            <Button layoutX="486.0" layoutY="15.0" mnemonicParsing="false" text="Create" textAlignment="CENTER" underline="true">
+            <Button layoutX="486.0" layoutY="15.0" mnemonicParsing="false" onAction="#createProject" text="Create" textAlignment="CENTER" underline="true">
                <font>
                   <Font name="Torus Pro Bold" size="19.0" />
                </font>
