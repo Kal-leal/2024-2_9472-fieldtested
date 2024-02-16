@@ -27,7 +27,7 @@
             </Label>
             <TextField layoutX="18.0" layoutY="175.0" prefHeight="26.0" prefWidth="240.0" />
             <PasswordField layoutX="18.0" layoutY="274.0" prefHeight="26.0" prefWidth="240.0" />
-            <Button layoutX="108.0" layoutY="337.0" mnemonicParsing="false" style="-fx-background-color: #22F32D;" text="Log In">
+            <Button fx:id="loginButton" layoutX="108.0" layoutY="337.0" mnemonicParsing="false" onAction="#loginButtonPressed" style="-fx-background-color: #22F32D;" text="Log In">
                <font>
                   <Font name="Torus Pro SemiBold" size="30.0" />
                </font>
