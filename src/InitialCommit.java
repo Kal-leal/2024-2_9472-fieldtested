@@ -3,7 +3,7 @@ public class InitialCommit {
         System.out.println("hello world!");
         System.out.println("hello world!2");
         System.out.println("Commit");
-
+        System.out.println("branch test commit");
         System.out.println("");
     }
 
