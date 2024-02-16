@@ -1,6 +1,7 @@
 package mvc;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -8,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
 
-import java.awt.event.ActionEvent;
 
 public class EntryController extends Application {
     private Stage stage = new Stage();
@@ -20,9 +20,9 @@ public class EntryController extends Application {
         root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Login");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 
@@ -31,9 +31,9 @@ public class EntryController extends Application {
         stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Login");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 
@@ -42,22 +42,25 @@ public class EntryController extends Application {
         stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Register");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 
-    public void landingPage(ActionEvent actionEvent) throws Exception {
+    public void loginButtonPressed(ActionEvent actionEvent) throws Exception {
+
+        //todo: add if-else statement (If the entered credentials are correct, switch to landing screen, else display incorrect credentials)
         root = FXMLLoader.load(getClass().getResource("Landing.fxml"));
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Main");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
+
 
     public void projectDashboard(ActionEvent actionEvent) throws Exception {
         root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
@@ -75,9 +78,9 @@ public class EntryController extends Application {
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Create Project");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 
@@ -86,16 +89,14 @@ public class EntryController extends Application {
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Create Task");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
-
-
-
 
     public static void main(String[] args) {
         launch(args);
     }
+
 }
