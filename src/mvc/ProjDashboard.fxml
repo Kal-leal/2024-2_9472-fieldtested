@@ -108,9 +108,9 @@
             </HBox>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="24.0" layoutY="77.0" prefHeight="50.0" prefWidth="430.0">
+      <AnchorPane layoutX="24.0" layoutY="77.0" prefHeight="50.0" prefWidth="280.0">
          <children>
-            <HBox layoutY="6.0" prefHeight="38.0" prefWidth="455.0">
+            <HBox layoutY="6.0" prefHeight="38.0" prefWidth="450.0">
                <children>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
@@ -126,7 +126,7 @@
                   </AnchorPane>
                   <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="18.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" style="-fx-background-radius: 8;" text="Invite">
+                        <Button contentDisplay="CENTER" layoutX="9.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" style="-fx-background-radius: 8;" text="Invite">
                            <font>
                               <Font name="Arial Bold" size="17.0" />
                            </font>
@@ -135,7 +135,7 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="14.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" style="-fx-background-radius: 8;" text="Manage">
+                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" style="-fx-background-radius: 8;" text="Manage">
                            <font>
                               <Font name="Arial Bold" size="17.0" />
                            </font>
@@ -144,7 +144,7 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="14.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" style="-fx-background-radius: 8;" text="Settings">
+                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" style="-fx-background-radius: 8;" text="Settings">
                            <font>
                               <Font name="Arial Bold" size="17.0" />
                            </font>
@@ -155,7 +155,7 @@
             </HBox>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="24.0" layoutY="160.0" prefHeight="238.0" prefWidth="476.0" style="-fx-background-color: #e0dede; -fx-background-radius: 10;">
+      <AnchorPane layoutX="13.0" layoutY="160.0" prefHeight="238.0" prefWidth="453.0" style="-fx-background-color: #e0dede; -fx-background-radius: 10;">
          <children>
             <Label layoutX="9.0" layoutY="4.0" prefHeight="23.0" prefWidth="130.0" text="Progress">
                <font>
@@ -164,9 +164,9 @@
             </Label>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="24.0" layoutY="416.0" prefHeight="278.0" prefWidth="476.0" style="-fx-background-color: #e0dede; -fx-background-radius: 10;">
+      <AnchorPane layoutX="13.0" layoutY="416.0" prefHeight="278.0" prefWidth="454.0" style="-fx-background-color: #e0dede; -fx-background-radius: 10;">
          <children>
-            <VBox layoutX="7.0" layoutY="8.0" prefHeight="262.0" prefWidth="462.0">
+            <VBox layoutX="7.0" layoutY="8.0" prefHeight="262.0" prefWidth="426.0">
                <children>
                   <AnchorPane prefHeight="36.0" prefWidth="476.0">
                      <children>
@@ -180,7 +180,7 @@
                         <Insets top="4.0" />
                      </padding>
                   </AnchorPane>
-                  <AnchorPane prefHeight="58.0" prefWidth="460.0" style="-fx-background-radius: 6; -fx-background-color: #EDEBEB;">
+                  <AnchorPane prefHeight="58.0" prefWidth="398.0" style="-fx-background-radius: 6; -fx-background-color: #EDEBEB;">
                      <children>
                         <Label layoutX="16.0" layoutY="6.0" prefHeight="20.0" prefWidth="424.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textFill="#4efff6">
                            <font>
@@ -256,7 +256,7 @@
             </VBox>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="517.0" layoutY="160.0" prefHeight="538.0" prefWidth="260.0" style="-fx-background-color: #e0dede; -fx-background-radius: 14;">
+      <AnchorPane layoutX="482.0" layoutY="160.0" prefHeight="538.0" prefWidth="260.0" style="-fx-background-color: #e0dede; -fx-background-radius: 14;">
          <children>
             <VBox layoutX="8.0" layoutY="3.0" prefHeight="532.0" prefWidth="242.0">
                <children>
@@ -269,38 +269,461 @@
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane prefHeight="153.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                  <AnchorPane prefHeight="130.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
                      <children>
-                        <Label alignment="TOP_LEFT" layoutX="10.0" layoutY="6.0" prefHeight="71.0" prefWidth="222.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                        <VBox prefHeight="144.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <AnchorPane prefHeight="41.0" prefWidth="242.0">
+                                 <children>
+                                    <Label layoutX="14.0" layoutY="8.0" text="Roles: ">
+                                       <font>
+                                          <Font name="Arial Bold" size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER" layoutX="56.0" layoutY="6.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER" layoutX="121.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <Label contentDisplay="CENTER" layoutX="56.0" layoutY="30.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
+                                       <font>
+                                          <Font name="Arial Bold" size="11.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </AnchorPane>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="24.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="97.0" layoutY="4.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="4.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="130.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                     <children>
+                        <VBox prefHeight="144.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <AnchorPane prefHeight="41.0" prefWidth="242.0">
+                                 <children>
+                                    <Label layoutX="14.0" layoutY="8.0" text="Roles: ">
+                                       <font>
+                                          <Font name="Arial Bold" size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER" layoutX="56.0" layoutY="6.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER" layoutX="121.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <Label contentDisplay="CENTER" layoutX="56.0" layoutY="30.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
+                                       <font>
+                                          <Font name="Arial Bold" size="11.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </AnchorPane>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="24.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="97.0" layoutY="4.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="4.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="130.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                     <children>
+                        <VBox prefHeight="144.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <AnchorPane prefHeight="41.0" prefWidth="242.0">
+                                 <children>
+                                    <Label layoutX="14.0" layoutY="8.0" text="Roles: ">
+                                       <font>
+                                          <Font name="Arial Bold" size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER" layoutX="56.0" layoutY="6.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER" layoutX="121.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <Label contentDisplay="CENTER" layoutX="56.0" layoutY="30.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
+                                       <font>
+                                          <Font name="Arial Bold" size="11.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </AnchorPane>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="24.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="97.0" layoutY="4.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="4.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="9.0" layoutY="11.0" text="+ New Task">
                            <font>
-                              <Font name="System Bold" size="12.0" />
+                              <Font name="Arial Bold" size="16.0" />
                            </font>
                         </Label>
-                        <Label layoutX="20.0" layoutY="83.0" text="Roles: ">
-                           <font>
-                              <Font name="Arial Bold" size="11.0" />
-                           </font>
-                        </Label>
-                        <Label alignment="CENTER" layoutX="61.0" layoutY="82.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
-                           <font>
-                              <Font name="System Bold" size="12.0" />
-                           </font>
-                        </Label>
-                        <Label alignment="CENTER" layoutX="121.0" layoutY="81.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
-                           <font>
-                              <Font name="System Bold" size="12.0" />
-                           </font>
-                        </Label>
-                        <Label contentDisplay="CENTER" layoutX="62.0" layoutY="107.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
-                           <font>
-                              <Font name="Arial Bold" size="11.0" />
-                           </font>
-                        </Label>
-                        <HBox layoutX="2.0" layoutY="122.0" prefHeight="30.0" prefWidth="240.0" />
                      </children>
                   </AnchorPane>
                </children>
             </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="755.0" layoutY="160.0" prefHeight="538.0" prefWidth="260.0" style="-fx-background-color: #e0dede; -fx-background-radius: 14;">
+         <children>
+            <VBox layoutX="8.0" layoutY="3.0" prefHeight="532.0" prefWidth="242.0">
+               <children>
+                  <AnchorPane prefHeight="35.0" prefWidth="223.0">
+                     <children>
+                        <Label layoutX="17.0" prefHeight="31.0" prefWidth="98.0" text="Feed">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="110.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                     <children>
+                        <VBox prefHeight="95.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="6.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="102.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                     <children>
+                        <VBox prefHeight="95.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="6.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="98.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                     <children>
+                        <VBox prefHeight="95.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="6.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="99.0" prefWidth="242.0" style="-fx-background-color: #EDEBEB; -fx-background-radius: 14;">
+                     <children>
+                        <VBox prefHeight="95.0" prefWidth="242.0">
+                           <children>
+                              <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="62.0" prefWidth="234.0" style="-fx-background-color: #999797; -fx-background-radius: 2;" text="Task 1. Kumain ng mabuti" textAlignment="JUSTIFY" textFill="#4efff6" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" left="4.0" right="4.0" top="4.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox prefHeight="29.0" prefWidth="242.0">
+                                 <children>
+                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                       <children>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/comment-dots-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/heart-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
+                                             <image>
+                                                <Image url="@../img/paperclip-solid.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="6.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="46.0" prefWidth="242.0">
+                     <children>
+                        <Label layoutX="14.0" layoutY="22.0" text="+ New Post">
+                           <font>
+                              <Font name="Arial Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="489.0" layoutY="72.0" prefHeight="81.0" prefWidth="514.0">
+         <children>
+            <HBox prefHeight="82.0" prefWidth="514.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="81.0" prefWidth="216.0" text="Integrative Technologies" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+                     <font>
+                        <Font name="System Bold" size="26.0" />
+                     </font>
+                  </Label>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <Pane layoutX="7.0" layoutY="18.0" prefHeight="46.0" prefWidth="151.0" style="-fx-background-color: #e0dede; -fx-background-radius: 10;">
+                           <children>
+                              <ImageView fitHeight="30.0" fitWidth="29.0" layoutX="14.0" layoutY="8.0">
+                                 <image>
+                                    <Image url="@../img/daily-calendar-11034.png" />
+                                 </image>
+                              </ImageView>
+                              <Label layoutX="58.0" layoutY="13.0" text="Calendar">
+                                 <font>
+                                    <Font name="Arial Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </Pane>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <Pane layoutX="17.0" layoutY="18.0" prefHeight="46.0" prefWidth="151.0" style="-fx-background-color: #e0dede; -fx-background-radius: 10;">
+                           <children>
+                              <Label layoutX="66.0" layoutY="13.0" text="Filter">
+                                 <font>
+                                    <Font name="Arial Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <ImageView fitHeight="30.0" fitWidth="29.0" layoutX="18.0" layoutY="8.0">
+                                 <image>
+                                    <Image url="@../img/filter-6551.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </Pane>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </HBox>
          </children>
       </AnchorPane>
    </children>

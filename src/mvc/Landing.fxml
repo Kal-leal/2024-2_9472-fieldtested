@@ -29,7 +29,7 @@
                   <Font name="Torus Pro Regular" size="12.0" />
                </font>
             </TextField>
-            <Text layoutX="241.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Workspaces">
+            <Text layoutX="241.0" layoutY="38.0" onTouchPressed="#projectDashboard" strokeType="OUTSIDE" strokeWidth="0.0" text="Workspaces">
                <font>
                   <Font name="Torus Pro Italic" size="20.0" />
                </font>
@@ -48,7 +48,7 @@
       </AnchorPane>
    </top>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <AnchorPane onMouseClicked="#projectDashboard" onMousePressed="#projectDashboard" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="376.0" layoutY="14.0" text="Your Workspaces:">
                <font>
