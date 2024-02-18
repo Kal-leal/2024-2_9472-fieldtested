@@ -19,8 +19,8 @@ public class UserMgmtServer {
 
     private static final int PORT = 8888;
     private static final String USERS_FOLDER = "LoginInfo/";
-    private static final String[] ALLOWED_EMAIL_DOMAINS = {"gmail.com", "yahoo.com", "hotmail.com", "aol.com",
-            "msn.com", "slu.edu.ph"};
+    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com",
+            "msn.com", "slu.edu.ph" };
 
     public static void main(String[] args) {
         startServer();
@@ -41,7 +41,7 @@ public class UserMgmtServer {
 
     private static void handleClient(Socket clientSocket) {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-             PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
+                PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
 
             String request = reader.readLine();
 
@@ -78,9 +78,9 @@ public class UserMgmtServer {
         writer.println(createAccountResult);
     }
 
-    private static String verifyLogin(String emailOrUsername, String password) {
+    private static String verifyLogin(String email, String password) {
         try {
-            if (isValidEmail(emailOrUsername)) {
+            if (isValidEmail(email)) {
                 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
                 DocumentBuilder builder = factory.newDocumentBuilder();
 
@@ -94,11 +94,9 @@ public class UserMgmtServer {
                         Element userElement = (Element) userList.item(i);
 
                         String storedEmail = userElement.getAttribute("email");
-                        String storedUsername = userElement.getAttribute("username");
                         String storedPassword = userElement.getAttribute("password");
 
-                        if (storedEmail.equalsIgnoreCase(emailOrUsername)
-                                || storedUsername.equalsIgnoreCase(emailOrUsername)) {
+                        if (storedEmail.equalsIgnoreCase(email)) {
                             if (storedPassword.equals(password)) {
                                 return "LOGIN_SUCCESS";
                             } else {
@@ -171,5 +169,4 @@ public class UserMgmtServer {
     }
 }
 
-
-//main listener for client connections
+// main listener for client connections
