@@ -114,7 +114,7 @@
          <children>
             <VBox alignment="TOP_CENTER" layoutY="19.0" prefHeight="303.0" prefWidth="215.0">
                <children>
-                  <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="215.0" style="-fx-background-color: 0, 0, 0;" text="Boards" textFill="WHITE">
+                  <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="215.0" style="-fx-background-color: 0, 0, 0;" text="Boards" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
@@ -125,7 +125,7 @@
                         <Insets left="-60.0" />
                      </padding>
                   </Button>
-                  <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="215.0" style="-fx-background-color: 0, 0, 0;" text="Templates" textFill="WHITE">
+                  <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="215.0" style="-fx-background-color: 0, 0, 0;" text="Templates" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
@@ -133,7 +133,7 @@
                         <Insets left="-40.0" />
                      </padding>
                   </Button>
-                  <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="215.0" style="-fx-background-color: 0, 0, 0;" text="Home" textFill="WHITE">
+                  <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="215.0" style="-fx-background-color: 0, 0, 0;" text="Home" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
@@ -142,7 +142,7 @@
                      </padding>
                   </Button>
                   <AnchorPane prefHeight="11.0" prefWidth="215.0" style="-fx-border-color: #FFFFFF; -fx-border-width: 0 0 .5 0;" />
-                  <Label prefHeight="23.0" prefWidth="215.0" text="Workspaces" textFill="WHITE">
+                  <Label prefHeight="36.0" prefWidth="215.0" text="Workspaces" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
@@ -153,7 +153,7 @@
                         <Insets top="4.0" />
                      </VBox.margin>
                   </Label>
-                  <Label prefHeight="22.0" prefWidth="215.0" text="Project 1" textFill="WHITE">
+                  <Label prefHeight="36.0" prefWidth="215.0" text="Project 1" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
@@ -164,7 +164,7 @@
                         <Insets top="4.0" />
                      </VBox.margin>
                   </Label>
-                  <Label prefHeight="22.0" prefWidth="215.0" text="Project 2" textFill="WHITE">
+                  <Label prefHeight="36.0" prefWidth="215.0" text="Project 2" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
@@ -175,7 +175,7 @@
                         <Insets top="4.0" />
                      </VBox.margin>
                   </Label>
-                  <Label prefHeight="22.0" prefWidth="215.0" text="Project 3" textFill="WHITE">
+                  <Label prefHeight="36.0" prefWidth="215.0" text="Project 3" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="14.0" />
                      </font>
@@ -192,7 +192,7 @@
       </AnchorPane>
       <AnchorPane layoutX="428.0" layoutY="99.0" prefHeight="654.0" prefWidth="454.0" style="-fx-background-color: 0 0 0 0; -fx-background-radius: 10;">
          <children>
-            <VBox prefHeight="654.0" prefWidth="624.0">
+            <VBox prefHeight="654.0" prefWidth="703.0">
                <children>
                   <Label prefHeight="34.0" prefWidth="454.0" text="Recently Viewed">
                      <font>
@@ -202,9 +202,9 @@
                         <Insets left="80.0" />
                      </padding>
                   </Label>
-                  <HBox prefHeight="76.0" prefWidth="454.0">
+                  <HBox prefHeight="112.0" prefWidth="624.0">
                      <children>
-                        <AnchorPane prefHeight="91.0" prefWidth="112.0" style="-fx-background-image: url('file:/D:/Coding%20projects/2024-2_9472-fieldtested/src/img/image1_template.jpg'); -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-border-radius: 20;">
+                        <AnchorPane onMouseClicked="#projectDashboard1" prefHeight="110.0" prefWidth="166.0" style="-fx-background-image: url('file:/D:/Coding%20projects/2024-2_9472-fieldtested/src/img/image1_template.jpg'); -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-border-radius: 20;">
                            <children>
                               <Label layoutX="9.0" layoutY="5.0" text="Project 1" textFill="WHITE">
                                  <font>
@@ -219,7 +219,7 @@
                               <Insets left="4.0" />
                            </HBox.margin>
                         </AnchorPane>
-                        <AnchorPane onMouseClicked="#projectDashboard" prefHeight="76.0" prefWidth="112.0" style="-fx-background-color: A1BDE7;">
+                        <AnchorPane onMouseClicked="#projectDashboard1" prefHeight="98.0" prefWidth="166.0" style="-fx-background-color: A1BDE7;">
                            <HBox.margin>
                               <Insets left="6.0" />
                            </HBox.margin>
@@ -232,53 +232,79 @@
                            </children>
                         </AnchorPane>
                      </children>
+                     <VBox.margin>
+                        <Insets bottom="50.0" />
+                     </VBox.margin>
                   </HBox>
-                  <Label prefHeight="34.0" prefWidth="454.0" text="All Workspaces">
+                  <Label prefHeight="23.0" prefWidth="454.0" text="All Workspaces">
                      <font>
                         <Font name="Arial Black" size="14.0" />
                      </font>
                      <padding>
                         <Insets left="80.0" />
                      </padding>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
                   </Label>
-                  <HBox prefHeight="30.0" prefWidth="624.0">
+                  <HBox prefHeight="18.0" prefWidth="703.0">
                      <children>
-                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="19.0" prefWidth="75.0" text="Project 1" textAlignment="CENTER" textFill="#f7f7f7">
+                        <Label prefHeight="20.0" prefWidth="170.0" text="Project 2" textAlignment="CENTER" textFill="#f7f7f7">
                            <font>
                               <Font name="Arial Black" size="12.0" />
                            </font>
                            <padding>
                               <Insets bottom="10.0" left="10.0" />
                            </padding>
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
                         </Label>
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Boards" textFill="WHITE">
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="69.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Boards" textFill="WHITE">
                            <font>
-                              <Font name="Arial Black" size="12.0" />
+                              <Font name="Arial Bold" size="12.0" />
                            </font>
+                           <HBox.margin>
+                              <Insets left="100.0" right="10.0" />
+                           </HBox.margin>
                         </Button>
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Views" textFill="WHITE">
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="62.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Views" textFill="WHITE">
                            <font>
-                              <Font name="Arial Black" size="12.0" />
+                              <Font name="Arial Bold" size="12.0" />
                            </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
                         </Button>
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Members (5)" textFill="WHITE">
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="100.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Members(5)" textFill="WHITE">
                            <font>
-                              <Font name="Arial Black" size="12.0" />
+                              <Font name="Arial Bold" size="12.0" />
                            </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
                         </Button>
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Upgrade" textFill="WHITE">
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="76.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Settings" textFill="WHITE">
                            <font>
-                              <Font name="Arial Black" size="12.0" />
+                              <Font name="Arial Bold" size="12.0" />
                            </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="77.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Upgrades" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
                         </Button>
                      </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
                   </HBox>
-                  <HBox prefHeight="76.0" prefWidth="814.0">
+                  <HBox prefHeight="112.0" prefWidth="624.0">
                      <children>
-                        <AnchorPane prefHeight="91.0" prefWidth="112.0" style="-fx-background-image: url('file:/D:/Coding%20projects/2024-2_9472-fieldtested/src/img/image1_template.jpg'); -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-border-radius: 20;">
+                        <AnchorPane onMouseClicked="#projectDashboard1" prefHeight="110.0" prefWidth="166.0" style="-fx-background-image: url('file:/D:/Coding%20projects/2024-2_9472-fieldtested/src/img/image1_template.jpg'); -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-border-radius: 20;">
                            <children>
                               <Label layoutX="9.0" layoutY="5.0" text="Project 1" textFill="WHITE">
                                  <font>
@@ -293,12 +319,12 @@
                               <Insets left="4.0" />
                            </HBox.margin>
                         </AnchorPane>
-                        <AnchorPane prefHeight="76.0" prefWidth="112.0" style="-fx-background-color: A1BDE7;">
+                        <AnchorPane onMouseClicked="#projectDashboard1" prefHeight="98.0" prefWidth="166.0" style="-fx-background-color: A1BDE7;">
                            <HBox.margin>
                               <Insets left="6.0" />
                            </HBox.margin>
                            <children>
-                              <Label layoutX="15.0" layoutY="32.0" text="Create New Borad" textFill="WHITE">
+                              <Label layoutX="43.0" layoutY="48.0" text="Create new Board" textFill="WHITE">
                                  <font>
                                     <Font name="Arial Black" size="9.0" />
                                  </font>
@@ -307,9 +333,107 @@
                         </AnchorPane>
                      </children>
                      <VBox.margin>
-                        <Insets top="5.0" />
+                        <Insets bottom="20.0" />
                      </VBox.margin>
                   </HBox>
+                  <HBox prefHeight="18.0" prefWidth="703.0">
+                     <children>
+                        <Label prefHeight="15.0" prefWidth="170.0" text="Project 2" textAlignment="CENTER" textFill="#f7f7f7">
+                           <font>
+                              <Font name="Arial Black" size="12.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                        </Label>
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="69.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Boards" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets left="100.0" right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="62.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Views" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="100.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Members(5)" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="76.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Settings" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="77.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="Upgrades" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox prefHeight="112.0" prefWidth="624.0">
+                     <children>
+                        <AnchorPane onMouseClicked="#projectDashboard1" prefHeight="110.0" prefWidth="166.0" style="-fx-background-image: url('file:/D:/Coding%20projects/2024-2_9472-fieldtested/src/img/image1_template.jpg'); -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-border-radius: 20;">
+                           <children>
+                              <Label layoutX="9.0" layoutY="5.0" text="Project 1" textFill="WHITE">
+                                 <font>
+                                    <Font name="Arial Black" size="9.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets left="4.0" />
+                           </HBox.margin>
+                        </AnchorPane>
+                        <AnchorPane onMouseClicked="#projectDashboard1" prefHeight="98.0" prefWidth="166.0" style="-fx-background-color: A1BDE7;">
+                           <HBox.margin>
+                              <Insets left="6.0" />
+                           </HBox.margin>
+                           <children>
+                              <Label layoutX="43.0" layoutY="48.0" text="Create new Board" textFill="WHITE">
+                                 <font>
+                                    <Font name="Arial Black" size="9.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </HBox>
+                  <AnchorPane prefHeight="102.0" prefWidth="703.0">
+                     <children>
+                        <Button alignment="CENTER" layoutY="38.0" mnemonicParsing="false" onAction="#createProject" prefHeight="26.0" prefWidth="153.0" style="-fx-background-radius: 8; -fx-background-color: rgba(248, 248, 248, 0.5);;" text="View all closed boards" textFill="WHITE">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </AnchorPane>
                </children>
             </VBox>
          </children>
