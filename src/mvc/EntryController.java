@@ -1,6 +1,5 @@
 package mvc;
 
-import Client.ProjectMgmtClient;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -11,9 +10,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.PasswordField;
 import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
-import Client.ProjectMgmtClient;
-
-import java.awt.*;
 
 import javafx.scene.control.*;
 import javafx.stage.StageStyle;
@@ -128,17 +124,6 @@ public class EntryController extends Application {
 
 
     public void projectDashboard(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
-        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.centerOnScreen();
-        stage.setTitle("WorkEase | Dashboard");
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    public void projectDashboard(MouseEvent actionEvent) throws Exception {
         root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
