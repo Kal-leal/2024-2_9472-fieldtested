@@ -16,7 +16,7 @@
    <children>
       <ImageView fitHeight="768.0" fitWidth="1366.0">
          <image>
-            <Image url="@../img/background.jpeg" />
+            <Image url="@../res/background.jpeg" />
          </image>
       </ImageView>
       <AnchorPane layoutY="-2.0" prefHeight="71.0" prefWidth="1366.0" style="-fx-border-width: 0 0 1 0; -fx-border-color: ffffff;">
@@ -25,7 +25,7 @@
                <children>
                   <ImageView blendMode="DARKEN" fitHeight="69.0" fitWidth="65.0">
                      <image>
-                        <Image url="@../img/logosymbol.png" />
+                        <Image url="@../res/logosymbol.png" />
                      </image>
                   </ImageView>
                   <Hyperlink layoutX="58.0" layoutY="14.0" style="-fx-border-width: 0 0 0 0;" text="WorkEase" textFill="#21ffae">
@@ -83,7 +83,7 @@
                      <children>
                         <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="17.0" layoutY="10.0">
                            <image>
-                              <Image url="@../img/circle-info-solid.png" />
+                              <Image url="@../res/circle-info-solid.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -92,7 +92,7 @@
                      <children>
                         <ImageView fitHeight="31.0" fitWidth="29.0" layoutX="19.0" layoutY="9.0">
                            <image>
-                              <Image url="@../img/bell-solid.png" />
+                              <Image url="@../res/bell-solid.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -101,7 +101,7 @@
                      <children>
                         <ImageView fitHeight="32.0" fitWidth="30.0" layoutX="20.0" layoutY="9.0">
                            <image>
-                              <Image url="@../img/circle-user-solid.png" />
+                              <Image url="@../res/circle-user-solid.png" />
                            </image>
                         </ImageView>
                      </children>
