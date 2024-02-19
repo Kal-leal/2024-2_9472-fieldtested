@@ -1,0 +1,24 @@
+.menuItem {
+    -fx-background-color: rgba(248, 248, 248, 0.5);
+    -fx-background-radius: 8px 8px 8px 8px
+}
+
+.menuItem:hover {
+    -fx-background-color: #e0e0e0;
+    -fx-border-radius: 5px;
+    -fx-border-color: BLACK;
+    -fx-border-width: 0px 0px 2px 0px;
+    -fx-border-radius: 8px 8px 8px 8px;
+}
+
+.createItem {
+    -fx-background-color:  #a03576;
+    -fx-background-radius: 8px 8px 8px 8px;
+}
+
+.createItem:hover {
+    -fx-background-color: #bd3a8a;
+    -fx-border-radius: 5px;
+    -fx-border-color: WHITE;
+    -fx-border-width: 0px 0px 3px 0px;
+}
