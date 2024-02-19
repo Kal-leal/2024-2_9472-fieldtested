@@ -1,6 +1,5 @@
 package mvc;
 
-import Client.ProjectMgmtClient;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -71,7 +70,7 @@ public class EntryController extends Application {
     private void checkLogin(Stage stage) throws Exception {
         // todo: check if both username/email and password matches each other in the xml file
             if (entryField.getText().equals("user") && passwordField.getText().equals("root")) {
-                changeScene("ProjDashboard.fxml", stage, "Dashboard");
+                changeScene("ProjectDashboard.fxml", stage, "Dashboard");
             } else if (entryField.getText().isEmpty() || passwordField.getText().isEmpty()) {
                 errorLabel.setText("Incomplete input, Try Again.");
             } else {
@@ -126,7 +125,7 @@ public class EntryController extends Application {
 
     //Dashboard Portion
     public void projectDashboard(MouseEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
+        root = FXMLLoader.load(getClass().getResource("ProjectDashboard.fxml"));
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
@@ -138,25 +137,11 @@ public class EntryController extends Application {
 
 
     public void createProject(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("ProjectCreation.fxml"));
-        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.setTitle("WorkEase | Create Project");
-        stage.setScene(scene);
-        stage.centerOnScreen();
-        stage.show();
+        changeScene("ProjectCreation.fxml", stage, "Create Project");
     }
 
     public void createTask(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("CreateTask.fxml"));
-        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.setTitle("WorkEase | Create Task");
-        stage.setScene(scene);
-        stage.centerOnScreen();
-        stage.show();
+        changeScene("TaskCreation.fxml", stage, "Create Task");
     }
 
     public static void main(String[] args) {
