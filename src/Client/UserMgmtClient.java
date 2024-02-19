@@ -67,7 +67,7 @@ public class UserMgmtClient {
                         case "INVALID_INPUT":
                             System.out.println("Invalid input. User already exists or invalid email format.");
                             break;
-                        case null:
+                        //case null:
                         default:
                             System.out.println("Unexpected response from server: " + response);
                             break;
