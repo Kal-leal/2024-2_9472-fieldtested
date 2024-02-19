@@ -69,9 +69,9 @@ public class EntryController extends Application {
     }
 
     private void checkLogin(Stage stage) throws Exception {
-        // todo: check if both email and password matches each other in the xml file
-            if (entryField.getText().equals("email") && passwordField.getText().equals("password")) {
-                changeScene("Landing.fxml", stage, "Main");
+        // todo: check if both username/email and password matches each other in the xml file
+            if (entryField.getText().equals("user") && passwordField.getText().equals("root")) {
+                changeScene("ProjDashboard.fxml", stage, "Dashboard");
             } else if (entryField.getText().isEmpty() || passwordField.getText().isEmpty()) {
                 errorLabel.setText("Incomplete input, Try Again.");
             } else {
@@ -117,14 +117,14 @@ public class EntryController extends Application {
     }
 
     public void confirmRegisterClose(ActionEvent actionEvent) throws Exception {
-        Stage registerConfirmedStage = (Stage) closeButton.getScene().getWindow(); // Assuming closeButton is the "close" button in RegisterConfirmed.fxml
+        Stage registerConfirmedStage = (Stage) closeButton.getScene().getWindow();
         registerConfirmedStage.close(); // Close RegisterConfirmed stage
 
         // Open Login scene
         changeScene("Login.fxml", stage, "Login");
     }
 
-
+    //Dashboard Portion
     public void projectDashboard(MouseEvent actionEvent) throws Exception {
         root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
