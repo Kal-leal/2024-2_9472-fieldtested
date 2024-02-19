@@ -191,7 +191,7 @@
                               <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Label alignment="CENTER" layoutX="45.0" layoutY="33.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Roles:" textFill="#9cff00">
+                        <Label alignment="CENTER" layoutX="45.0" layoutY="33.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Assigned" textFill="#9cff00">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
@@ -216,7 +216,7 @@
                               <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Label alignment="CENTER" layoutX="45.0" layoutY="33.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Roles:" textFill="#9cff00">
+                        <Label alignment="CENTER" layoutX="45.0" layoutY="33.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Assigned" textFill="#9cff00">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
@@ -241,7 +241,7 @@
                               <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Label alignment="CENTER" layoutX="45.0" layoutY="33.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Roles:" textFill="#9cff00">
+                        <Label alignment="CENTER" layoutX="45.0" layoutY="33.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Assigned" textFill="#9cff00">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
@@ -288,22 +288,22 @@
                               </AnchorPane>
                               <AnchorPane prefHeight="41.0" prefWidth="242.0">
                                  <children>
-                                    <Label layoutX="14.0" layoutY="8.0" text="Roles: ">
+                                    <Label layoutX="14.0" layoutY="8.0" text="Assigned">
                                        <font>
                                           <Font name="Arial Bold" size="11.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER" layoutX="56.0" layoutY="5.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
+                                    <Label alignment="CENTER" layoutX="72.0" layoutY="6.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER" layoutX="142.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
+                                    <Label alignment="CENTER" layoutX="158.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Label>
-                                    <Label contentDisplay="CENTER" layoutX="56.0" layoutY="30.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
+                                    <Label contentDisplay="CENTER" layoutX="100.0" layoutY="31.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
                                        <font>
                                           <Font name="Arial Bold" size="11.0" />
                                        </font>
@@ -312,9 +312,9 @@
                               </AnchorPane>
                               <HBox prefHeight="29.0" prefWidth="242.0">
                                  <children>
-                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                    <AnchorPane prefHeight="26.0" prefWidth="321.0">
                                        <children>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
                                                 <Image url="@../img/comment-dots-solid.png" />
                                              </image>
@@ -324,7 +324,7 @@
                                                 <Image url="@../img/heart-solid.png" />
                                              </image>
                                           </ImageView>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="97.0" layoutY="4.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="148.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/paperclip-solid.png" />
                                              </image>
@@ -355,22 +355,22 @@
                               </AnchorPane>
                               <AnchorPane prefHeight="41.0" prefWidth="242.0">
                                  <children>
-                                    <Label layoutX="14.0" layoutY="8.0" text="Roles: ">
+                                    <Label layoutX="14.0" layoutY="8.0" text="Assigned">
                                        <font>
                                           <Font name="Arial Bold" size="11.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER" layoutX="56.0" layoutY="5.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
+                                    <Label alignment="CENTER" layoutX="72.0" layoutY="6.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER" layoutX="142.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
+                                    <Label alignment="CENTER" layoutX="158.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Label>
-                                    <Label contentDisplay="CENTER" layoutX="56.0" layoutY="30.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
+                                    <Label contentDisplay="CENTER" layoutX="100.0" layoutY="31.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
                                        <font>
                                           <Font name="Arial Bold" size="11.0" />
                                        </font>
@@ -379,9 +379,9 @@
                               </AnchorPane>
                               <HBox prefHeight="29.0" prefWidth="242.0">
                                  <children>
-                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                    <AnchorPane prefHeight="26.0" prefWidth="321.0">
                                        <children>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
                                                 <Image url="@../img/comment-dots-solid.png" />
                                              </image>
@@ -391,7 +391,7 @@
                                                 <Image url="@../img/heart-solid.png" />
                                              </image>
                                           </ImageView>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="97.0" layoutY="4.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="148.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/paperclip-solid.png" />
                                              </image>
@@ -422,22 +422,22 @@
                               </AnchorPane>
                               <AnchorPane prefHeight="41.0" prefWidth="242.0">
                                  <children>
-                                    <Label layoutX="14.0" layoutY="8.0" text="Roles: ">
+                                    <Label layoutX="14.0" layoutY="8.0" text="Assigned">
                                        <font>
                                           <Font name="Arial Bold" size="11.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER" layoutX="56.0" layoutY="5.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
+                                    <Label alignment="CENTER" layoutX="72.0" layoutY="6.0" prefHeight="18.0" prefWidth="54.0" style="-fx-background-color: #E64C80; -fx-background-radius: 6;" text="Dizon" textFill="#9cff00">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER" layoutX="142.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
+                                    <Label alignment="CENTER" layoutX="158.0" layoutY="5.0" prefHeight="20.0" prefWidth="58.0" style="-fx-background-color: #320D42; -fx-background-radius: 6;" text="Lennox" textFill="#00e8ff">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Label>
-                                    <Label contentDisplay="CENTER" layoutX="56.0" layoutY="30.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
+                                    <Label contentDisplay="CENTER" layoutX="100.0" layoutY="31.0" text="Deadline: February 36" textAlignment="CENTER" textFill="#cc0000">
                                        <font>
                                           <Font name="Arial Bold" size="11.0" />
                                        </font>
@@ -446,9 +446,9 @@
                               </AnchorPane>
                               <HBox prefHeight="29.0" prefWidth="242.0">
                                  <children>
-                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                    <AnchorPane prefHeight="26.0" prefWidth="321.0">
                                        <children>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
                                                 <Image url="@../img/comment-dots-solid.png" />
                                              </image>
@@ -458,7 +458,7 @@
                                                 <Image url="@../img/heart-solid.png" />
                                              </image>
                                           </ImageView>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="97.0" layoutY="4.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="148.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/paperclip-solid.png" />
                                              </image>
@@ -470,6 +470,9 @@
                            </children>
                         </VBox>
                      </children>
+                     <VBox.margin>
+                        <Insets bottom="4.0" />
+                     </VBox.margin>
                   </AnchorPane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
@@ -512,14 +515,14 @@
                               </AnchorPane>
                               <HBox prefHeight="29.0" prefWidth="242.0">
                                  <children>
-                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                    <AnchorPane prefHeight="26.0" prefWidth="314.0">
                                        <children>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="275.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
-                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="155.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/heart-solid.png" />
                                              </image>
@@ -555,14 +558,14 @@
                               </AnchorPane>
                               <HBox prefHeight="29.0" prefWidth="242.0">
                                  <children>
-                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                    <AnchorPane prefHeight="26.0" prefWidth="326.0">
                                        <children>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
-                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="155.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/heart-solid.png" />
                                              </image>
@@ -598,14 +601,14 @@
                               </AnchorPane>
                               <HBox prefHeight="29.0" prefWidth="242.0">
                                  <children>
-                                    <AnchorPane prefHeight="29.0" prefWidth="240.0">
+                                    <AnchorPane prefHeight="26.0" prefWidth="311.0">
                                        <children>
-                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="203.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
                                                 <Image url="@../img/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
-                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="111.0" layoutY="3.0">
+                                          <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="151.0" layoutY="3.0">
                                              <image>
                                                 <Image url="@../img/heart-solid.png" />
                                              </image>
