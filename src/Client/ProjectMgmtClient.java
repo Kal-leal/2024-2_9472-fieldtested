@@ -1,102 +1,117 @@
 package Client;
 
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.DocumentBuilder;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.*;
+import java.io.*;
 
-public class ProjectMgmtClient {
+/**
+ * This class represents details of members
+ */
+class Member{
+    private String memEmail;
 
-    private String projectName;
-    private List<String> projectMembers;
-    private TaskMgmtClient projectTasks;
-    private Date projectStartDate;
-    private Date pprojectEndDate;
+    public Member(String mEmail) {memEmail = mEmail;}
 
-    public ProjectMgmtClient(String nameList) {
-        projectName = nameList;
-        this.projectMembers = new ArrayList<>();
-        this.projectTasks = new TaskMgmtClient();
+    public void setMemEmail(String inputEmail) {memEmail = inputEmail;}
+
+    public String getMemEmail() {return memEmail;}
+}
+
+/**
+ * This class represents the model for assigning of task
+ */
+class TaskMgmt {
+    private String taskTitle;
+    private String taskDescription;
+    private LocalDate taskDeadline;
+    private int taskPriority;
+    private boolean taskCompleted;
+
+    public TaskMgmt(String tTitle, String tDesc, LocalDate tDate, int tPriority) {
+        taskTitle = tTitle;
+        taskDescription = tDesc;
+        taskDeadline = tDate;
+        taskPriority = tPriority;
+        taskCompleted = false;
     }
 
-    public void addMembers(String memberName) {
-        projectMembers.add(memberName);
-    }
+    public void setTaskTitle(String createTitle) {taskTitle = createTitle;}
+    public void setTaskDescription(String createDescription) {taskDescription = createDescription;}
+    public void setTaskDeadline(LocalDate dueDate) {taskDeadline = dueDate;}
+    public void setTaskPriority(int taskPriority) {this.taskPriority = taskPriority;}
+    public void setTaskCompleted(boolean taskCompleted) {this.taskCompleted = taskCompleted;}
+    public String getTaskTitle() {return taskTitle;}
+    public String getTaskDescription() {return taskDescription;}
 
-    public void assignTask(String assignedTask, String assignedDescription) {
-        projectTasks.addTask(assignedTask, assignedDescription);
-    }
+    public LocalDate getTaskDeadline() {return taskDeadline;}
 
-    public void isTaskCompleted(String taskName) {
-        projectTasks.taskStatus(taskName);
-    }
+    public int getTaskPriority() {return taskPriority;}
 
-    public void displayProjectDetails() {
+    public boolean isTaskCompleted() {return taskCompleted;}
+
+    /**
+     * The main class
+     */
+public static class ProjectMgmtClient {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+
+        System.out.println("Enter project name: ");
+        String project_name = keyboard.nextLine();
+        Project createProject = new Project(project_name);
+
+        System.out.println("Add project members (Type 'done' if you done adding members to your project): ");
+        String pMCEmail = keyboard.nextLine();
+        while(!pMCEmail.equalsIgnoreCase("done")) {
+            createProject.addMembers(pMCEmail);
+            pMCEmail = keyboard.nextLine();
+        }
+
+        System.out.println("Assign task to project members");
+        while (true) {
+            System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
+            String memberEmailInput = keyboard.nextLine();
+            if (memberEmailInput.equalsIgnoreCase("done"))
+                break;
+
+            System.out.println("Task title: ");
+            String taskTitleInput = keyboard.nextLine();
+
+            System.out.println("Task description: ");
+            String taskDescInput = keyboard.nextLine();
+
+            System.out.println("Task deadline (yyyy-mm-dd): ");
+            LocalDate taskDeadlineInput = LocalDate.parse(keyboard.nextLine());
+
+            System.out.println("Task priority: ");
+            int taskPriorityInput = Integer.parseInt(keyboard.nextLine());
+            keyboard.nextLine();
+
+            createProject.assignedTask(memberEmailInput, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
+        }
+
         System.out.println();
-    }
-}
+        System.out.println("Project " + createProject.getProjectName());
+        System.out.println("Members: ");
+        for (Member members : createProject.getProjectMembers()) {
+            System.out.println("- " + members.getMemEmail());
+        }
 
-class TaskList {
-
-    private final String taskName;
-    private final String taskDescription;
-    private boolean isCompleted;
-
-    public TaskList(String tName, String tDescription) {
-        taskName = tName;
-        taskDescription = tDescription;
-        this.isCompleted = false;
-    }
-
-
-    public String getTaskName() {
-        return taskName;
-    }
-
-    public String getTaskDescription() {
-        return taskDescription;
-    }
-
-    public boolean isCompleted() {
-        return isCompleted;
-    }
-
-    public void setCompleted(boolean statusCompleted) {
-        isCompleted = statusCompleted;
-    }
-}
-class TaskMgmtClient {
-
-    private List<TaskList> pinnedTask;
-    public TaskMgmtClient() {
-       pinnedTask = new ArrayList<>();
-    }
-
-    public void addTask(String memberTask, String memberTaskDesc) {
-        TaskList newTask = new TaskList(memberTask, memberTaskDesc);
-        pinnedTask.add(newTask);
-    }
-
-    public void taskStatus(String taskName) {
-        for (TaskList newTask : pinnedTask) {
-            if (newTask.getTaskName().equals(taskName)) {
-                newTask.setCompleted(true);
-                return;
+        System.out.println("task assigned to members: ");
+        for (Map.Entry<Member, List<TaskMgmt>> projectEntry : createProject.getProjectTask().entrySet()) {
+            System.out.println("- Member name: " + projectEntry.getKey().getMemEmail());
+            System.out.println("  Task: ");
+            for (TaskMgmt setTask : projectEntry.getValue()) {
+                System.out.println("   - Title: " + setTask.getTaskTitle());
+                System.out.println("     Description: " + setTask.getTaskDescription());
+                System.out.println("     Deadline: " + setTask.getTaskDeadline());
+                System.out.println("     Priority: " + setTask.getTaskPriority());
+                System.out.println("     Status: " + (setTask.isTaskCompleted() ? "Completed" : "Not Completed"));
             }
         }
-        System.out.println("Task " + taskName + "is not found.");
-    }
-
-    public void displayMemberTask() {
-        for (TaskList newTask : pinnedTask) {
-            System.out.println("Name: " + newTask.getTaskName());
-            System.out.println("Description: " + newTask.getTaskDescription());
-            System.out.println("Status: " + (newTask.isCompleted() ? "Complete" : "Not Completed"));
-        }
     }
 }
+
+}
+
 //For project members
