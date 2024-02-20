@@ -7,8 +7,7 @@ import java.io.*;
 
 /**
  * The Member class represents the members information
- * that will retrieve in adding of member in
- * creation of project.
+ * that will retrieve in adding of member in creation of project.
  */
 class Member{
     // private attributes

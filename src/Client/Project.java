@@ -84,7 +84,7 @@ public class Project {
 
     /**
      * Accessor
-     * @return The list of project members.
+     * @return The list of project members in assigning of task.
      */
     public List<Member> getProjectMembers() {
         return projectMembers;
