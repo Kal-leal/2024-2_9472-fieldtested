@@ -3,7 +3,6 @@ package Client;
 import java.time.format.DateTimeParseException;
 import java.time.LocalDate;
 import java.util.*;
-import java.io.*;
 
 /**
  * The Member class represents the members information

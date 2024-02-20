@@ -14,7 +14,7 @@ public class Project {
     private final Map<Member, List<TaskMgmt>> projectTask;
 
     /**
-     * Constructor
+     * Constructor for the project class
      * @param projName The string name for the project
      */
     public Project(String projName) {
