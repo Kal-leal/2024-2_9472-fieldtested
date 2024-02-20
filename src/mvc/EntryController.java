@@ -1,66 +1,131 @@
 package mvc;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.PasswordField;
 import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
 
-import java.awt.event.ActionEvent;
+
+import javafx.scene.control.*;
+import javafx.stage.StageStyle;
 
 public class EntryController extends Application {
     private Stage stage = new Stage();
     private Scene scene;
     private Parent root;
 
+    @FXML
+    private TextField entryField, usernameField, emailField;
+    @FXML
+    private PasswordField passwordField, confirmPasswordField;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Button closeButton;
+
+    // Default page when opening
     @Override
     public void start(Stage primaryStage) throws Exception {
         root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         scene = new Scene(root);
+        primaryStage.setResizable(false);
+        primaryStage.setTitle("WorkEase | Login");
+        primaryStage.setScene(scene);
+        primaryStage.centerOnScreen();
+        primaryStage.show();
+    }
+    // Method for changing scenes if certain criteras has met
+    public void changeScene(String fxml, Stage stage, String title) throws Exception {
+        root = FXMLLoader.load(getClass().getResource(fxml));
         stage.setResizable(false);
+        stage.setTitle("WorkEase | " + title);
+        stage.setScene(new Scene(root));
         stage.centerOnScreen();
-        stage.setTitle("WorkEase | Login");
-        stage.setScene(scene);
         stage.show();
     }
 
+    // Login portion
     public void login(MouseEvent mouseEvent) throws Exception {
+
         root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Login");
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 
+    public void userLogin(ActionEvent event) throws Exception {
+            checkLogin((Stage) ((Node) event.getSource()).getScene().getWindow());
+    }
+
+    private void checkLogin(Stage stage) throws Exception {
+        // todo: check if both username/email and password matches each other in the xml file
+            if (entryField.getText().equals("user") && passwordField.getText().equals("root")) {
+                changeScene("ProjectDashboard.fxml", stage, "Dashboard");
+            } else if (entryField.getText().isEmpty() || passwordField.getText().isEmpty()) {
+                errorLabel.setText("Incomplete input, Try Again.");
+            } else {
+                errorLabel.setText("Incorrect credentials, Try again.");
+            }
+    }
+
+    // Register portion
     public void register(MouseEvent mouseEvent) throws Exception {
         root = FXMLLoader.load(getClass().getResource("Register.fxml"));
         stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
-        stage.centerOnScreen();
         stage.setTitle("WorkEase | Register");
         stage.setScene(scene);
-        stage.show();
-    }
-
-    public void landingPage(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("Landing.fxml"));
-        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
         stage.centerOnScreen();
-        stage.setTitle("WorkEase | Main");
-        stage.setScene(scene);
         stage.show();
     }
 
-    public void projectDashboard(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("ProjDashboard.fxml"));
+    public void userRegister(ActionEvent event) throws Exception {
+        checkRegister((Stage) ((Node) event.getSource()).getScene().getWindow());
+    }
+
+    private void checkRegister(Stage stage) throws Exception {
+        // todo:
+        //  * check if entered email is part of the allowed_email_domains
+
+        if (usernameField.getText().isEmpty() && emailField.getText().isEmpty()
+            && passwordField.getText().isEmpty() && confirmPasswordField.getText().isEmpty()) {
+            errorLabel.setText("Incomplete input, Try Again.");
+        } else if (!passwordField.getText().equals(confirmPasswordField.getText())) {
+            errorLabel.setText("Password do not match, Try Again.");
+        } else {
+                stage.close(); // CLose the register window
+                FXMLLoader success = new FXMLLoader(getClass().getResource("RegisterConfirmed.fxml"));
+                Parent root1 = success.load();
+                Stage stage1 = new Stage();
+                stage1.initStyle(StageStyle.UNDECORATED);
+                stage1.setTitle("Success");
+                stage1.setScene(new Scene(root1));
+                stage1.show();
+        }
+    }
+
+    public void confirmRegisterClose(ActionEvent actionEvent) throws Exception {
+        Stage registerConfirmedStage = (Stage) closeButton.getScene().getWindow();
+        registerConfirmedStage.close(); // Close RegisterConfirmed stage
+
+        // Open Login scene
+        changeScene("Login.fxml", stage, "Login");
+    }
+
+    //Dashboard Portion
+    public void projectDashboard(MouseEvent actionEvent) throws Exception {
+        root = FXMLLoader.load(getClass().getResource("ProjectDashboard.fxml"));
         stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setResizable(false);
@@ -70,32 +135,17 @@ public class EntryController extends Application {
         stage.show();
     }
 
+
     public void createProject(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("CreateProject.fxml"));
-        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.centerOnScreen();
-        stage.setTitle("WorkEase | Create Project");
-        stage.setScene(scene);
-        stage.show();
+        changeScene("ProjectCreation.fxml", stage, "Create Project");
     }
 
     public void createTask(ActionEvent actionEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("CreateTask.fxml"));
-        stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.centerOnScreen();
-        stage.setTitle("WorkEase | Create Task");
-        stage.setScene(scene);
-        stage.show();
+        changeScene("TaskCreation.fxml", stage, "Create Task");
     }
-
-
-
 
     public static void main(String[] args) {
         launch(args);
     }
+
 }
