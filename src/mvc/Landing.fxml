@@ -109,7 +109,7 @@
       </Text>
       <HBox layoutX="289.0" layoutY="194.0" spacing="100.0">
          <children>
-            <Button mnemonicParsing="false" onAction="#projectDashboard" prefHeight="200.0" prefWidth="200.0" styleClass="landingWorkspace" stylesheets="@../res/style.css" text="Integrative &#10;Technologies" />
+            <Button mnemonicParsing="false" onAction="#projectDashboard" prefHeight="200.0" prefWidth="200.0" styleClass="landingWorkspace" stylesheets="@../res/style.css" text="Integrative &#10;Technologies" textAlignment="CENTER" />
             <Button mnemonicParsing="false" prefHeight="200.0" prefWidth="200.0" styleClass="landingWorkspace" stylesheets="@../res/style.css" text="IT Project" />
             <Button mnemonicParsing="false" prefHeight="200.0" prefWidth="200.0" styleClass="landingWorkspace" stylesheets="@../res/style.css" text="Data Structure" />
          </children>
