@@ -1,5 +1,8 @@
 package Client;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.time.format.DateTimeParseException;
 import java.time.LocalDate;
 import java.util.*;
@@ -73,6 +76,11 @@ class TaskMgmt {
 
     public boolean isTaskCompleted() {return taskCompleted;}
 
+    /**
+     * This method prompt the user if the days is over the deadline
+     * @param daysBefore The gap between days before the deadline.
+     * @return True if the days near the deadline, otherwise false.
+     */
     public boolean taskNotification(int daysBefore) {
         LocalDate current = LocalDate.now();
         LocalDate deadlineApproach = taskDeadline.minusDays(daysBefore);
@@ -82,122 +90,194 @@ class TaskMgmt {
     /**
      * The main class for project management class
      */
-    public static class ProjectMgmtClient {
-        public static void main(String[] args) {
+public static class ProjectMgmtClient {
+        public static void main(String[] args) throws IOException {
             // User input
-            Scanner keyboard = new Scanner(System.in);
-            // Create project
-            Project createProject = null;
+            BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
+            // Initialize the new project as null
+            Project newProject = null;
 
-            try{
-                // Name the project
-                System.out.println("Enter project name: ");
-                String project_name = keyboard.nextLine();
-                createProject = new Project(project_name);
+            try {
+                // Create project
+                newProject = createProject(keyboard);
 
-                System.out.println("Add project members (Type 'done' if you done adding members to your project)");
-                String projectAction = keyboard.nextLine();
-                while(!projectAction.equalsIgnoreCase("done")) {
-                    // Add members in the project
-                    if (projectAction.equalsIgnoreCase("add")) {
-                        System.out.println("Enter member email to add: ");
-                        String pMCEmail = keyboard.nextLine();
-                        createProject.addMembers(pMCEmail);
-                    } else if (projectAction.equalsIgnoreCase("remove")) {
-                        // Remove member in the project
-                        System.out.println("Enter member email to remove: ");
-                        String removeMail = keyboard.nextLine();
-                        // Indicate if member email is removed or not
-                        boolean isRemoved = createProject.removeMember(removeMail);
-                        if (isRemoved) {
-                            System.out.println("Member remove successfully.");
-                        } else {
-                            System.out.println("Member email do not exist.");
-                        }
-
-                    } else {
-                        System.out.println("Invalid input.");
-                    }
-                    projectAction = keyboard.nextLine();
-                }
+                // Add and remove of member in the project
+                addAndRemoveMembers(newProject, keyboard);
 
                 // Assign task to members
-                System.out.println("Assign task to project members");
-                while (true) {
-                    System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
-                    String memberEmailInput = keyboard.nextLine();
-                    if (memberEmailInput.equalsIgnoreCase("done"))
+                assignTasks(newProject, keyboard);
+
+                // Error handler for date time format and user input
+            } catch (DateTimeParseException | IOException userError) {
+                System.err.println("Error: " + userError);
+            } finally {
+                keyboard.close();
+            }
+
+            if (newProject != null) {
+                displayProjectDetails(newProject);
+            }
+        }
+
+        /**
+         * This method create project
+         * @param keyboard The user input
+         * @return The project name.
+         * @throws IOException Handler exception for user input error.
+         */
+        private static Project createProject(BufferedReader keyboard) throws IOException {
+            System.out.println("Enter project name: ");
+            String project_name = keyboard.readLine();
+            return new Project(project_name);
+        }
+
+        /**
+         * This method allows the user to add and remove member from the project
+         * @param projectPhase The projectPhase identifier object which member will add or remove from the project.
+         * @param keyboard The BufferedReader object will read the user input.
+         * @throws IOException The handler exception occurs if reading of input has errors.
+         */
+        private static void addAndRemoveMembers(Project projectPhase, BufferedReader keyboard) throws IOException {
+            String project_action;
+            do {
+                System.out.println("Add or remove project members");
+                project_action = keyboard.readLine();
+                switch (project_action.toLowerCase()) {
+                    case "add":
+                        addProjectMember(projectPhase, keyboard);
                         break;
-
-                    // Create title for the member task
-                    System.out.println("Task title: ");
-                    String taskTitleInput = keyboard.nextLine();
-
-                    // Create description
-                    System.out.println("Task description: ");
-                    String taskDescInput = keyboard.nextLine();
-
-                    LocalDate taskDeadlineInput;
-                    while (true) {
-                        try {
-                            // Set the task deadline
-                            System.out.println("Task deadline (yyyy-mm-dd): ");
-                            taskDeadlineInput = LocalDate.parse(keyboard.nextLine());
-                            break;
-                        } catch (DateTimeParseException errorDate) {
-                            System.out.println("Invalid date format. Please enter the date format yyyy-mm-dd.");
-                        }
-                    }
-
-                    // Task priority
-                    System.out.println("Task priority: ");
-                    int taskPriorityInput = Integer.parseInt(keyboard.nextLine());
-
-                    // Retrieve project information
-                    createProject.assignedTask(memberEmailInput, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
+                    case "remove":
+                        removeProjectMember(projectPhase, keyboard);
+                        break;
+                    case "done":
+                        break;
+                    default:
+                        System.out.println("Invalid input");
                 }
+            } while (!project_action.equalsIgnoreCase("done"));
+        }
 
-            } catch (DateTimeParseException dateException) {
-                System.err.println("Error: " + dateException.getMessage());
+        /**
+         * This method adds member to the created project
+         * @param projectPhase The projectPhase identifier object which add member to the project.
+         * @param keyboard The BufferedReader object will read the input from the user.
+         * @throws IOException The handler exception occurs if reading of input has errors.
+         */
+        private static void addProjectMember(Project projectPhase, BufferedReader keyboard) throws IOException {
+            System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
+            String memberEmailInput = keyboard.readLine();
+            projectPhase.addMembers(memberEmailInput);
+        }
+
+        /**
+         * This method remove member from the project
+         * @param projectPhase The projectPhase identifier object which add member to the project.
+         * @param keyboard The BufferedReader object will read the input from the user.
+         * @throws IOException The handler exception occurs if reading of input has errors.
+         */
+        private static void removeProjectMember(Project projectPhase, BufferedReader keyboard) throws IOException {
+            // Remove member in the project
+            System.out.println("Enter member email to remove: ");
+            String removeMail = keyboard.readLine();
+            // Indicate if member email is removed or not
+            boolean isRemoved = projectPhase.removeMember(removeMail);
+            if (isRemoved) {
+                System.out.println("Member remove successfully.");
+            } else {
+                System.out.println("Member email do not exist.");
             }
+        }
 
-            // Check if the project is not empty
-            if (createProject != null) {
-                System.out.println();
-                System.out.println("Project " + createProject.getProjectName());
-                System.out.println("Members: ");
-                for (Member members : createProject.getProjectMembers()) {
-                    System.out.println("- " + members.getMemEmail());
+        /**
+         * This method assigned task to specific member from the project.
+         * @param projectPhase The projectPhase identifier object which add member to the project.
+         * @param keyboard The BufferedReader object will read the input from the user.
+         * @throws IOException The handler exception occurs if reading of input has errors.
+         */
+        private static void assignTasks(Project projectPhase, BufferedReader keyboard) throws IOException {
+            String memberEmailInput;
+            // Assign task to members
+            System.out.println("Assign task to project members");
+            do {
+                System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
+                memberEmailInput = keyboard.readLine();
+            } while (!memberEmailInput.equalsIgnoreCase("done"));
+            assignTaskToMembers(projectPhase, memberEmailInput, keyboard);
+        }
+    }
+
+    /**
+     * THis method assign task to each member being added to the project.
+     * @param projectPhase The projectPhase identifier object which add member to the project.
+     * @param membersEmail The email of the members in the project.
+     * @param keyboard The BufferedReader object will read the input from the user.
+     * @throws IOException The handler exception occurs if reading of input has errors.
+     */
+    private static void assignTaskToMembers(Project projectPhase, String membersEmail, BufferedReader keyboard) throws IOException {
+        // Create title for the member task
+        System.out.println("Task title: ");
+        String taskTitleInput = keyboard.readLine();
+
+        // Create description
+        System.out.println("Task description: ");
+        String taskDescInput = keyboard.readLine();
+
+        LocalDate taskDeadlineInput;
+        while (true) {
+            try {
+                // Set the task deadline
+                System.out.println("Task deadline (yyyy-mm-dd): ");
+                taskDeadlineInput = LocalDate.parse(keyboard.readLine());
+                break;
+            } catch (DateTimeParseException errorDate) {
+                System.out.println("Invalid date format. Please enter the date format yyyy-mm-dd.");
+            }
+        }
+
+        // Task priority
+        System.out.println("Task priority: ");
+        int taskPriorityInput = Integer.parseInt(keyboard.readLine());
+
+        projectPhase.assignedTask(membersEmail, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
+    }
+
+    /**
+     * THis method display the contents of the project.
+     * @param displayProjectContent The object identifier that will display all the information from the project and each member tasks/
+     */
+    private static void displayProjectDetails(Project displayProjectContent) {
+        System.out.println();
+        System.out.println("Project " + displayProjectContent.getProjectName());
+        System.out.println("Members: ");
+        for (Member members : displayProjectContent.getProjectMembers()) {
+            System.out.println("- " + members.getMemEmail());
+        }
+
+        // Project format
+        System.out.println("task assigned to members: ");
+        for (Map.Entry<Member, List<TaskMgmt>> projectEntry : displayProjectContent.getProjectTask().entrySet()) {
+            System.out.println("- Member name: " + projectEntry.getKey().getMemEmail());
+            System.out.println("  Task: ");
+            for (TaskMgmt setTask : projectEntry.getValue()) {
+                System.out.println("   - Title: " + setTask.getTaskTitle());
+                System.out.println("     Description: " + setTask.getTaskDescription());
+                System.out.println("     Deadline: " + setTask.getTaskDeadline());
+                System.out.println("     Priority: " + setTask.getTaskPriority());
+
+                // Check if the days is over the deadline
+                if (!setTask.isTaskCompleted() && setTask.getTaskDeadline().isBefore(LocalDate.now())) {
+                    setTask.setTaskCompleted(false);
+                    System.out.println("      Status: " + setTask.getTaskTitle() + "not completed.");
+                } else {
+                    System.out.println("     Status: " + (setTask.isTaskCompleted() ? "Completed" : "Not Completed"));
                 }
 
-                // Project format
-                System.out.println("task assigned to members: ");
-                for (Map.Entry<Member, List<TaskMgmt>> projectEntry : createProject.getProjectTask().entrySet()) {
-                    System.out.println("- Member name: " + projectEntry.getKey().getMemEmail());
-                    System.out.println("  Task: ");
-                    for (TaskMgmt setTask : projectEntry.getValue()) {
-                        System.out.println("   - Title: " + setTask.getTaskTitle());
-                        System.out.println("     Description: " + setTask.getTaskDescription());
-                        System.out.println("     Deadline: " + setTask.getTaskDeadline());
-                        System.out.println("     Priority: " + setTask.getTaskPriority());
-
-                        // Check if the days is over the deadline
-                        if (!setTask.isTaskCompleted() && setTask.getTaskDeadline().isBefore(LocalDate.now())) {
-                            setTask.setTaskCompleted(false);
-                            System.out.println("      Status: " + setTask.getTaskTitle() + "not completed.");
-                        } else {
-                            System.out.println("     Status: " + (setTask.isTaskCompleted() ? "Completed" : "Not Completed"));
-                        }
-
-                        // Task deadline notification
-                        if (setTask.taskNotification(3)) {
-                            System.out.println("Notification: Reminder!" + setTask.getTaskTitle()
-                                    + " due on " + setTask.getTaskDeadline() + ".");
-                        }
-                    }
+                // Task deadline notification
+                if (setTask.taskNotification(3)) {
+                    System.out.println("Notification: Reminder!" + setTask.getTaskTitle()
+                            + " due on " + setTask.getTaskDeadline() + ".");
                 }
             }
-            keyboard.close();
         }
     }
 
