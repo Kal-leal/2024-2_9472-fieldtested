@@ -13,7 +13,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
 
-
 import javafx.scene.control.*;
 import javafx.stage.StageStyle;
 
@@ -25,13 +24,19 @@ public class EntryController extends Application implements EventHandler<ActionE
     private Parent root;
 
     @FXML
-    private TextField entryField, usernameField, emailField;
+    private TextField entryField, usernameField, emailField, taskName, taskDesc;
     @FXML
     private PasswordField passwordField, confirmPasswordField;
     @FXML
     private Label errorLabel;
     @FXML
-    private Button loginButton, registerButton, closeButton;
+    private Button loginButton, registerButton, closeButton, createTaskButton, backButton;
+    @FXML
+    private ChoiceBox<String> roleSelect;
+    @FXML
+    private RadioButton highestPriority, moderatePriority, lowestPriority;
+    @FXML
+    private DatePicker deadline;
 
     // Default page when opening
     @Override
@@ -71,6 +76,10 @@ public class EntryController extends Application implements EventHandler<ActionE
             } else if (actionEvent.getSource() == closeButton) {
                 Stage currentStage = (Stage) closeButton.getScene().getWindow(); // Get current stage
                 currentStage.close();
+            } else if (actionEvent.getSource() == createTaskButton) {
+                taskCreation();
+            } else if (actionEvent.getSource() == backButton) {
+                loadAndShowScene("ProjectDashboard.fxml", "Dashboard");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -177,17 +186,22 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("ProjectDashboard.fxml", "Dashboard");
     }
 
-
+    // Create project window
     public void createProject(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
         changeScene("ProjectCreation.fxml", "Create Project");
     }
 
+    // Create task window
     public void createTask(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
         changeScene("TaskCreation.fxml", "Create Task");
     }
 
+    private void taskCreation() {
+    }
+
+    // Create post window
     public void createPost(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
         changeScene("Createpost.fxml", "Create Post");
