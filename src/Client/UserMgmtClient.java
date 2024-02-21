@@ -83,11 +83,6 @@ public class UserMgmtClient {
         return true;
     }
 
-    private static void redirectToDashboard() {
-        // go to the WhatToDo class dashboard
-        WhatToDo.showDashboard();
-    }
-
     private static void createAccount(PrintWriter writer, Scanner scanner) {
         String password, confirmPassword;
         System.out.print("Enter email: ");
