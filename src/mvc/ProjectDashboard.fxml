@@ -22,7 +22,7 @@
       </ImageView>
       <AnchorPane layoutY="-2.0" prefHeight="71.0" prefWidth="1366.0" style="-fx-border-width: 0 0 1 0; -fx-border-color: ffffff;">
          <children>
-            <AnchorPane prefHeight="70.0" prefWidth="182.0">
+            <AnchorPane onMouseClicked="#landing" prefHeight="70.0" prefWidth="182.0">
                <children>
                   <ImageView blendMode="DARKEN" fitHeight="60.0" fitWidth="60.0" layoutX="5.0" layoutY="5.0">
                      <image>
@@ -45,7 +45,7 @@
                <children>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button alignment="CENTER" layoutX="1.0" layoutY="11.0" mnemonicParsing="false" onAction="#projectDashboard" prefHeight="35.0" prefWidth="130.0" style="-fx-border-radius: 8;" styleClass="menuItem" stylesheets="@../res/style.css" text="Workspaces">
+                        <Button alignment="CENTER" layoutX="1.0" layoutY="11.0" mnemonicParsing="false" onAction="#projectDashboard" prefHeight="35.0" prefWidth="135.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Workspaces">
                            <font>
                               <Font name="Torus Pro Bold" size="18.0" />
                            </font>
@@ -78,9 +78,9 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="58.0" prefWidth="591.0">
                      <children>
-                        <TextField layoutX="38.0" layoutY="8.0" prefHeight="40.0" prefWidth="392.0" promptText="Search" style="-fx-background-color: rgba(248, 248, 248, 0.5);; -fx-background-radius: 4;">
+                        <TextField layoutX="38.0" layoutY="8.0" prefHeight="40.0" prefWidth="392.0" promptText="Search" style="-fx-background-color: rgba(248, 248, 248, 0.5);">
                            <font>
-                              <Font name="Torus Pro Light Italic" size="15.0" />
+                              <Font name="Arial Italic" size="15.0" />
                            </font>
                            <cursor>
                               <Cursor fx:constant="TEXT" />
@@ -137,7 +137,7 @@
                   </AnchorPane>
                   <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button contentDisplay="CENTER" layoutX="9.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Invite" textFill="WHITE">
+                        <Button contentDisplay="CENTER" layoutX="9.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="95.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Invite" textFill="WHITE">
                            <font>
                               <Font name="Torus Pro Regular" size="18.0" />
                            </font>
@@ -146,7 +146,7 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" onAction="#createTask" prefHeight="31.0" prefWidth="96.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Manage" textFill="WHITE">
+                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" onAction="#createTask" prefHeight="31.0" prefWidth="95.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Manage" textFill="WHITE">
                            <font>
                               <Font name="Torus Pro Regular" size="18.0" />
                            </font>
@@ -155,7 +155,7 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="96.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Settings" textFill="WHITE">
+                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="100.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Settings" textFill="WHITE">
                            <font>
                               <Font name="Torus Pro Regular" size="18.0" />
                            </font>
@@ -271,7 +271,7 @@
       </AnchorPane>
       <AnchorPane layoutX="631.0" layoutY="180.0" prefHeight="538.0" prefWidth="340.0" style="-fx-background-color: rgba(224, 222, 222, 0.7); -fx-background-radius: 14;">
          <children>
-            <VBox layoutX="8.0" layoutY="3.0" prefHeight="532.0" prefWidth="322.0">
+            <VBox layoutX="8.0" layoutY="3.0" prefHeight="582.0" prefWidth="323.0">
                <children>
                   <AnchorPane prefHeight="35.0" prefWidth="223.0">
                      <children>
@@ -624,9 +624,9 @@
                         </VBox>
                      </children>
                   </AnchorPane>
-                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                  <AnchorPane prefHeight="48.0" prefWidth="323.0">
                      <children>
-                        <Label fx:id="newTaskText" layoutX="7.0" layoutY="6.0" onMouseClicked="#createTask" styleClass="newItem" stylesheets="@../res/style.css" text="+ New Task">
+                        <Label fx:id="newTaskText" layoutY="9.0" onMouseClicked="#createTask" styleClass="newItem" stylesheets="@../res/style.css" text="+ New Task">
                            <font>
                               <Font name="Arial Bold" size="16.0" />
                            </font>
