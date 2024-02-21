@@ -73,6 +73,12 @@ class TaskMgmt {
 
     public boolean isTaskCompleted() {return taskCompleted;}
 
+    public boolean taskNotification(int daysBefore) {
+        LocalDate current = LocalDate.now();
+        LocalDate deadlineApproach = taskDeadline.minusDays(daysBefore);
+        return current.isAfter(deadlineApproach) && current.isBefore(taskDeadline);
+    }
+
     /**
      * The main class for project management class
      */
@@ -147,6 +153,7 @@ class TaskMgmt {
                     System.out.println("Task priority: ");
                     int taskPriorityInput = Integer.parseInt(keyboard.nextLine());
 
+                    // Retrieve project information
                     createProject.assignedTask(memberEmailInput, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
                 }
 
@@ -173,7 +180,20 @@ class TaskMgmt {
                         System.out.println("     Description: " + setTask.getTaskDescription());
                         System.out.println("     Deadline: " + setTask.getTaskDeadline());
                         System.out.println("     Priority: " + setTask.getTaskPriority());
-                        System.out.println("     Status: " + (setTask.isTaskCompleted() ? "Completed" : "Not Completed"));
+
+                        // Check if the days is over the deadline
+                        if (!setTask.isTaskCompleted() && setTask.getTaskDeadline().isBefore(LocalDate.now())) {
+                            setTask.setTaskCompleted(false);
+                            System.out.println("      Status: " + setTask.getTaskTitle() + "not completed.");
+                        } else {
+                            System.out.println("     Status: " + (setTask.isTaskCompleted() ? "Completed" : "Not Completed"));
+                        }
+
+                        // Task deadline notification
+                        if (setTask.taskNotification(3)) {
+                            System.out.println("Notification: Reminder!" + setTask.getTaskTitle()
+                                    + " due on " + setTask.getTaskDeadline() + ".");
+                        }
                     }
                 }
             }
