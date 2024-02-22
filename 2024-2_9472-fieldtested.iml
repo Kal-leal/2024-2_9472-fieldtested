@@ -9,7 +9,7 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="javafx-swt" level="application" />
-    <orderEntry type="library" name="lib" level="project" />
     <orderEntry type="library" name="JavaF1X" level="application" />
+    <orderEntry type="library" name="lib" level="project" />
   </component>
 </module>

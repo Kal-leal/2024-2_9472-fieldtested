@@ -1,6 +1,7 @@
 package Client;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 /**
@@ -9,7 +10,9 @@ import java.util.*;
  */
 public class Project {
     // Private attributes
-    private final String projectName;
+    private String projectName;
+    private String projectInformation;
+    private LocalDate projectSubmissionDate;
     private final List<Member> projectMembers;
     private final Map<Member, List<TaskMgmt>> projectTask;
 
@@ -17,14 +20,12 @@ public class Project {
      * Constructor for the project class
      * @param projName The string name for the project
      */
-    public Project(String projName) {
+    public Project(String projName, String projectInfo, LocalDate projectSub) {
         projectName = projName;
+        projectInformation = projectInfo;
+        projectSubmissionDate = projectSub;
         projectMembers = new ArrayList<>();
         projectTask = new HashMap<>();
-    }
-    // Accessor for the project class that return project name
-    public String getProjectName() {
-        return projectName;
     }
 
     /**
@@ -81,6 +82,25 @@ public class Project {
         memberSetTask.add(new TaskMgmt(task_title, task_description, task_deadline, task_priority));
     }
 
+    /**
+     * Accessor/Getter
+     * @return The name of the project.
+     */
+    public String getProjectName() {
+        return projectName;
+    }
+
+    /**
+     * Accessor/Getter
+     * @return The description of the project.
+     */
+    public String getProjectInformation() {return projectInformation;}
+
+    /**
+     * Accessor/Getter
+     * @return The date was set in the project.
+     */
+    public LocalDate getProjectSubmissionDate() {return projectSubmissionDate;}
 
     /**
      * Accessor
@@ -97,4 +117,22 @@ public class Project {
     public Map<Member, List<TaskMgmt>> getProjectTask() {
         return projectTask;
     }
+
+    /**
+     * Mutator/Setter
+     * @param projName Set the name of the project.
+     */
+    public void setProjectName(String projName) {this.projectName = projName;}
+
+    /**
+     * Mutator/Getter
+     * @param projInfo Set the description of the project.
+     */
+    public void setProjectInformation(String projInfo) {projectInformation = projInfo;}
+
+    /**
+     * Mutator/Setter
+     * @param projectSubmissionDate Set the due date of the project.
+     */
+    public void setProjectSubmissionDate(LocalDate projectSubmissionDate) {this.projectSubmissionDate = projectSubmissionDate;}
 }

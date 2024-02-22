@@ -125,10 +125,16 @@ public static class ProjectMgmtClient {
          * @return The project name.
          * @throws IOException Handler exception for user input error.
          */
+
+        //Will call addProject method in the server
         private static Project createProject(BufferedReader keyboard) throws IOException {
             System.out.println("Enter project name: ");
             String project_name = keyboard.readLine();
-            return new Project(project_name);
+            System.out.println("Enter project description: ");
+            String project_desc = keyboard.readLine();
+            System.out.println("Enter the deadline for the project: ");
+            LocalDate project_date  = LocalDate.parse(keyboard.readLine());
+            return new Project(project_name, project_desc, project_date);
         }
 
         /**
@@ -175,6 +181,8 @@ public static class ProjectMgmtClient {
          * @param keyboard The BufferedReader object will read the input from the user.
          * @throws IOException The handler exception occurs if reading of input has errors.
          */
+
+        //Will call removeProjectMemberServer method
         private static void removeProjectMember(Project projectPhase, BufferedReader keyboard) throws IOException {
             // Remove member in the project
             System.out.println("Enter member email to remove: ");
@@ -194,6 +202,8 @@ public static class ProjectMgmtClient {
          * @param keyboard The BufferedReader object will read the input from the user.
          * @throws IOException The handler exception occurs if reading of input has errors.
          */
+
+        //Will call assignTaskServer method in the server
         private static void assignTasks(Project projectPhase, BufferedReader keyboard) throws IOException {
             String memberEmailInput;
             // Assign task to members
@@ -213,6 +223,9 @@ public static class ProjectMgmtClient {
      * @param keyboard The BufferedReader object will read the input from the user.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
+
+
+    //This method will probably call the addTask method (Server)
     private static void assignTaskToMembers(Project projectPhase, String membersEmail, BufferedReader keyboard) throws IOException {
         // Create title for the member task
         System.out.println("Task title: ");
@@ -238,6 +251,7 @@ public static class ProjectMgmtClient {
         System.out.println("Task priority: ");
         int taskPriorityInput = Integer.parseInt(keyboard.readLine());
 
+        // Populate
         projectPhase.assignedTask(membersEmail, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
     }
 
@@ -245,9 +259,14 @@ public static class ProjectMgmtClient {
      * THis method display the contents of the project.
      * @param displayProjectContent The object identifier that will display all the information from the project and each member tasks/
      */
+
+    //Will call getAllProjects Method (Server)
     private static void displayProjectDetails(Project displayProjectContent) {
         System.out.println();
-        System.out.println("Project " + displayProjectContent.getProjectName());
+        System.out.println("Project name: " + displayProjectContent.getProjectName());
+        System.out.println("Description: " + displayProjectContent.getProjectInformation());
+        System.out.println("Due date: " + displayProjectContent.getProjectSubmissionDate());
+        System.out.println("---------------------------------------------------------------");
         System.out.println("Members: ");
         for (Member members : displayProjectContent.getProjectMembers()) {
             System.out.println("- " + members.getMemEmail());
@@ -280,5 +299,10 @@ public static class ProjectMgmtClient {
             }
         }
     }
+    //Method to remove/delete the whole project (client)- will call removeProject in the server
+    //Method to edit projectName (Client) - will call updateProjectName (server)
+    //Method to edit projectDescription (Client) - will call updateProjDescription (server)
+    //Method to edit projectDueDate (Client) - will call updateProjDueDate (server)
+
 
 }

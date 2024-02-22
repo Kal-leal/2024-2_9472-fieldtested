@@ -89,7 +89,7 @@ public class ProjectManager {
         }
         return maxId + 1;
     }
-
+    /*
     // Method to retrieve all projects with necessary details (Name, Due Date)
     public void getAllProjects() {
         try {
@@ -136,33 +136,12 @@ public class ProjectManager {
             System.out.println("Error retrieving projects: " + e.getMessage());
         }
     }
-
+    */
     // Method to add a task to a specific project
-    public void addTask(String projectName) {
-        if (projectName == null || projectName.isEmpty()) {
-            System.out.println("Invalid project name.");
+    public void addTask(String projectName, String taskName, String taskDescription, String dueDate, List<String> members) {
+        if (projectName == null || projectName.isEmpty() || taskName == null || taskName.isEmpty() || taskDescription == null || taskDescription.isEmpty() || dueDate == null || dueDate.isEmpty()) {
+            System.out.println("Invalid task data. Project name, task name, description, and due date are required.");
             return;
-        }
-
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Enter task name:");
-        String taskName = scanner.nextLine().trim();
-
-        System.out.println("Enter task description:");
-        String taskDescription = scanner.nextLine().trim();
-
-        System.out.println("Enter task due date:");
-        String dueDate = scanner.nextLine().trim();
-
-        System.out.println("Enter task members (comma-separated):");
-        String membersInput = scanner.nextLine().trim();
-        List<String> members = new ArrayList<>();
-        if (!membersInput.isEmpty()) {
-            String[] memberArray = membersInput.split(",");
-            for (String member : memberArray) {
-                members.add(member.trim());
-            }
         }
 
         try {
@@ -254,7 +233,7 @@ public class ProjectManager {
         }
     }
     //Method to remove project Member: reads the xml file, removes member from list, then updates xml.
-    public void removeProjectMember(String projectName, String memberName) {
+    public void removeProjectMemberServer (String projectName, String memberName) {
         if (projectName == null || projectName.isEmpty() || memberName == null || memberName.isEmpty()) {
             System.out.println("Invalid project or member name.");
             return;
@@ -304,7 +283,128 @@ public class ProjectManager {
             System.out.println("Error removing project member: " + e.getMessage());
         }
     }
+    // Method to update the project name in the XML file
+    public void updateProjectName(String oldName, String newName) {
+        if (oldName == null || oldName.isEmpty() || newName == null || newName.isEmpty()) {
+            System.out.println("Invalid project names.");
+            return;
+        }
 
+        try {
+            File file = new File("res/projects.xml");
+            if (!file.exists()) {
+                System.out.println("No projects found.");
+                return;
+            }
+
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(file);
+
+            NodeList projectNodes = doc.getElementsByTagName("project");
+            for (int i = 0; i < projectNodes.getLength(); i++) {
+                Element projectElement = (Element) projectNodes.item(i);
+                String name = projectElement.getElementsByTagName("name").item(0).getTextContent();
+                if (name.equals(oldName)) {
+                    // Update project name
+                    projectElement.getElementsByTagName("name").item(0).setTextContent(newName);
+                    System.out.println("Project name updated successfully.");
+                    break;
+                }
+            }
+
+            // Write the updated XML back to the file
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            DOMSource source = new DOMSource(doc);
+            StreamResult result = new StreamResult(file);
+            transformer.transform(source, result);
+        } catch (ParserConfigurationException | IOException | TransformerException | SAXException e) {
+            System.out.println("Error updating project name: " + e.getMessage());
+        }
+    }
+
+    // Method to update the project description in the XML file
+    public void updateProjectDescription(String projectName, String newDescription) {
+        if (projectName == null || projectName.isEmpty() || newDescription == null || newDescription.isEmpty()) {
+            System.out.println("Invalid project name or description.");
+            return;
+        }
+
+        try {
+            File file = new File("res/projects.xml");
+            if (!file.exists()) {
+                System.out.println("No projects found.");
+                return;
+            }
+
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(file);
+
+            NodeList projectNodes = doc.getElementsByTagName("project");
+            for (int i = 0; i < projectNodes.getLength(); i++) {
+                Element projectElement = (Element) projectNodes.item(i);
+                String name = projectElement.getElementsByTagName("name").item(0).getTextContent();
+                if (name.equals(projectName)) {
+                    // Update project description
+                    projectElement.getElementsByTagName("description").item(0).setTextContent(newDescription);
+                    System.out.println("Project description updated successfully.");
+                    break;
+                }
+            }
+
+            // Write the updated XML back to the file
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            DOMSource source = new DOMSource(doc);
+            StreamResult result = new StreamResult(file);
+            transformer.transform(source, result);
+        } catch (ParserConfigurationException | IOException | TransformerException | SAXException e) {
+            System.out.println("Error updating project description: " + e.getMessage());
+        }
+    }
+
+    // Method to update the project due date in the XML file
+    public void updateProjectDueDate(String projectName, String newDueDate) {
+        if (projectName == null || projectName.isEmpty() || newDueDate == null || newDueDate.isEmpty()) {
+            System.out.println("Invalid project name or due date.");
+            return;
+        }
+
+        try {
+            File file = new File("res/projects.xml");
+            if (!file.exists()) {
+                System.out.println("No projects found.");
+                return;
+            }
+
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(file);
+
+            NodeList projectNodes = doc.getElementsByTagName("project");
+            for (int i = 0; i < projectNodes.getLength(); i++) {
+                Element projectElement = (Element) projectNodes.item(i);
+                String name = projectElement.getElementsByTagName("name").item(0).getTextContent();
+                if (name.equals(projectName)) {
+                    // Update project due date
+                    projectElement.getElementsByTagName("dueDate").item(0).setTextContent(newDueDate);
+                    System.out.println("Project due date updated successfully.");
+                    break;
+                }
+            }
+
+            // Write the updated XML back to the file
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            DOMSource source = new DOMSource(doc);
+            StreamResult result = new StreamResult(file);
+            transformer.transform(source, result);
+        } catch (ParserConfigurationException | IOException | TransformerException | SAXException e) {
+            System.out.println("Error updating project due date: " + e.getMessage());
+        }
+    }
 
     // Constructor
     public ProjectManager() {
