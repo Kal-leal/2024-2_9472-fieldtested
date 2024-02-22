@@ -1,5 +1,6 @@
 package mvc;
 
+Addimport Server.TaskManager;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -16,28 +17,36 @@ import javafx.scene.input.MouseEvent;
 
 import javafx.scene.control.*;
 import javafx.stage.StageStyle;
-
+import javafx.scene.control.RadioButton;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 
 public class EntryController extends Application implements EventHandler<ActionEvent> {
     private Stage stage = new Stage();
+    TaskManager taskManager = new TaskManager();
 
     @FXML
-    private TextField entryField, nameField, usernameField, emailField, taskName, taskDesc;
+    private TextField entryField, nameField, usernameField, emailField, taskName, taskDesc, priority1, nameofMembertask;
     @FXML
     private PasswordField passwordField, confirmPasswordField;
     @FXML
-    private Label errorLabel;
+    private Label errorLabel, errorLabel1;
     @FXML
     private Button loginButton, registerButton, closeButton, createTaskButton, createProjectButton, createPostButton, backButton;
     @FXML
     private ChoiceBox<String> roleSelect;
     @FXML
-    private RadioButton highestPriority, moderatePriority, lowestPriority;
+    private RadioButton highestPriority;
+    @FXML
+    private RadioButton moderatePriority;
+    @FXML
+    private RadioButton lowestPriority;
     @FXML
     private DatePicker deadline;
 
@@ -110,7 +119,6 @@ public class EntryController extends Application implements EventHandler<ActionE
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
-
             if (entryField.getText().isEmpty() && passwordField.getText().isEmpty()) {
                 errorLabel.setText("Incomplete credentials, Try again.");
             } else {
@@ -128,8 +136,9 @@ public class EntryController extends Application implements EventHandler<ActionE
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
+
+
 
     // Method for checking registration credentials
     private void checkRegister(Stage registerStage) {
@@ -214,6 +223,53 @@ public class EntryController extends Application implements EventHandler<ActionE
         getAndClose(actionEvent);
         changeScene("TaskCreation.fxml", "Create Task");
     }
+
+
+    public void createnewTask(ActionEvent createNewTask) {
+        try (Socket socket = new Socket("localhost", 8888);
+             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+            String selectedDate = getdate();
+            String priority = priority1.getText();
+            String taskDetails = taskName.getText() + "," + taskDesc.getText() + ","+nameofMembertask.getText() + "," + priority + "," + selectedDate;
+            if (taskName.getText().isEmpty() || taskDesc.getText().isEmpty() || priority1.getText().isEmpty() || nameofMembertask.getText().isEmpty()) {
+                errorLabel1.setText("Incomplete input, Try Again");
+            }
+            else if(!priority1.getText().equals("1") && !priority1.getText().equals("2") && !priority1.getText().equals("3")){
+                errorLabel1.setText("Number not allowed");
+            }
+            else if (getdate().isEmpty()) {
+            errorLabel1.setText("No date selected means No due date"); // Display error message for no date selected
+            }else errorLabel1.setText("Success");
+            taskManager.addTask(taskName.getText(), taskDesc.getText(), selectedDate, "Your Project Name", Collections.singletonList(nameofMembertask.getText()));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+//    this does not work so i used a text field
+//    public String handleRadioButton(ActionEvent event) {
+//        if (highestPriority.isSelected()) {
+//            highestPriority.getText();
+//        } else if (moderatePriority.isSelected()) {
+//            moderatePriority.getText();
+//        } else if (moderatePriority.isSelected()) {
+//            lowestPriority.getText();
+//        }
+//        return "Invalid";
+//    }
+
+    // to get date for task creation
+public String getdate() {
+    LocalDate selectedDate = deadline.getValue();
+    if (selectedDate != null) {
+        // Format the selected date
+        return selectedDate.format(DateTimeFormatter.ofPattern("MM-dd-yy"));
+    } else {
+        // Handle case where no date is selected
+        return "";
+    }
+}
 
     // Create post window
     public void createPost(ActionEvent actionEvent) throws Exception {

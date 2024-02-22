@@ -1,7 +1,15 @@
 package Server;
 import org.w3c.dom.*;
+import org.xml.sax.SAXException;
+
 import javax.xml.parsers.*;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 public class TaskManager {
     // Method to get all tasks sorted by due date
@@ -52,4 +60,62 @@ public class TaskManager {
         }
     }
 
+    // New method for the mvc, using the UI in adding tasks for members
+    public void addTask(String name, String description, String dueDate, String projectName, List<String> members) {
+        try {
+            File file = new File("TaskInfos/tasks.xml");
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc;
+            if (file.exists()) {
+                doc = dBuilder.parse(file);
+                doc.getDocumentElement().normalize();
+            } else {
+                doc = dBuilder.newDocument();
+                Element rootElement = doc.createElement("tasks");
+                doc.appendChild(rootElement);
+            }
+
+            Element taskElement = doc.createElement("task");
+
+            Element nameElement = doc.createElement("name");
+            nameElement.appendChild(doc.createTextNode(name));
+            taskElement.appendChild(nameElement);
+
+            Element descriptionElement = doc.createElement("description");
+            descriptionElement.appendChild(doc.createTextNode(description));
+            taskElement.appendChild(descriptionElement);
+
+            Element dueDateElement = doc.createElement("dueDate");
+            dueDateElement.appendChild(doc.createTextNode(dueDate));
+            taskElement.appendChild(dueDateElement);
+
+            Element projectNameElement = doc.createElement("projectName");
+            projectNameElement.appendChild(doc.createTextNode(projectName));
+            taskElement.appendChild(projectNameElement);
+
+            for (String member : members) {
+                Element memberElement = doc.createElement("member");
+                memberElement.appendChild(doc.createTextNode(member));
+                taskElement.appendChild(memberElement);
+            }
+
+            Node root = doc.getDocumentElement();
+            root.appendChild(taskElement);
+
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            DOMSource source = new DOMSource(doc);
+            StreamResult result = new StreamResult(new FileWriter(file));
+            transformer.transform(source, result);
+
+            System.out.println("Task added successfully.");
+
+        } catch (ParserConfigurationException | SAXException | IOException e) {
+            System.out.println("Error adding task: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
+
