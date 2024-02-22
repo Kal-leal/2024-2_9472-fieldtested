@@ -89,7 +89,7 @@ public class ProjectManager {
         }
         return maxId + 1;
     }
-
+    /*
     // Method to retrieve all projects with necessary details (Name, Due Date)
     public void getAllProjects() {
         try {
@@ -136,33 +136,12 @@ public class ProjectManager {
             System.out.println("Error retrieving projects: " + e.getMessage());
         }
     }
-
+    */
     // Method to add a task to a specific project
-    public void addTask(String projectName) {
-        if (projectName == null || projectName.isEmpty()) {
-            System.out.println("Invalid project name.");
+    public void addTask(String projectName, String taskName, String taskDescription, String dueDate, List<String> members) {
+        if (projectName == null || projectName.isEmpty() || taskName == null || taskName.isEmpty() || taskDescription == null || taskDescription.isEmpty() || dueDate == null || dueDate.isEmpty()) {
+            System.out.println("Invalid task data. Project name, task name, description, and due date are required.");
             return;
-        }
-
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Enter task name:");
-        String taskName = scanner.nextLine().trim();
-
-        System.out.println("Enter task description:");
-        String taskDescription = scanner.nextLine().trim();
-
-        System.out.println("Enter task due date:");
-        String dueDate = scanner.nextLine().trim();
-
-        System.out.println("Enter task members (comma-separated):");
-        String membersInput = scanner.nextLine().trim();
-        List<String> members = new ArrayList<>();
-        if (!membersInput.isEmpty()) {
-            String[] memberArray = membersInput.split(",");
-            for (String member : memberArray) {
-                members.add(member.trim());
-            }
         }
 
         try {
