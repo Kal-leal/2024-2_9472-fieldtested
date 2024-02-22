@@ -128,7 +128,11 @@ public static class ProjectMgmtClient {
         private static Project createProject(BufferedReader keyboard) throws IOException {
             System.out.println("Enter project name: ");
             String project_name = keyboard.readLine();
-            return new Project(project_name);
+            System.out.println("Enter project description: ");
+            String project_desc = keyboard.readLine();
+            System.out.println("Enter the deadline for the project: ");
+            LocalDate project_date  = LocalDate.parse(keyboard.readLine());
+            return new Project(project_name, project_desc, project_date);
         }
 
         /**
@@ -238,6 +242,7 @@ public static class ProjectMgmtClient {
         System.out.println("Task priority: ");
         int taskPriorityInput = Integer.parseInt(keyboard.readLine());
 
+        // Populate
         projectPhase.assignedTask(membersEmail, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
     }
 
@@ -247,7 +252,10 @@ public static class ProjectMgmtClient {
      */
     private static void displayProjectDetails(Project displayProjectContent) {
         System.out.println();
-        System.out.println("Project " + displayProjectContent.getProjectName());
+        System.out.println("Project name: " + displayProjectContent.getProjectName());
+        System.out.println("Description: " + displayProjectContent.getProjectInformation());
+        System.out.println("Due date: " + displayProjectContent.getProjectSubmissionDate());
+        System.out.println("---------------------------------------------------------------");
         System.out.println("Members: ");
         for (Member members : displayProjectContent.getProjectMembers()) {
             System.out.println("- " + members.getMemEmail());
