@@ -18,27 +18,22 @@ import javafx.scene.control.*;
 import javafx.stage.StageStyle;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-public class EntryController extends Application {
-import java.io.IOException;
-
 public class EntryController extends Application implements EventHandler<ActionEvent> {
     private Stage stage = new Stage();
-    private Scene scene;
-    private Parent root;
 
     @FXML
-    private TextField entryField, nameField, usernameField, emailField;
-    private TextField entryField, usernameField, emailField, taskName, taskDesc;
+    private TextField entryField, nameField, usernameField, emailField, taskName, taskDesc;
     @FXML
     private PasswordField passwordField, confirmPasswordField;
     @FXML
     private Label errorLabel;
     @FXML
-    private Button loginButton, registerButton, closeButton, createTaskButton, backButton;
+    private Button loginButton, registerButton, closeButton, createTaskButton, createProjectButton, createPostButton, backButton;
     @FXML
     private ChoiceBox<String> roleSelect;
     @FXML
@@ -84,8 +79,12 @@ public class EntryController extends Application implements EventHandler<ActionE
             } else if (actionEvent.getSource() == closeButton) {
                 Stage currentStage = (Stage) closeButton.getScene().getWindow(); // Get current stage
                 currentStage.close();
+            } else if (actionEvent.getSource() == createProjectButton) {
+                createProject(actionEvent);
+            } else if (actionEvent.getSource() == createPostButton) {
+                createPost(actionEvent);
             } else if (actionEvent.getSource() == createTaskButton) {
-                taskCreation();
+                createTask(actionEvent);
             } else if (actionEvent.getSource() == backButton) {
                 loadAndShowScene("ProjectDashboard.fxml", "Dashboard");
             }
@@ -96,28 +95,35 @@ public class EntryController extends Application implements EventHandler<ActionE
 
     // Login window
     public void login(MouseEvent mouseEvent) throws Exception {
-
-        root = FXMLLoader.load(getClass().getResource("Login.fxml"));
-        stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.setTitle("WorkEase | Login");
-        stage.setScene(scene);
-        stage.centerOnScreen();
-        stage.show();
+        getAndClose(mouseEvent);
+        changeScene("Login.fxml", "Login");
     }
 
-    public void userLogin(ActionEvent event) throws Exception {
-//        checkLogin((Stage) ((Node) event.getSource()).getScene().getWindow());
+    // Register window
+    public void register(MouseEvent mouseEvent) throws Exception {
+        getAndClose(mouseEvent);
+        changeScene("Register.fxml", "Register");
+    }
+
+    // Method for checking login credentials
+    private void checkLogin() {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
-            writer.println("LOGIN," + entryField.getText() + "," + passwordField.getText());
-            String response = reader.readLine();
-            if ("LOGIN_SUCCESS".equals(response)) {
-                changeScene("ProjectDashboard.fxml", (Stage) ((Node) event.getSource()).getScene().getWindow(), "Dashboard");
+
+            if (entryField.getText().isEmpty() && passwordField.getText().isEmpty()) {
+                errorLabel.setText("Incomplete credentials, Try again.");
             } else {
-                errorLabel.setText("Incorrect credentials, Try again.");
+                writer.println("LOGIN," + entryField.getText() + "," + passwordField.getText());
+                String response = reader.readLine();
+
+                if ("LOGIN_SUCCESS".equals(response)) {
+                    loadAndShowScene("Landing.fxml", "Landing");
+                } else {
+                    entryField.clear();
+                    passwordField.clear();
+                    errorLabel.setText("Incorrect credentials, Try again.");
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -125,70 +131,30 @@ public class EntryController extends Application implements EventHandler<ActionE
 
     }
 
-    private void checkLogin(Stage stage) throws Exception {
-        // todo: check if both username/email and password matches each other in the xml file
-//            if (entryField.getText().equals("user") && passwordField.getText().equals("root")) {
-//                changeScene("ProjectDashboard.fxml", stage, "Dashboard");
-//            } else if (entryField.getText().isEmpty() || passwordField.getText().isEmpty()) {
-//                errorLabel.setText("Incomplete input, Try Again.");
-//            } else {
-//                errorLabel.setText("Incorrect credentials, Try again.");
-//            }
-    }
-
-    // Register portion
-    public void register(MouseEvent mouseEvent) throws Exception {
-        root = FXMLLoader.load(getClass().getResource("Register.fxml"));
-        stage = (Stage)((Node)mouseEvent.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setResizable(false);
-        stage.setTitle("WorkEase | Register");
-        stage.setScene(scene);
-        stage.centerOnScreen();
-        stage.show();
-    }
-
-    // Check login credentials
-    private void checkLogin() throws Exception {
-        // todo: check if both username/email and password matches each other in the xml file
-            if (entryField.getText().equals("user") && passwordField.getText().equals("root")) {
-                stage.close();
-                changeScene("Landing.fxml", "Main");
-            } else if (entryField.getText().isEmpty() || passwordField.getText().isEmpty()) {
-                errorLabel.setText("Incomplete input, Try Again.");
-                entryField.clear();
-                passwordField.clear();
-            } else {
-                errorLabel.setText("Incorrect credentials, Try again.");
-                entryField.clear();
-                passwordField.clear();
-            }
-    }
-
-    private void checkRegister(Stage stage) throws Exception {
+    // Method for checking registration credentials
+    private void checkRegister(Stage registerStage) {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
-            if (usernameField.getText().isEmpty() && emailField.getText().isEmpty()
-                && passwordField.getText().isEmpty() && confirmPasswordField.getText().isEmpty()) {
+
+            if (usernameField.getText().isEmpty() && emailField.getText().isEmpty() && passwordField.getText().isEmpty() && confirmPasswordField.getText().isEmpty()) {
                 errorLabel.setText("Incomplete input, Try Again.");
             } else if (!passwordField.getText().equals(confirmPasswordField.getText())) {
+                passwordField.clear();
+                confirmPasswordField.clear();
                 errorLabel.setText("Password do not match, Try Again.");
             } else {
-                writer.println("CREATE_ACCOUNT,"+ emailField.getText() + ","+nameField.getText() + "," + usernameField.getText() + "," + passwordField.getText()+","+confirmPasswordField.getText());
+                writer.println("CREATE_ACCOUNT," + emailField.getText() + "," + nameField.getText() + "," + usernameField.getText() + "," + passwordField.getText() + "," + confirmPasswordField.getText());
                 String response = reader.readLine();
-                if ("CREATE_ACCOUNT,".equals(response)) {
+                if ("ACCOUNT_CREATED".equals(response)) {
                     try {
-                    stage.close(); // CLose the register window
-                    FXMLLoader success = new FXMLLoader(getClass().getResource("RegisterConfirmed.fxml"));
-                    Parent root1 = success.load();
-                    Stage stage1 = new Stage();
-                    stage1.initStyle(StageStyle.UNDECORATED);
-                    stage1.setTitle("Success");
-                    stage1.setScene(new Scene(root1));
-                    stage1.show();
-                }catch (Exception e) {
+                        showRegisterSuccess(registerStage);
+                    } catch (Exception e) {
                         e.printStackTrace();
+                    } finally {
+                        emailField.clear();
+                        passwordField.clear();
+                        confirmPasswordField.clear();
                     }
                 } else {
                     errorLabel.setText("Incorrect credentials, Try again.");
@@ -230,7 +196,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("Landing.fxml", "Main");
     }
 
-    //Dashboard Portion
+    // Dashboard Portion
     public void projectDashboard(ActionEvent actionEvent) throws Exception {
         // todo: check if the text of the selected workspace matches in the xml file, and load its contents
         getAndClose(actionEvent);
@@ -249,18 +215,13 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("TaskCreation.fxml", "Create Task");
     }
 
-    private void taskCreation() {
-    }
-
     // Create post window
     public void createPost(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
         changeScene("Createpost.fxml", "Create Post");
     }
 
-
     public static void main(String[] args) {
         launch(args);
     }
-
 }

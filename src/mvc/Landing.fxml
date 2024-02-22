@@ -56,7 +56,7 @@
                         <AnchorPane prefHeight="200.0" prefWidth="200.0" />
                         <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="4.0" layoutY="10.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="135.0" styleClass="createItem" stylesheets="@../res/style.css" text="Create" />
+                        <Button layoutX="4.0" layoutY="10.0" mnemonicParsing="false" onAction="#handle" prefHeight="35.0" prefWidth="135.0" styleClass="createItem" stylesheets="@../res/style.css" text="Create" />
                      </children>
                         </AnchorPane>
                         <AnchorPane prefHeight="58.0" prefWidth="591.0">
