@@ -1,232 +1,168 @@
 package Client;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.time.*;
 import java.time.format.DateTimeParseException;
-import java.time.LocalDate;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
-/**
- * The Member class represents the members information
- * that will retrieve in adding of member in creation of project.
- */
-class Member{
-    // private attributes
-    private String memEmail;
+public class ProjectMgmtClient {
 
-    /**
-     * Constructor
-     * @param mEmail The parameter will store the member email to a string
-     */
-    public Member(String mEmail) {memEmail = mEmail;}
+    public static void main(String[] args) throws IOException{
+        BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
+        ProjectClient newProject = null;
+        try {
+            newProject = createProject(keyboard);
+            addAndRemoveMembers(newProject, keyboard);
+            assignTasks(newProject, keyboard);
+            updateTaskDetails(newProject, keyboard);
+            updateDaProject(newProject, keyboard);
+            deleteDaProject(newProject, keyboard);
+        } catch (DateTimeParseException | IOException dateTimeErrors) {
+            System.err.println("Error: " + dateTimeErrors);
+        } finally {
+            keyboard.close();
+        }
 
-    /**
-     * Setter/Mutator of Member class
-     * @param inputEmail The parameter takes the user input as string
-     */
-    public void setMemEmail(String inputEmail) {memEmail = inputEmail;}
-
-    /**
-     * Getter/Accessor
-     * @return The email of the member
-     */
-    public String getMemEmail() {return memEmail;}
-}
-
-/**
- * This class represents the model for assigning of task
- * in making of the project.
- */
-class TaskMgmt {
-    // Private attributes
-    private String taskTitle;
-    private String taskDescription;
-    private LocalDate taskDeadline;
-    private int taskPriority;
-    private boolean taskCompleted;
-
-    /**
-     * Constructors
-     * @param tTitle The title of the task.
-     * @param tDesc The description of the task.
-     * @param tDate The date when will the task be done.
-     * @param tPriority The level of task is given.
-     */
-    public TaskMgmt(String tTitle, String tDesc, LocalDate tDate, int tPriority) {
-        taskTitle = tTitle;
-        taskDescription = tDesc;
-        taskDeadline = tDate;
-        taskPriority = tPriority;
-        taskCompleted = false;
-    }
-
-    // Mutators and Accessors of the TaskMgmt class
-    public void setTaskTitle(String createTitle) {taskTitle = createTitle;}
-    public void setTaskDescription(String createDescription) {taskDescription = createDescription;}
-    public void setTaskDeadline(LocalDate dueDate) {taskDeadline = dueDate;}
-    public void setTaskPriority(int taskPriority) {this.taskPriority = taskPriority;}
-    public void setTaskCompleted(boolean taskCompleted) {this.taskCompleted = taskCompleted;}
-    public String getTaskTitle() {return taskTitle;}
-    public String getTaskDescription() {return taskDescription;}
-
-    public LocalDate getTaskDeadline() {return taskDeadline;}
-
-    public int getTaskPriority() {return taskPriority;}
-
-    public boolean isTaskCompleted() {return taskCompleted;}
-
-    /**
-     * This method prompt the user if the days is over the deadline
-     * @param daysBefore The gap between days before the deadline.
-     * @return True if the days near the deadline, otherwise false.
-     */
-    public boolean taskNotification(int daysBefore) {
-        LocalDate current = LocalDate.now();
-        LocalDate deadlineApproach = taskDeadline.minusDays(daysBefore);
-        return current.isAfter(deadlineApproach) && current.isBefore(taskDeadline);
+        if (newProject!= null) {
+            displayProjectInfo(newProject);
+        }
     }
 
     /**
-     * The main class for project management class
+     * This method creates a project
+     * @param keyboard The user input
+     * @return The project name.
+     * @throws IOException Handler exception for user input error.
      */
-public static class ProjectMgmtClient {
-        public static void main(String[] args) throws IOException {
-            // User input
-            BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
-            // Initialize the new project as null
-            Project newProject = null;
 
-            try {
-                // Create project
-                newProject = createProject(keyboard);
+    private static ProjectClient createProject(BufferedReader keyboard) throws IOException {
+        System.out.println("Enter project name: ");
+        String enterProjName = keyboard.readLine();
+        System.out.println("Enter project description: ");
+        String enterProjDescription = keyboard.readLine();
+        System.out.println("Enter project deadline: ");
+        LocalDateTime enterProjDeadline = LocalDateTime.parse(keyboard.readLine());
+        return new ProjectClient(enterProjName, enterProjDescription, enterProjDeadline);
+    }
 
-                // Add and remove of member in the project
-                addAndRemoveMembers(newProject, keyboard);
-
-                // Assign task to members
-                assignTasks(newProject, keyboard);
-
-                // Error handler for date time format and user input
-            } catch (DateTimeParseException | IOException userError) {
-                System.err.println("Error: " + userError);
-            } finally {
-                keyboard.close();
-            }
-
-            if (newProject != null) {
-                displayProjectDetails(newProject);
-            }
+    /**
+     * This method deletes the whole project permanently.
+     * @param deletePermanently The deletePermanently allows the user to perform deletion of a project.
+     * @param keyboard The BufferedReader reads the user input.
+     * @throws IOException The error handler that will prompt the user if an error occurs.
+     */
+    private static void deleteDaProject(ProjectClient deletePermanently, BufferedReader keyboard) throws IOException {
+        if (deletePermanently == null) {
+            System.out.println("There is no existing project.");
+            return;
         }
 
-        /**
-         * This method create project
-         * @param keyboard The user input
-         * @return The project name.
-         * @throws IOException Handler exception for user input error.
-         */
-
-        //Will call addProject method in the server
-        private static Project createProject(BufferedReader keyboard) throws IOException {
-            System.out.println("Enter project name: ");
-            String project_name = keyboard.readLine();
-            System.out.println("Enter project description: ");
-            String project_desc = keyboard.readLine();
-            System.out.println("Enter the deadline for the project: ");
-            LocalDate project_date  = LocalDate.parse(keyboard.readLine());
-            return new Project(project_name, project_desc, project_date);
-        }
-
-        /**
-         * This method allows the user to add and remove member from the project
-         * @param projectPhase The projectPhase identifier object which member will add or remove from the project.
-         * @param keyboard The BufferedReader object will read the user input.
-         * @throws IOException The handler exception occurs if reading of input has errors.
-         */
-        private static void addAndRemoveMembers(Project projectPhase, BufferedReader keyboard) throws IOException {
-            String project_action;
-            do {
-                System.out.println("Add or remove project members");
-                project_action = keyboard.readLine();
-                switch (project_action.toLowerCase()) {
-                    case "add":
-                        addProjectMember(projectPhase, keyboard);
-                        break;
-                    case "remove":
-                        removeProjectMember(projectPhase, keyboard);
-                        break;
-                    case "done":
-                        break;
-                    default:
-                        System.out.println("Invalid input");
-                }
-            } while (!project_action.equalsIgnoreCase("done"));
-        }
-
-        /**
-         * This method adds member to the created project
-         * @param projectPhase The projectPhase identifier object which add member to the project.
-         * @param keyboard The BufferedReader object will read the input from the user.
-         * @throws IOException The handler exception occurs if reading of input has errors.
-         */
-        private static void addProjectMember(Project projectPhase, BufferedReader keyboard) throws IOException {
-            System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
-            String memberEmailInput = keyboard.readLine();
-            projectPhase.addMembers(memberEmailInput);
-        }
-
-        /**
-         * This method remove member from the project
-         * @param projectPhase The projectPhase identifier object which add member to the project.
-         * @param keyboard The BufferedReader object will read the input from the user.
-         * @throws IOException The handler exception occurs if reading of input has errors.
-         */
-
-        //Will call removeProjectMemberServer method
-        private static void removeProjectMember(Project projectPhase, BufferedReader keyboard) throws IOException {
-            // Remove member in the project
-            System.out.println("Enter member email to remove: ");
-            String removeMail = keyboard.readLine();
-            // Indicate if member email is removed or not
-            boolean isRemoved = projectPhase.removeMember(removeMail);
-            if (isRemoved) {
-                System.out.println("Member remove successfully.");
+        System.out.println("Are you sure you want to delete the project? (yes or no): ");
+        try {
+            String confirmation = keyboard.readLine().toLowerCase();
+            if (confirmation.equals("yes")) {
+                deletePermanently.deleteProject();
+                System.out.println("Project successfully deleted.");
             } else {
-                System.out.println("Member email do not exist.");
+                System.out.println("Canceled.");
             }
+        } catch (IOException ex) {
+            System.err.println("Error reading input.");
         }
+    }
 
-        /**
-         * This method assigned task to specific member from the project.
-         * @param projectPhase The projectPhase identifier object which add member to the project.
-         * @param keyboard The BufferedReader object will read the input from the user.
-         * @throws IOException The handler exception occurs if reading of input has errors.
-         */
+    /**
+     * This method allows the user to add and remove member from the project
+     * @param insideProject The insideProject identifier object which member will add or remove from the project.
+     * @param keyboard The BufferedReader object will read the user input.
+     * @throws IOException The handler exception occurs if reading of input has errors.
+     */
 
-        //Will call assignTaskServer method in the server
-        private static void assignTasks(Project projectPhase, BufferedReader keyboard) throws IOException {
-            String memberEmailInput;
-            // Assign task to members
-            System.out.println("Assign task to project members");
-            do {
-                System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
-                memberEmailInput = keyboard.readLine();
-            } while (!memberEmailInput.equalsIgnoreCase("done"));
-            assignTaskToMembers(projectPhase, memberEmailInput, keyboard);
+    private static void addAndRemoveMembers(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+        String performAction;
+
+        do {
+            System.out.println("[Add or Remove] members");
+            performAction = keyboard.readLine();
+
+            switch (performAction.toLowerCase()) {
+                case "add":
+                    addMemberToProject(insideProject, keyboard);
+                    break;
+                case "remove":
+                    removeMemberToProject(insideProject, keyboard);
+                    break;
+                case "done":
+                    break;
+                default:
+                    System.out.println("Invalid input.");
+            }
+        } while (!performAction.equalsIgnoreCase("done"));
+    }
+
+    /**
+     * This method adds a member to the created project
+     * @param insideProject The insideProject identifier object that adds member to the project.
+     * @param keyboard The BufferedReader object will read the input from the user.
+     * @throws IOException The handler exception occurs if reading of input has errors.
+     */
+
+    private static void addMemberToProject(ProjectClient insideProject, BufferedReader keyboard) throws IOException{
+        System.out.print("Type [done] if you are done adding members to your project.");
+        System.out.println("Enter email members: ");
+        String enterMembersEmail = keyboard.readLine();
+        insideProject.addMembers(enterMembersEmail);
+    }
+
+    /**
+     * This method remove member from the project
+     * @param insideProject The insideProject identifier object that adds member to the project.
+     * @param keyboard The BufferedReader object will read the input from the user.
+     * @throws IOException The handler exception occurs if reading of input has errors.
+     */
+
+    private static void removeMemberToProject(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+        // Remove member in the project
+        System.out.println("Enter member email to remove: ");
+        String removeMail = keyboard.readLine();
+        // Indicate if member email is removed or not
+        boolean isRemoved = insideProject.removeMember(removeMail);
+        if (isRemoved) {
+            System.out.println("Member remove successfully.");
+        } else {
+            System.out.println("Member email do not exist.");
         }
+    }
+
+    /**
+     * This method assigned a task to a specific member from the project.
+     * @param insideProject The insideProject identifier object that adds member to the project.
+     * @param keyboard The BufferedReader object will read the input from the user.
+     * @throws IOException The handler exception occurs if reading of input has errors.
+     */
+
+    private static void assignTasks(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+        String memberEmailInput;
+        // Assign task to members
+        System.out.println("Assign task to project members");
+        do {
+            System.out.println("Member email (Type 'done' if you are done assigning task to your members): ");
+            memberEmailInput = keyboard.readLine();
+        } while (!memberEmailInput.equalsIgnoreCase("done"));
+        assignTaskToMembers(insideProject, memberEmailInput, keyboard);
+        updateTaskDetails(insideProject, keyboard);
     }
 
     /**
      * THis method assign task to each member being added to the project.
-     * @param projectPhase The projectPhase identifier object which add member to the project.
+     * @param insideProject The insideProject identifier object that adds member to the project.
      * @param membersEmail The email of the members in the project.
      * @param keyboard The BufferedReader object will read the input from the user.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-
-    //This method will probably call the addTask method (Server)
-    private static void assignTaskToMembers(Project projectPhase, String membersEmail, BufferedReader keyboard) throws IOException {
+    private static void assignTaskToMembers(ProjectClient insideProject, String membersEmail, BufferedReader keyboard) throws IOException {
         // Create title for the member task
         System.out.println("Task title: ");
         String taskTitleInput = keyboard.readLine();
@@ -251,33 +187,30 @@ public static class ProjectMgmtClient {
         System.out.println("Task priority: ");
         int taskPriorityInput = Integer.parseInt(keyboard.readLine());
 
-        // Populate
-        projectPhase.assignedTask(membersEmail, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
+        insideProject.assignedTask(membersEmail, taskTitleInput, taskDescInput, taskDeadlineInput, taskPriorityInput);
     }
 
     /**
-     * THis method display the contents of the project.
+     * THis method displays the contents of the project.
      * @param displayProjectContent The object identifier that will display all the information from the project and each member tasks/
      */
 
-    //Will call getAllProjects Method (Server)
-    private static void displayProjectDetails(Project displayProjectContent) {
+    private static void displayProjectInfo(ProjectClient displayProjectContent) {
         System.out.println();
-        System.out.println("Project name: " + displayProjectContent.getProjectName());
-        System.out.println("Description: " + displayProjectContent.getProjectInformation());
-        System.out.println("Due date: " + displayProjectContent.getProjectSubmissionDate());
-        System.out.println("---------------------------------------------------------------");
+        System.out.println("Project " + displayProjectContent.getProjectName());
         System.out.println("Members: ");
-        for (Member members : displayProjectContent.getProjectMembers()) {
+        for (ProjectMembers members : displayProjectContent.getProjectMembers()) {
             System.out.println("- " + members.getMemEmail());
         }
 
         // Project format
         System.out.println("task assigned to members: ");
-        for (Map.Entry<Member, List<TaskMgmt>> projectEntry : displayProjectContent.getProjectTask().entrySet()) {
-            System.out.println("- Member name: " + projectEntry.getKey().getMemEmail());
+        for (Map.Entry<ProjectMembers, List<TaskMgmt>> projectEntry : displayProjectContent.getProjectTask().entrySet()) {
+            ProjectMembers member = projectEntry.getKey();
+            System.out.println("- Member name: " + member.getMemEmail());
             System.out.println("  Task: ");
-            for (TaskMgmt setTask : projectEntry.getValue()) {
+            List<TaskMgmt> tasks = projectEntry.getValue();
+            for (TaskMgmt setTask : tasks) {
                 System.out.println("   - Title: " + setTask.getTaskTitle());
                 System.out.println("     Description: " + setTask.getTaskDescription());
                 System.out.println("     Deadline: " + setTask.getTaskDeadline());
@@ -286,7 +219,7 @@ public static class ProjectMgmtClient {
                 // Check if the days is over the deadline
                 if (!setTask.isTaskCompleted() && setTask.getTaskDeadline().isBefore(LocalDate.now())) {
                     setTask.setTaskCompleted(false);
-                    System.out.println("      Status: " + setTask.getTaskTitle() + "not completed.");
+                    System.out.println("      Status: " + setTask.getTaskTitle() + " not completed.");
                 } else {
                     System.out.println("     Status: " + (setTask.isTaskCompleted() ? "Completed" : "Not Completed"));
                 }
@@ -299,10 +232,85 @@ public static class ProjectMgmtClient {
             }
         }
     }
-    //Method to remove/delete the whole project (client)- will call removeProject in the server
-    //Method to edit projectName (Client) - will call updateProjectName (server)
-    //Method to edit projectDescription (Client) - will call updateProjDescription (server)
-    //Method to edit projectDueDate (Client) - will call updateProjDueDate (server)
 
+    /**
+     * This method allows the user to update their given task.
+     * @param insideProject The insideProject perform the action being chosen by the user to update.
+     * @param keyboard The BufferedReader read the user input.
+     * @throws IOException The error handle if the user enters an invalid input from the choices.
+     */
+    private static void updateTaskDetails(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+        System.out.println("Enter the member email you want to update: ");
+        String updateMemTask = keyboard.readLine();
 
+        TaskMgmt updateInput = insideProject.getMemberTask(updateMemTask);
+
+        if (updateInput != null) {
+            System.out.println("     Title: " + updateInput.getTaskTitle());
+            System.out.println("     Description: " + updateInput.getTaskDescription());
+            System.out.println("     Deadline: " + updateInput.getTaskDeadline());
+            System.out.println("     Priority: " + updateInput.getTaskPriority());
+
+            System.out.println("Which do you want to update from the member task? ");
+            String userUpdate = keyboard.readLine();
+
+            switch (userUpdate) {
+                case "title":
+                    System.out.println("New task title: ");
+                    updateInput.setTaskTitle(keyboard.readLine());
+                    break;
+                case "description":
+                    System.out.println("New task description: ");
+                    updateInput.setTaskDescription(keyboard.readLine());
+                    break;
+                case "deadline":
+                    System.out.println("New task deadline (yyyy-mm-dd): ");
+                    updateInput.setTaskDeadline(LocalDate.parse(keyboard.readLine()));
+                    break;
+                case "priority":
+                    System.out.println("New task priority: ");
+                    updateInput.setTaskPriority(Integer.parseInt(keyboard.readLine()));
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+                    break;
+            }
+        } else {
+            System.out.println("No task assigned to this member.");
+        }
+    }
+
+    /**
+     * THis method allows the user to update the project.
+     * @param daProject The daProject allows the user to update the specific from the project, such as the name, description, and deadline.
+     * @param keyboard The BufferedReader reads the user input.
+     * @throws IOException The error handler that prompts the user if error occurs.
+     */
+    private static void updateDaProject(ProjectClient daProject, BufferedReader keyboard) throws IOException {
+        System.out.print("Do you want to update your project? ");
+        System.out.println("[name]              Update project name");
+        System.out.println("[description]       Update project description");
+        System.out.println("[deadline]          Update project deadline");
+        System.out.println("Type your choice in lower case.");
+
+        String updateByChoice = keyboard.readLine();
+
+        switch (updateByChoice) {
+            case "name":
+                System.out.println("Enter new project name: ");
+                daProject.setProjectName(keyboard.readLine());
+                break;
+            case "description":
+                System.out.println("Enter new project description: ");
+                daProject.setProjectInformation(keyboard.readLine());
+                break;
+            case "deadline":
+                System.out.println("Enter new project deadline (yyyy-mm-dd): ");
+                daProject.setProjectSubmissionDate(LocalDateTime.parse(keyboard.readLine()));
+                break;
+            default:
+                System.out.println("Invalid choice.");
+                break;
+        }
+    }
 }
