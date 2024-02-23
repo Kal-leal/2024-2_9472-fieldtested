@@ -18,7 +18,7 @@
    <children>
       <ImageView fitHeight="768.0" fitWidth="1366.0">
          <image>
-            <Image url="@../res/background.jpeg" />
+            <Image url="@../res/background.png" />
          </image>
       </ImageView>
       <AnchorPane layoutY="-2.0" prefHeight="71.0" prefWidth="1366.0" style="-fx-border-width: 0 0 1 0; -fx-border-color: ffffff;">
@@ -694,7 +694,7 @@
       </AnchorPane>
       <ImageView fitHeight="768.0" fitWidth="1366.0" opacity="0.56">
          <image>
-            <Image url="@../res/background.jpeg" />
+            <Image url="@../res/background.png" />
          </image>
       </ImageView>
       <AnchorPane prefHeight="768.0" prefWidth="1366.0">
