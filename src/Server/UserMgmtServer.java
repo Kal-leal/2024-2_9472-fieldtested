@@ -16,30 +16,31 @@ import java.net.ServerSocket;
 import java.net.Socket;
 
 public class UserMgmtServer {
-
-    private static final int PORT = 8888;
+//
+//    private static final int PORT = 8888;
     private static final String USERS_FOLDER = "LoginInfo/";
     private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com",
             "msn.com", "slu.edu.ph" };
 
-    public static void main(String[] args) {
-        startServer();
-    }
+//      transfered this to server runner
+//    public static void main(String[] args) {
+//        startServer();
+//    }
+//
+//    private static void startServer() {
+//        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
+//            System.out.println("Server listening on port " + PORT);
+//
+//            while (true) {
+//                Socket clientSocket = serverSocket.accept();
+//                new Thread(() -> handleClient(clientSocket)).start();
+//            }
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//    }
 
-    private static void startServer() {
-        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
-            System.out.println("Server listening on port " + PORT);
-
-            while (true) {
-                Socket clientSocket = serverSocket.accept();
-                new Thread(() -> handleClient(clientSocket)).start();
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private static void handleClient(Socket clientSocket) {
+    static void handleClient(Socket clientSocket) {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
                 PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
 
