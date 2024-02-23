@@ -36,7 +36,7 @@ public class EntryController extends Application implements EventHandler<ActionE
     @FXML
     private TextField projectName, projectDesc, taskName, taskDesc, priority1;
     @FXML
-    private TextField role1, role2, role3, role4, member1, member2, member3, member4, nameofMembertask;
+    private TextField member1, member2, member3, member4, nameofMembertask;
     @FXML
     private PasswordField passwordField, confirmPasswordField;
     @FXML
@@ -218,6 +218,35 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("ProjectCreation.fxml", "Create Project");
     }
 
+
+    public void createnewProject() {
+        try (Socket socket = new Socket("localhost", 8888);
+             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+
+            String selectedDate = getdate();
+            String projDetails = projectName.getText() + "," + projectDesc.getText() + "," +
+                    member1.getText() + "," + member2.getText() + "," + member3.getText() + "," +
+                    member4.getText() + "," + selectedDate;
+
+            // Send the project details to the server
+            writer.println("CREATE_PROJECT " + projDetails);
+
+            // Read the response from the server
+            String response = reader.readLine();
+            System.out.println("Server response: " + response);
+
+            // Assuming the response indicates success, update UI or perform further actions
+            if (response.equals("SUCCESS")) {
+                // Perform actions on success (e.g., update UI)
+            } else {
+                // Handle failure (e.g., display error message)
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // Create task window
     public void createTask(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
@@ -247,35 +276,23 @@ public class EntryController extends Application implements EventHandler<ActionE
         }
     }
 
-//    this does not work so i used a text field
-//    public String handleRadioButton(ActionEvent event) {
-//        if (highestPriority.isSelected()) {
-//            highestPriority.getText();
-//        } else if (moderatePriority.isSelected()) {
-//            moderatePriority.getText();
-//        } else if (moderatePriority.isSelected()) {
-//            lowestPriority.getText();
-//        }
-//        return "Invalid";
-//    }
-
-    // to get date for task creation
-public String getdate() {
-    LocalDate selectedDate = deadline.getValue();
-    if (selectedDate != null) {
-        // Format the selected date
-        return selectedDate.format(DateTimeFormatter.ofPattern("MM-dd-yy"));
-    } else {
-        // Handle case where no date is selected
-        return "";
+    public String getdate() {
+        LocalDate selectedDate = deadline.getValue();
+        if (selectedDate != null) {
+            // Format the selected date
+            return selectedDate.format(DateTimeFormatter.ofPattern("MM-dd-yy"));
+        } else {
+            // Handle case where no date is selected
+            return "";
+        }
     }
-}
 
     // Create post window
     public void createPost(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
         changeScene("Createpost.fxml", "Create Post");
     }
+
 
     public static void main(String[] args) {
         launch(args);

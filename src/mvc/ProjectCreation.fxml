@@ -183,38 +183,26 @@
                         </Text>
                   <HBox disable="true" spacing="5.0">
                      <children>
-                              <TextField fx:id="role1" prefHeight="34.0" prefWidth="140.0" promptText="Role #1" styleClass="newTaskField" stylesheets="@../res/style.css">
-                                  <font>
-                                      <Font name="Arial" size="15.0" />
-                                  </font>
-                                  <cursor>
-                                      <Cursor fx:constant="TEXT" />
-                                  </cursor>
-                              </TextField>
-                        <TextField fx:id="role2" prefHeight="34.0" prefWidth="140.0" promptText="Role #2" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Project Lead" textAlignment="CENTER" wrappingWidth="135.19882202148438">
                            <font>
-                              <Font name="Arial" size="15.0" />
+                              <Font name="Arial" size="18.0" />
                            </font>
-                           <cursor>
-                              <Cursor fx:constant="TEXT" />
-                           </cursor>
-                        </TextField>
-                        <TextField fx:id="role3" prefHeight="34.0" prefWidth="140.0" promptText="Role #3" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        </Text>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Member" textAlignment="CENTER" wrappingWidth="124.53201311826706">
                            <font>
-                              <Font name="Arial" size="15.0" />
+                              <Font name="Arial" size="18.0" />
                            </font>
-                           <cursor>
-                              <Cursor fx:constant="TEXT" />
-                           </cursor>
-                        </TextField>
-                        <TextField fx:id="role4" prefHeight="34.0" prefWidth="140.0" promptText="Role #4" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        </Text>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Member" textAlignment="CENTER" wrappingWidth="142.6654361486435">
                            <font>
-                              <Font name="Arial" size="15.0" />
+                              <Font name="Arial" size="18.0" />
                            </font>
-                           <cursor>
-                              <Cursor fx:constant="TEXT" />
-                           </cursor>
-                        </TextField>
+                        </Text>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Member" textAlignment="CENTER" wrappingWidth="143.73208618164062">
+                           <font>
+                              <Font name="Arial" size="18.0" />
+                           </font>
+                        </Text>
                      </children>
                   </HBox>
                   <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Insert Members:">
@@ -224,7 +212,7 @@
                   </Text>
                   <HBox spacing="5.0">
                      <children>
-                        <TextField fx:id="nameofMembertask1" prefHeight="34.0" prefWidth="140.0" promptText="Member #1:" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        <TextField fx:id="member1" prefHeight="34.0" prefWidth="140.0" promptText="Member #1:" styleClass="newTaskField" stylesheets="@../res/style.css">
                            <font>
                               <Font name="Arial" size="15.0" />
                            </font>
@@ -232,7 +220,7 @@
                               <Cursor fx:constant="TEXT" />
                            </cursor>
                         </TextField>
-                        <TextField fx:id="nameofMembertask11" prefHeight="34.0" prefWidth="140.0" promptText="Member #2:" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        <TextField fx:id="member2" prefHeight="34.0" prefWidth="140.0" promptText="Member #2:" styleClass="newTaskField" stylesheets="@../res/style.css">
                            <font>
                               <Font name="Arial" size="15.0" />
                            </font>
@@ -240,7 +228,7 @@
                               <Cursor fx:constant="TEXT" />
                            </cursor>
                         </TextField>
-                        <TextField fx:id="nameofMembertask21" prefHeight="34.0" prefWidth="140.0" promptText="Member #3:" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        <TextField fx:id="member3" prefHeight="34.0" prefWidth="140.0" promptText="Member #3:" styleClass="newTaskField" stylesheets="@../res/style.css">
                            <font>
                               <Font name="Arial" size="15.0" />
                            </font>
@@ -248,7 +236,7 @@
                               <Cursor fx:constant="TEXT" />
                            </cursor>
                         </TextField>
-                        <TextField fx:id="nameofMembertask31" prefHeight="34.0" prefWidth="140.0" promptText="Member #4:" styleClass="newTaskField" stylesheets="@../res/style.css">
+                        <TextField fx:id="member4" prefHeight="34.0" prefWidth="140.0" promptText="Member #4:" styleClass="newTaskField" stylesheets="@../res/style.css">
                            <font>
                               <Font name="Arial" size="15.0" />
                            </font>
