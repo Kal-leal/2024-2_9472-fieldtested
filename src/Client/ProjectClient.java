@@ -4,23 +4,18 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/**
- * This class represents the operation that can be done
- * in the creation of project.
- */
-public class Project {
-    // Private attributes
+public class ProjectClient {
     private String projectName;
     private String projectInformation;
-    private LocalDate projectSubmissionDate;
-    private final List<Member> projectMembers;
-    private final Map<Member, List<TaskMgmt>> projectTask;
+    private LocalDateTime projectSubmissionDate;
+    private final List<ProjectMembers> projectMembers;
+    private final Map<ProjectMembers, List<TaskMgmt>> projectTask;
 
     /**
      * Constructor for the project class
      * @param projName The string name for the project
      */
-    public Project(String projName, String projectInfo, LocalDate projectSub) {
+    public ProjectClient(String projName, String projectInfo, LocalDateTime projectSub) {
         projectName = projName;
         projectInformation = projectInfo;
         projectSubmissionDate = projectSub;
@@ -28,12 +23,17 @@ public class Project {
         projectTask = new HashMap<>();
     }
 
+
+    public void deleteProject() {
+        projectMembers.clear();
+        projectTask.clear();
+    }
     /**
-     * The function of this method is to add member to the project
+     * The function of this method is to add a member to the project
      * @param addMemEmail The email of the member.
      */
     public void addMembers(String addMemEmail) {
-        Member projMember = new Member(addMemEmail);
+        ProjectMembers projMember = new ProjectMembers(addMemEmail);
         projectMembers.add(projMember);
         projectTask.put(projMember, new ArrayList<>());
     }
@@ -44,9 +44,9 @@ public class Project {
      * @return True if search email to be removed match, otherwise false.
      */
     public boolean removeMember(String removeMemEmail) {
-        Iterator<Member> memberIterator = projectMembers.iterator();
+        Iterator<ProjectMembers> memberIterator = projectMembers.iterator();
         while (memberIterator.hasNext()) {
-            Member remMem = memberIterator.next();
+            ProjectMembers remMem = memberIterator.next();
             if (remMem.getMemEmail().equals(removeMemEmail)) {
                 memberIterator.remove();
                 projectTask.remove(remMem);
@@ -57,7 +57,7 @@ public class Project {
     }
 
     /**
-     * The function of this method is to assign task to every member that has being added to the project.
+     * The function of this method is to assign a task to every member that has been added to the project.
      * @param member_email The email of the member.
      * @param task_title The title of task.
      * @param task_description The description of the task.
@@ -65,8 +65,8 @@ public class Project {
      * @param task_priority The level of task based on due dates.
      */
     public void assignedTask(String member_email, String task_title, String task_description, LocalDate task_deadline, int task_priority) {
-        Member newMember = null;
-        for (Member members : projectMembers) {
+        ProjectMembers newMember = null;
+        for (ProjectMembers members : projectMembers) {
             if (members.getMemEmail().equals(member_email)) {
                 newMember = members;
                 break;
@@ -83,12 +83,27 @@ public class Project {
     }
 
     /**
+     * This method gets the email of a specific member in the project that needs to be updated.
+     * @param emailUpdate The emailUpdate store the email of the member as a string.
+     * @return If the member email does not exist.
+     */
+    public TaskMgmt getMemberTask(String emailUpdate) {
+        for (ProjectMembers distinctMember : projectMembers) {
+            if (distinctMember.getMemEmail().equals(emailUpdate)) {
+                List<TaskMgmt> updateMTask = projectTask.get(distinctMember);
+                if (updateMTask != null && !updateMTask.isEmpty()) {
+                    return updateMTask.getFirst();
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * Accessor/Getter
      * @return The name of the project.
      */
-    public String getProjectName() {
-        return projectName;
-    }
+    public String getProjectName() {return projectName;}
 
     /**
      * Accessor/Getter
@@ -100,13 +115,14 @@ public class Project {
      * Accessor/Getter
      * @return The date was set in the project.
      */
-    public LocalDate getProjectSubmissionDate() {return projectSubmissionDate;}
+    public LocalDateTime getProjectSubmissionDate() {return projectSubmissionDate;}
 
     /**
      * Accessor
-     * @return The list of project members in assigning of task.
+     *
+     * @return The list of project members in assigning of a task.
      */
-    public List<Member> getProjectMembers() {
+    public List<ProjectMembers> getProjectMembers() {
         return projectMembers;
     }
 
@@ -114,7 +130,7 @@ public class Project {
      * Accessor
      * @return The list of task to every member in the project management
      */
-    public Map<Member, List<TaskMgmt>> getProjectTask() {
+    public Map<ProjectMembers, List<TaskMgmt>> getProjectTask() {
         return projectTask;
     }
 
@@ -134,5 +150,5 @@ public class Project {
      * Mutator/Setter
      * @param projectSubmissionDate Set the due date of the project.
      */
-    public void setProjectSubmissionDate(LocalDate projectSubmissionDate) {this.projectSubmissionDate = projectSubmissionDate;}
+    public void setProjectSubmissionDate(LocalDateTime projectSubmissionDate) {this.projectSubmissionDate = projectSubmissionDate;}
 }
