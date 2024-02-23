@@ -32,21 +32,21 @@ public class EntryController extends Application implements EventHandler<ActionE
     TaskManager taskManager = new TaskManager();
 
     @FXML
-    private TextField entryField, nameField, usernameField, emailField, taskName, taskDesc, priority1, nameofMembertask;
+    private TextField entryField, nameField, usernameField, emailField;
+    @FXML
+    private TextField projectName, projectDesc, taskName, taskDesc, priority1;
+    @FXML
+    private TextField role1, role2, role3, role4, member1, member2, member3, member4, nameofMembertask;
     @FXML
     private PasswordField passwordField, confirmPasswordField;
     @FXML
     private Label errorLabel, errorLabel1;
     @FXML
-    private Button loginButton, registerButton, closeButton, createTaskButton, createProjectButton, createPostButton, backButton;
+    private Button loginButton, registerButton, closeButton, createTaskButton, createProjectButton, createPostButton, backButton, backButtonLanding;
     @FXML
     private ChoiceBox<String> roleSelect;
     @FXML
-    private RadioButton highestPriority;
-    @FXML
-    private RadioButton moderatePriority;
-    @FXML
-    private RadioButton lowestPriority;
+    private RadioButton highestPriority, moderatePriority, lowestPriority;
     @FXML
     private DatePicker deadline;
 
