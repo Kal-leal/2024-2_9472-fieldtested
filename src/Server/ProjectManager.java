@@ -23,6 +23,37 @@ import java.io.IOException;
 public class ProjectManager {
     private List<Project> projects;
 
+
+    public static void handleProject(Socket clientSocket) {
+        try (
+                BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+                PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true);
+        ) {
+            String request = reader.readLine();
+            if (request != null && request.startsWith("CREATE_PROJECT ")) {
+                String[] parts = request.split(",", 2); // Limit split to 2 parts to handle cases where the description might contain spaces
+                if (parts.length >= 2) {
+                    String[] projectDetails = parts[1].split(",", -1); // Split without limiting the number of resulting tokens
+                    if (projectDetails.length == 7) { // Assuming 7 fields: name, description, member1, member2, member3, member4, dueDate
+                        List<String> members = Arrays.asList(projectDetails[2], projectDetails[3], projectDetails[4], projectDetails[5]);
+                        ProjectManager projectManager = new ProjectManager();
+                        projectManager.addProject(projectDetails[0], projectDetails[1], projectDetails[6], members);
+                        writer.println("SUCCESS");
+                    } else {
+                        writer.println("ERROR: Invalid project details format");
+                    }
+                } else {
+                    writer.println("ERROR: Missing project details");
+                }
+            } else {
+                writer.println("ERROR: Invalid request");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
     // Method to add a project
     public void addProject(String name, String description, String dueDate, List<String> members) {
         if (name == null || name.isEmpty() || description == null || description.isEmpty() || dueDate == null || dueDate.isEmpty()) {
