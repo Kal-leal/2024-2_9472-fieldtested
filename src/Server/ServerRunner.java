@@ -18,15 +18,21 @@ public class ServerRunner {
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
-                new Thread(() -> handleClient(clientSocket)).start();
+                new Thread(() -> {
+                    try {
+                        handleClient(clientSocket);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }).start();
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private static void handleClient(Socket clientSocket) {
+    private static void handleClient(Socket clientSocket) throws IOException {
         UserMgmtServer.handleClient(clientSocket);
-        ProjectManager.handleProject(clientSocket);
+        TaskManager.handletaskview(clientSocket);
     }
 }

@@ -7,11 +7,14 @@ import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
+import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.net.Socket;
 import java.util.*;
 public class TaskManager {
+
     // Method to get all tasks sorted by due date
     public void getAllTasks() {
         try {
@@ -63,7 +66,7 @@ public class TaskManager {
     // New method for the mvc, using the UI in adding tasks for members
     public void addTask(String name, String description, String dueDate, String projectName, List<String> members) {
         try {
-            File file = new File("TaskInfos/tasks.xml");
+            File file = new File("D:\\Coding projects\\2024-2_9472-fieldtested\\src\\TaskInfos\\tasks.xml");
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc;

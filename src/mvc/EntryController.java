@@ -207,10 +207,11 @@ public class EntryController extends Application implements EventHandler<ActionE
 
     // Dashboard Portion
     public void projectDashboard(ActionEvent actionEvent) throws Exception {
-        // todo: check if the text of the selected workspace matches in the xml file, and load its contents
         getAndClose(actionEvent);
         changeScene("ProjectDashboard.fxml", "Dashboard");
     }
+
+
 
     // Create project window
     public void createProject(ActionEvent actionEvent) throws Exception {
@@ -218,10 +219,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("ProjectCreation.fxml", "Create Project");
     }
 
-
-
-
-    public void createnewProject() {
+    public void createnewProject(ActionEvent event) {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
@@ -234,8 +232,9 @@ public class EntryController extends Application implements EventHandler<ActionE
                     member2.getText().isEmpty() || member3.getText().isEmpty() || member4.getText().isEmpty()) {
                 errorLabel1.setText("Incomplete input, Try Again");
             } else {
+                System.out.println(projDetails);
                 // Send the project details to the server
-                writer.println("CREATE_PROJECT " + projDetails);
+                writer.println("CREATEPROJECT" + projDetails);
 
                 // Read the response from the server
                 String response = reader.readLine();
@@ -310,6 +309,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         getAndClose(actionEvent);
         changeScene("Createpost.fxml", "Create Post");
     }
+
 
 
     public static void main(String[] args) {

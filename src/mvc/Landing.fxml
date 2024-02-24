@@ -43,14 +43,14 @@
                     <children>
                         <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="4.0" layoutY="11.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="135.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Workspaces" />
+                        <Button layoutX="4.0" layoutY="11.0" mnemonicParsing="false" onAction="#landing" prefHeight="35.0" prefWidth="135.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Workspaces" />
                      </children>
                         </AnchorPane>
                         <AnchorPane prefHeight="200.0" prefWidth="200.0" />
                         <AnchorPane prefHeight="200.0" prefWidth="200.0">
                             <children>
                                 <AnchorPane layoutY="4.0" />
-                        <Button layoutX="5.0" layoutY="11.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="135.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Recent" />
+                        <Button layoutX="5.0" layoutY="11.0" mnemonicParsing="false" onAction="#landing" prefHeight="35.0" prefWidth="135.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Recent" />
                             </children>
                         </AnchorPane>
                         <AnchorPane prefHeight="200.0" prefWidth="200.0" />

@@ -50,6 +50,8 @@ public class UserMgmtServer {
                 handleLogin(writer, request.substring(6));
             } else if (request.startsWith("CREATE_ACCOUNT")) {
                 handleCreateAccount(writer, request.substring(15));
+            } else if (request.startsWith("CREATEPROJECT")) {
+                ProjectManager.handleProject(writer, request.substring(13));
             } else {
                 writer.println("Invalid request");
             }
