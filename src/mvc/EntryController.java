@@ -48,7 +48,7 @@ public class EntryController extends Application implements EventHandler<ActionE
     @FXML
     private RadioButton highestPriority, moderatePriority, lowestPriority;
     @FXML
-    private DatePicker deadline;
+    private DatePicker deadline, deadline1;
 
     // Default page when opening
     @Override
@@ -219,28 +219,36 @@ public class EntryController extends Application implements EventHandler<ActionE
     }
 
 
+
+
     public void createnewProject() {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 
-            String selectedDate = getdate();
+            String selectedDate1 = getdate1();
             String projDetails = projectName.getText() + "," + projectDesc.getText() + "," +
                     member1.getText() + "," + member2.getText() + "," + member3.getText() + "," +
-                    member4.getText() + "," + selectedDate;
-
-            // Send the project details to the server
-            writer.println("CREATE_PROJECT " + projDetails);
-
-            // Read the response from the server
-            String response = reader.readLine();
-            System.out.println("Server response: " + response);
-
-            // Assuming the response indicates success, update UI or perform further actions
-            if (response.equals("SUCCESS")) {
-                // Perform actions on success (e.g., update UI)
+                    member4.getText() + "," + selectedDate1;
+            if (projectName.getText().isEmpty() || projectDesc.getText().isEmpty() || member1.getText().isEmpty() ||
+                    member2.getText().isEmpty() || member3.getText().isEmpty() || member4.getText().isEmpty()) {
+                errorLabel1.setText("Incomplete input, Try Again");
             } else {
-                // Handle failure (e.g., display error message)
+                // Send the project details to the server
+                writer.println("CREATE_PROJECT " + projDetails);
+
+                // Read the response from the server
+                String response = reader.readLine();
+                System.out.println("Server response: " + response);
+
+                // Assuming the response indicates success, update UI or perform further actions
+                if (response.equals("SUCCESS")) {
+                    // Perform actions on success (e.g., update UI)
+                    errorLabel1.setText("Success");
+                } else {
+                    // Handle failure (e.g., display error message)
+                    errorLabel1.setText("Failed to create project");
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -269,7 +277,7 @@ public class EntryController extends Application implements EventHandler<ActionE
             }
             else if (getdate().isEmpty()) {
             errorLabel1.setText("No date selected means No due date"); // Display error message for no date selected
-            }else errorLabel1.setText("Success");
+            }else errorLabel1.setText("SUCCESS");
             taskManager.addTask(taskName.getText(), taskDesc.getText(), selectedDate, "Your Project Name", Collections.singletonList(nameofMembertask.getText()));
         } catch (Exception e) {
             e.printStackTrace();
@@ -278,6 +286,16 @@ public class EntryController extends Application implements EventHandler<ActionE
 
     public String getdate() {
         LocalDate selectedDate = deadline.getValue();
+        if (selectedDate != null) {
+            // Format the selected date
+            return selectedDate.format(DateTimeFormatter.ofPattern("MM-dd-yy"));
+        } else {
+            // Handle case where no date is selected
+            return "";
+        }
+    }
+    public String getdate1() {
+        LocalDate selectedDate = deadline1.getValue();
         if (selectedDate != null) {
             // Format the selected date
             return selectedDate.format(DateTimeFormatter.ofPattern("MM-dd-yy"));

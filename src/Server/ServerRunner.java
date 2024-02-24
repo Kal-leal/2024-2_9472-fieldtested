@@ -27,6 +27,6 @@ public class ServerRunner {
 
     private static void handleClient(Socket clientSocket) {
         UserMgmtServer.handleClient(clientSocket);
+        ProjectManager.handleProject(clientSocket);
     }
-
 }
