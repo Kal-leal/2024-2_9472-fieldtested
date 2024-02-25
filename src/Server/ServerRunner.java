@@ -33,6 +33,5 @@ public class ServerRunner {
 
     private static void handleClient(Socket clientSocket) throws IOException {
         UserMgmtServer.handleClient(clientSocket);
-        TaskManager.handletaskview(clientSocket);
     }
 }

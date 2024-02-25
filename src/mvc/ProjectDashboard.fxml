@@ -155,7 +155,7 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="100.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Settings" textFill="WHITE">
+                        <Button layoutX="7.0" layoutY="3.0" mnemonicParsing="false" onAction="#deletions" prefHeight="31.0" prefWidth="100.0" styleClass="menuItem" stylesheets="@../res/style.css" text="Settings" textFill="WHITE">
                            <font>
                               <Font name="Torus Pro Regular" size="18.0" />
                            </font>

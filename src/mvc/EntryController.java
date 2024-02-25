@@ -1,5 +1,6 @@
 package mvc;
 
+import Server.ProjectManager;
 import Server.TaskManager;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
@@ -30,9 +31,11 @@ import java.util.Collections;
 public class EntryController extends Application implements EventHandler<ActionEvent> {
     private Stage stage = new Stage();
     TaskManager taskManager = new TaskManager();
-
+    ProjectManager projectManager = new ProjectManager();
     @FXML
     private TextField entryField, nameField, usernameField, emailField;
+    @FXML
+    private TextField deleteProjectName, deleteProjectTask, memberName, namemoveProjDueDate;
     @FXML
     private TextField projectName, projectDesc, taskName, taskDesc, priority1;
     @FXML
@@ -254,13 +257,53 @@ public class EntryController extends Application implements EventHandler<ActionE
         }
     }
 
+    // Deletions / Moving proj due date
+    public void deletions(ActionEvent actionEvent) throws Exception {
+        getAndClose(actionEvent);
+        changeScene("Deletions.fxml", "Create Task");
+    }
+    public void deletionsofAll(ActionEvent actionEvent) throws Exception {
+        memberName = new TextField();
+        try (Socket socket = new Socket("localhost", 8888);
+             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+            String selectedDate = getdate2();
+            String deleteName = deleteProjectName.getText();
+            String deleteTask = deleteProjectTask.getText();
+            String deleteMember = memberName.getText();
+            String nameOfTasknameMove = namemoveProjDueDate.getText() + "," + selectedDate;
+            if (!deleteName.isEmpty()) {
+                errorLabel1.setText("Deleting " + deleteName);
+                writer.println("DELETE"+ deleteName);
+            }
+            else if(!deleteTask.isEmpty()){
+                errorLabel1.setText("Deleting " + deleteTask);
+                writer.println("DELETE"+ deleteTask);
+            }
+            else if(!deleteMember.isEmpty()){
+                errorLabel1.setText("Deleting " + deleteMember);
+                writer.println("DELETE"+ deleteMember);
+            }
+            else if(!nameOfTasknameMove.isEmpty()){
+                errorLabel1.setText("Deleting " + nameOfTasknameMove);
+                String deletionCriterion = "duedate";
+                String dueDate = "02-20-24";
+                String deletionInfo = deletionCriterion + "," + dueDate;
+                writer.println("DELETE " + deletionInfo);
+            }
+            else if (getdate2().isEmpty()) {
+                errorLabel1.setText("No date selected"); // Display error message for no date selected
+            }else errorLabel1.setText("Can only delete one from choices");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // Create task window
     public void createTask(ActionEvent actionEvent) throws Exception {
         getAndClose(actionEvent);
         changeScene("TaskCreation.fxml", "Create Task");
     }
-
-
     public void createnewTask(ActionEvent createNewTask) {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
@@ -294,6 +337,17 @@ public class EntryController extends Application implements EventHandler<ActionE
         }
     }
     public String getdate1() {
+        LocalDate selectedDate = deadline1.getValue();
+        if (selectedDate != null) {
+            // Format the selected date
+            return selectedDate.format(DateTimeFormatter.ofPattern("MM-dd-yy"));
+        } else {
+            // Handle case where no date is selected
+            return "";
+        }
+    }
+
+    public String getdate2() {
         LocalDate selectedDate = deadline1.getValue();
         if (selectedDate != null) {
             // Format the selected date

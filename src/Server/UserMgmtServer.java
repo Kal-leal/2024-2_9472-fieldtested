@@ -43,19 +43,20 @@ public class UserMgmtServer {
     static void handleClient(Socket clientSocket) {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
                 PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
-
             String request = reader.readLine();
-
-            if (request.startsWith("LOGIN")) {
-                handleLogin(writer, request.substring(6));
-            } else if (request.startsWith("CREATE_ACCOUNT")) {
-                handleCreateAccount(writer, request.substring(15));
-            } else if (request.startsWith("CREATEPROJECT")) {
-                ProjectManager.handleProject(writer, request.substring(13));
-            } else {
-                writer.println("Invalid request");
+            if (request != null) {
+                if (request.startsWith("LOGIN")) {
+                    handleLogin(writer, request.substring(6));
+                } else if (request.startsWith("CREATE_ACCOUNT")) {
+                    handleCreateAccount(writer, request.substring(15));
+                } else if (request.startsWith("CREATEPROJECT")) {
+                    ProjectManager.handleProject(writer, request.substring(13));
+                } else if (request.startsWith("DELETE")) {
+                    ProjectManager.handleDeletion(writer, request.substring(6));
+                } else {
+                    writer.println("Invalid request");
+                }
             }
-
         } catch (IOException e) {
             e.printStackTrace();
         }
