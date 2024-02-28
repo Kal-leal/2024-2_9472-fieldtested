@@ -557,10 +557,4 @@ public class ProjectManager {
         this.projects = new ArrayList<>();
     }
 
-    // Getter method for projects
-    public List<Project> getProjects() {
-        return projects;
-    }
-
-
 }

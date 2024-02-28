@@ -92,7 +92,7 @@ public class ProjectClient {
             if (distinctMember.getMemEmail().equals(emailUpdate)) {
                 List<TaskMgmt> updateMTask = projectTask.get(distinctMember);
                 if (updateMTask != null && !updateMTask.isEmpty()) {
-                    return updateMTask.getFirst();
+                    //return updateMTask.getFirst();
                 }
             }
         }
