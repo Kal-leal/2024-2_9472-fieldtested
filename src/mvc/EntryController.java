@@ -14,12 +14,9 @@ import javafx.scene.control.PasswordField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
-
-
 import javafx.scene.control.*;
 import javafx.stage.StageStyle;
 import javafx.scene.control.RadioButton;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -30,7 +27,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 
 public class EntryController extends Application implements EventHandler<ActionEvent> {
-    private Stage stage = new Stage();
+    private final Stage stage = new Stage();
     TaskManager taskManager = new TaskManager();
     ProjectManager projectManager = new ProjectManager();
     @FXML
@@ -85,15 +82,16 @@ public class EntryController extends Application implements EventHandler<ActionE
     public void handle(ActionEvent actionEvent) {
         try {
             if (actionEvent.getSource() == loginButton) {
-                checkLogin();
+                checkLogin(actionEvent);
             } else if (actionEvent.getSource() == registerButton) {
                 Stage registerStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow(); // Get current stage
                 checkRegister(registerStage); // Pass stage to register method
             } else if (actionEvent.getSource() == closeButton) {
                 Stage currentStage = (Stage) closeButton.getScene().getWindow(); // Get current stage
                 currentStage.close();
+                loadAndShowScene("Login.fxml", "Login");
             } else if (actionEvent.getSource() == createProjectButton) {
-                createProject(actionEvent);
+                createnewProject();
             } else if (actionEvent.getSource() == createPostButton) {
                 createPost(actionEvent);
             } else if (actionEvent.getSource() == createTaskButton) {
@@ -119,7 +117,7 @@ public class EntryController extends Application implements EventHandler<ActionE
     }
 
     // Method for checking login credentials
-    private void checkLogin() {
+    private void checkLogin(ActionEvent actionEvent) {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
@@ -130,6 +128,7 @@ public class EntryController extends Application implements EventHandler<ActionE
                 String response = reader.readLine();
 
                 if ("LOGIN_SUCCESS".equals(response)) {
+                    getAndClose(actionEvent);
                     loadAndShowScene("Landing.fxml", "Landing");
                 } else {
                     entryField.clear();
@@ -180,6 +179,7 @@ public class EntryController extends Application implements EventHandler<ActionE
 
     // Display registration success window
     private void showRegisterSuccess(Stage registrationStage) throws IOException {
+        registrationStage.close();
         Stage successPopup = new Stage();
         successPopup.initStyle(StageStyle.UNDECORATED);
         Parent root = loadFXML("RegisterConfirmed.fxml");
@@ -222,7 +222,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("ProjectCreation.fxml", "Create Project");
     }
 
-    public void createnewProject(ActionEvent event) {
+    public void createnewProject() {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
@@ -263,7 +263,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         changeScene("Deletions.fxml", "Create Task");
     }
 
-    public void deletionsofAll(ActionEvent actionEvent) throws Exception {
+    public void deletionsofAll(ActionEvent actionEvent) {
         memberName = new TextField();
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
