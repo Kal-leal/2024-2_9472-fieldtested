@@ -18,6 +18,7 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.File;
 import java.io.IOException;
+
 public class ProjectManager {
     private List<Project> projects;
 
@@ -108,6 +109,7 @@ public class ProjectManager {
             System.out.println("Error adding project: " + e.getMessage());
         }
     }
+
     //New Method for Deletions / Changing Due date(Project Name, Member,Task)
     public static void handleDeletion(PrintWriter writer, String deletionInfo) {
         System.out.println(deletionInfo);
@@ -124,10 +126,10 @@ public class ProjectManager {
         if (deletionCriterion.equalsIgnoreCase("project")) {
             boolean deletionSuccessful = deleteInfo(projectName);
             if (deletionSuccessful) {
-                System.out.println("Deleted" +projectName);
+                System.out.println("Deleted" + projectName);
                 writer.println("Deletion successful for project: " + projectName);
             } else {
-                System.out.println("Failed" +projectName);
+                System.out.println("Failed" + projectName);
                 writer.println("Failed to delete project: " + projectName);
             }
         } else if (deletionCriterion.equalsIgnoreCase("duedate")) {
@@ -236,6 +238,7 @@ public class ProjectManager {
         }
         return maxId + 1;
     }
+
     /*
     // Method to retrieve all projects with necessary details (Name, Due Date)
     public void getAllProjects() {
@@ -378,8 +381,9 @@ public class ProjectManager {
             System.out.println("Error removing project: " + e.getMessage());
         }
     }
+
     //Method to remove project Member: reads the xml file, removes member from list, then updates xml.
-    public void removeProjectMemberServer (String projectName, String memberName) {
+    public void removeProjectMemberServer(String projectName, String memberName) {
         if (projectName == null || projectName.isEmpty() || memberName == null || memberName.isEmpty()) {
             System.out.println("Invalid project or member name.");
             return;
@@ -429,6 +433,7 @@ public class ProjectManager {
             System.out.println("Error removing project member: " + e.getMessage());
         }
     }
+
     // Method to update the project name in the XML file
     public void updateProjectName(String oldName, String newName) {
         if (oldName == null || oldName.isEmpty() || newName == null || newName.isEmpty()) {

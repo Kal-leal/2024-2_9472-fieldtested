@@ -19,6 +19,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.control.*;
 import javafx.stage.StageStyle;
 import javafx.scene.control.RadioButton;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -142,10 +143,9 @@ public class EntryController extends Application implements EventHandler<ActionE
     }
 
 
-
     // Method for checking registration credentials
     private void checkRegister(Stage registerStage) {
-        try (Socket socket = new Socket("localhost",8888);
+        try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 
@@ -196,6 +196,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         currentStage.close();
     }
+
     // Method overload - mouse event
     private void getAndClose(MouseEvent mouseEvent) {
         Stage currentStage = (Stage) ((Node) mouseEvent.getSource()).getScene().getWindow();
@@ -213,7 +214,6 @@ public class EntryController extends Application implements EventHandler<ActionE
         getAndClose(actionEvent);
         changeScene("ProjectDashboard.fxml", "Dashboard");
     }
-
 
 
     // Create project window
@@ -262,6 +262,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         getAndClose(actionEvent);
         changeScene("Deletions.fxml", "Create Task");
     }
+
     public void deletionsofAll(ActionEvent actionEvent) throws Exception {
         memberName = new TextField();
         try (Socket socket = new Socket("localhost", 8888);
@@ -274,26 +275,22 @@ public class EntryController extends Application implements EventHandler<ActionE
             String nameOfTasknameMove = namemoveProjDueDate.getText() + "," + selectedDate;
             if (!deleteName.isEmpty()) {
                 errorLabel1.setText("Deleting " + deleteName);
-                writer.println("DELETE"+ deleteName);
-            }
-            else if(!deleteTask.isEmpty()){
+                writer.println("DELETE" + deleteName);
+            } else if (!deleteTask.isEmpty()) {
                 errorLabel1.setText("Deleting " + deleteTask);
-                writer.println("DELETE"+ deleteTask);
-            }
-            else if(!deleteMember.isEmpty()){
+                writer.println("DELETE" + deleteTask);
+            } else if (!deleteMember.isEmpty()) {
                 errorLabel1.setText("Deleting " + deleteMember);
-                writer.println("DELETE"+ deleteMember);
-            }
-            else if(!nameOfTasknameMove.isEmpty()){
+                writer.println("DELETE" + deleteMember);
+            } else if (!nameOfTasknameMove.isEmpty()) {
                 errorLabel1.setText("Deleting " + nameOfTasknameMove);
                 String deletionCriterion = "duedate";
                 String dueDate = "02-20-24";
                 String deletionInfo = deletionCriterion + "," + dueDate;
                 writer.println("DELETE " + deletionInfo);
-            }
-            else if (getdate2().isEmpty()) {
+            } else if (getdate2().isEmpty()) {
                 errorLabel1.setText("No date selected"); // Display error message for no date selected
-            }else errorLabel1.setText("Can only delete one from choices");
+            } else errorLabel1.setText("Can only delete one from choices");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -304,22 +301,21 @@ public class EntryController extends Application implements EventHandler<ActionE
         getAndClose(actionEvent);
         changeScene("TaskCreation.fxml", "Create Task");
     }
+
     public void createnewTask(ActionEvent createNewTask) {
         try (Socket socket = new Socket("localhost", 8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
             String selectedDate = getdate();
             String priority = priority1.getText();
-            String taskDetails = taskName.getText() + "," + taskDesc.getText() + ","+nameofMembertask.getText() + "," + priority + "," + selectedDate;
+            String taskDetails = taskName.getText() + "," + taskDesc.getText() + "," + nameofMembertask.getText() + "," + priority + "," + selectedDate;
             if (taskName.getText().isEmpty() || taskDesc.getText().isEmpty() || priority1.getText().isEmpty() || nameofMembertask.getText().isEmpty()) {
                 errorLabel1.setText("Incomplete input, Try Again");
-            }
-            else if(!priority1.getText().equals("1") && !priority1.getText().equals("2") && !priority1.getText().equals("3")){
+            } else if (!priority1.getText().equals("1") && !priority1.getText().equals("2") && !priority1.getText().equals("3")) {
                 errorLabel1.setText("Number not allowed");
-            }
-            else if (getdate().isEmpty()) {
-            errorLabel1.setText("No date selected means No due date"); // Display error message for no date selected
-            }else errorLabel1.setText("SUCCESS");
+            } else if (getdate().isEmpty()) {
+                errorLabel1.setText("No date selected means No due date"); // Display error message for no date selected
+            } else errorLabel1.setText("SUCCESS");
             taskManager.addTask(taskName.getText(), taskDesc.getText(), selectedDate, "Your Project Name", Collections.singletonList(nameofMembertask.getText()));
         } catch (Exception e) {
             e.printStackTrace();
@@ -336,6 +332,7 @@ public class EntryController extends Application implements EventHandler<ActionE
             return "";
         }
     }
+
     public String getdate1() {
         LocalDate selectedDate = deadline1.getValue();
         if (selectedDate != null) {
@@ -363,7 +360,6 @@ public class EntryController extends Application implements EventHandler<ActionE
         getAndClose(actionEvent);
         changeScene("Createpost.fxml", "Create Post");
     }
-
 
 
     public static void main(String[] args) {

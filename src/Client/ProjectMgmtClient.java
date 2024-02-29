@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class ProjectMgmtClient {
 
-    public static void main(String[] args) throws IOException{
+    public static void main(String[] args) throws IOException {
         BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
         ProjectClient newProject = null;
         try {
@@ -24,13 +24,14 @@ public class ProjectMgmtClient {
             keyboard.close();
         }
 
-        if (newProject!= null) {
+        if (newProject != null) {
             displayProjectInfo(newProject);
         }
     }
 
     /**
      * This method creates a project
+     *
      * @param keyboard The user input
      * @return The project name.
      * @throws IOException Handler exception for user input error.
@@ -48,8 +49,9 @@ public class ProjectMgmtClient {
 
     /**
      * This method deletes the whole project permanently.
+     *
      * @param deletePermanently The deletePermanently allows the user to perform deletion of a project.
-     * @param keyboard The BufferedReader reads the user input.
+     * @param keyboard          The BufferedReader reads the user input.
      * @throws IOException The error handler that will prompt the user if an error occurs.
      */
     private static void deleteDaProject(ProjectClient deletePermanently, BufferedReader keyboard) throws IOException {
@@ -74,8 +76,9 @@ public class ProjectMgmtClient {
 
     /**
      * This method allows the user to add and remove member from the project
+     *
      * @param insideProject The insideProject identifier object which member will add or remove from the project.
-     * @param keyboard The BufferedReader object will read the user input.
+     * @param keyboard      The BufferedReader object will read the user input.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
@@ -103,12 +106,13 @@ public class ProjectMgmtClient {
 
     /**
      * This method adds a member to the created project
+     *
      * @param insideProject The insideProject identifier object that adds member to the project.
-     * @param keyboard The BufferedReader object will read the input from the user.
+     * @param keyboard      The BufferedReader object will read the input from the user.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-    private static void addMemberToProject(ProjectClient insideProject, BufferedReader keyboard) throws IOException{
+    private static void addMemberToProject(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
         System.out.print("Type [done] if you are done adding members to your project.");
         System.out.println("Enter email members: ");
         String enterMembersEmail = keyboard.readLine();
@@ -117,8 +121,9 @@ public class ProjectMgmtClient {
 
     /**
      * This method remove member from the project
+     *
      * @param insideProject The insideProject identifier object that adds member to the project.
-     * @param keyboard The BufferedReader object will read the input from the user.
+     * @param keyboard      The BufferedReader object will read the input from the user.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
@@ -137,8 +142,9 @@ public class ProjectMgmtClient {
 
     /**
      * This method assigned a task to a specific member from the project.
+     *
      * @param insideProject The insideProject identifier object that adds member to the project.
-     * @param keyboard The BufferedReader object will read the input from the user.
+     * @param keyboard      The BufferedReader object will read the input from the user.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
@@ -156,9 +162,10 @@ public class ProjectMgmtClient {
 
     /**
      * THis method assign task to each member being added to the project.
+     *
      * @param insideProject The insideProject identifier object that adds member to the project.
-     * @param membersEmail The email of the members in the project.
-     * @param keyboard The BufferedReader object will read the input from the user.
+     * @param membersEmail  The email of the members in the project.
+     * @param keyboard      The BufferedReader object will read the input from the user.
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
@@ -192,6 +199,7 @@ public class ProjectMgmtClient {
 
     /**
      * THis method displays the contents of the project.
+     *
      * @param displayProjectContent The object identifier that will display all the information from the project and each member tasks/
      */
 
@@ -235,8 +243,9 @@ public class ProjectMgmtClient {
 
     /**
      * This method allows the user to update their given task.
+     *
      * @param insideProject The insideProject perform the action being chosen by the user to update.
-     * @param keyboard The BufferedReader read the user input.
+     * @param keyboard      The BufferedReader read the user input.
      * @throws IOException The error handle if the user enters an invalid input from the choices.
      */
     private static void updateTaskDetails(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
@@ -282,8 +291,9 @@ public class ProjectMgmtClient {
 
     /**
      * THis method allows the user to update the project.
+     *
      * @param daProject The daProject allows the user to update the specific from the project, such as the name, description, and deadline.
-     * @param keyboard The BufferedReader reads the user input.
+     * @param keyboard  The BufferedReader reads the user input.
      * @throws IOException The error handler that prompts the user if error occurs.
      */
     private static void updateDaProject(ProjectClient daProject, BufferedReader keyboard) throws IOException {

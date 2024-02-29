@@ -16,8 +16,8 @@ public class UserMgmtClient {
 
         while (true) {
             try (Socket socket = new Socket(SERVER_ADDRESS, PORT);
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-                    PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)) {
+                 BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                 PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)) {
 
                 int choice;
                 boolean loop = true;

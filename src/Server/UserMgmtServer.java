@@ -12,15 +12,14 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.*;
-import java.net.ServerSocket;
 import java.net.Socket;
 
 public class UserMgmtServer {
-//
+    //
 //    private static final int PORT = 8888;
     private static final String USERS_FOLDER = "LoginInfo/";
-    private static final String[] ALLOWED_EMAIL_DOMAINS = { "gmail.com", "yahoo.com", "hotmail.com", "aol.com",
-            "msn.com", "slu.edu.ph" };
+    private static final String[] ALLOWED_EMAIL_DOMAINS = {"gmail.com", "yahoo.com", "hotmail.com", "aol.com",
+            "msn.com", "slu.edu.ph"};
 
 //      transfered this to server runner
 //    public static void main(String[] args) {
@@ -42,7 +41,7 @@ public class UserMgmtServer {
 
     static void handleClient(Socket clientSocket) {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-                PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
+             PrintWriter writer = new PrintWriter(clientSocket.getOutputStream(), true)) {
             String request = reader.readLine();
             if (request != null) {
                 if (request.startsWith("LOGIN")) {

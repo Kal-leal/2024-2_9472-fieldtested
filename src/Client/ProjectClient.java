@@ -13,6 +13,7 @@ public class ProjectClient {
 
     /**
      * Constructor for the project class
+     *
      * @param projName The string name for the project
      */
     public ProjectClient(String projName, String projectInfo, LocalDateTime projectSub) {
@@ -28,8 +29,10 @@ public class ProjectClient {
         projectMembers.clear();
         projectTask.clear();
     }
+
     /**
      * The function of this method is to add a member to the project
+     *
      * @param addMemEmail The email of the member.
      */
     public void addMembers(String addMemEmail) {
@@ -40,6 +43,7 @@ public class ProjectClient {
 
     /**
      * The function of this method is to remove a member to the project using their email
+     *
      * @param removeMemEmail The email of the member to be removed.
      * @return True if search email to be removed match, otherwise false.
      */
@@ -58,11 +62,12 @@ public class ProjectClient {
 
     /**
      * The function of this method is to assign a task to every member that has been added to the project.
-     * @param member_email The email of the member.
-     * @param task_title The title of task.
+     *
+     * @param member_email     The email of the member.
+     * @param task_title       The title of task.
      * @param task_description The description of the task.
-     * @param task_deadline The deadline of completion.
-     * @param task_priority The level of task based on due dates.
+     * @param task_deadline    The deadline of completion.
+     * @param task_priority    The level of task based on due dates.
      */
     public void assignedTask(String member_email, String task_title, String task_description, LocalDate task_deadline, int task_priority) {
         ProjectMembers newMember = null;
@@ -84,6 +89,7 @@ public class ProjectClient {
 
     /**
      * This method gets the email of a specific member in the project that needs to be updated.
+     *
      * @param emailUpdate The emailUpdate store the email of the member as a string.
      * @return If the member email does not exist.
      */
@@ -101,21 +107,30 @@ public class ProjectClient {
 
     /**
      * Accessor/Getter
+     *
      * @return The name of the project.
      */
-    public String getProjectName() {return projectName;}
+    public String getProjectName() {
+        return projectName;
+    }
 
     /**
      * Accessor/Getter
+     *
      * @return The description of the project.
      */
-    public String getProjectInformation() {return projectInformation;}
+    public String getProjectInformation() {
+        return projectInformation;
+    }
 
     /**
      * Accessor/Getter
+     *
      * @return The date was set in the project.
      */
-    public LocalDateTime getProjectSubmissionDate() {return projectSubmissionDate;}
+    public LocalDateTime getProjectSubmissionDate() {
+        return projectSubmissionDate;
+    }
 
     /**
      * Accessor
@@ -128,6 +143,7 @@ public class ProjectClient {
 
     /**
      * Accessor
+     *
      * @return The list of task to every member in the project management
      */
     public Map<ProjectMembers, List<TaskMgmt>> getProjectTask() {
@@ -136,19 +152,28 @@ public class ProjectClient {
 
     /**
      * Mutator/Setter
+     *
      * @param projName Set the name of the project.
      */
-    public void setProjectName(String projName) {this.projectName = projName;}
+    public void setProjectName(String projName) {
+        this.projectName = projName;
+    }
 
     /**
      * Mutator/Getter
+     *
      * @param projInfo Set the description of the project.
      */
-    public void setProjectInformation(String projInfo) {projectInformation = projInfo;}
+    public void setProjectInformation(String projInfo) {
+        projectInformation = projInfo;
+    }
 
     /**
      * Mutator/Setter
+     *
      * @param projectSubmissionDate Set the due date of the project.
      */
-    public void setProjectSubmissionDate(LocalDateTime projectSubmissionDate) {this.projectSubmissionDate = projectSubmissionDate;}
+    public void setProjectSubmissionDate(LocalDateTime projectSubmissionDate) {
+        this.projectSubmissionDate = projectSubmissionDate;
+    }
 }
