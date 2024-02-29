@@ -1,4 +1,4 @@
-package Client;
+package TerminalTester;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -7,7 +7,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;
 
-public class UserMgmtClient {
+public class UserMgmtClientTester {
     private static final String SERVER_ADDRESS = "localhost";
     private static final int PORT = 8888;
 

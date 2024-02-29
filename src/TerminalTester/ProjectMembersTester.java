@@ -1,10 +1,10 @@
-package Client;
+package TerminalTester;
 
 /**
  * The Member class represents the members information
  * that will retrieve in adding of member in creation of project.
  */
-public class ProjectMembers {
+public class ProjectMembersTester {
     // private attributes
     private String memEmail;
 
@@ -13,7 +13,7 @@ public class ProjectMembers {
      *
      * @param mEmail The parameter will store the member email to a string
      */
-    public ProjectMembers(String mEmail) {
+    public ProjectMembersTester(String mEmail) {
         memEmail = mEmail;
     }
 

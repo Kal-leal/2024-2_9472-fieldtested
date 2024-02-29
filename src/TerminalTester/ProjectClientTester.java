@@ -1,22 +1,22 @@
-package Client;
+package TerminalTester;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
-public class ProjectClient {
+public class ProjectClientTester {
     private String projectName;
     private String projectInformation;
     private LocalDateTime projectSubmissionDate;
-    private final List<ProjectMembers> projectMembers;
-    private final Map<ProjectMembers, List<TaskMgmt>> projectTask;
+    private final List<ProjectMembersTester> projectMembers;
+    private final Map<ProjectMembersTester, List<TaskMgmtTester>> projectTask;
 
     /**
      * Constructor for the project class
      *
      * @param projName The string name for the project
      */
-    public ProjectClient(String projName, String projectInfo, LocalDateTime projectSub) {
+    public ProjectClientTester(String projName, String projectInfo, LocalDateTime projectSub) {
         projectName = projName;
         projectInformation = projectInfo;
         projectSubmissionDate = projectSub;
@@ -36,7 +36,7 @@ public class ProjectClient {
      * @param addMemEmail The email of the member.
      */
     public void addMembers(String addMemEmail) {
-        ProjectMembers projMember = new ProjectMembers(addMemEmail);
+        ProjectMembersTester projMember = new ProjectMembersTester(addMemEmail);
         projectMembers.add(projMember);
         projectTask.put(projMember, new ArrayList<>());
     }
@@ -48,9 +48,9 @@ public class ProjectClient {
      * @return True if search email to be removed match, otherwise false.
      */
     public boolean removeMember(String removeMemEmail) {
-        Iterator<ProjectMembers> memberIterator = projectMembers.iterator();
+        Iterator<ProjectMembersTester> memberIterator = projectMembers.iterator();
         while (memberIterator.hasNext()) {
-            ProjectMembers remMem = memberIterator.next();
+            ProjectMembersTester remMem = memberIterator.next();
             if (remMem.getMemEmail().equals(removeMemEmail)) {
                 memberIterator.remove();
                 projectTask.remove(remMem);
@@ -70,8 +70,8 @@ public class ProjectClient {
      * @param task_priority    The level of task based on due dates.
      */
     public void assignedTask(String member_email, String task_title, String task_description, LocalDate task_deadline, int task_priority) {
-        ProjectMembers newMember = null;
-        for (ProjectMembers members : projectMembers) {
+        ProjectMembersTester newMember = null;
+        for (ProjectMembersTester members : projectMembers) {
             if (members.getMemEmail().equals(member_email)) {
                 newMember = members;
                 break;
@@ -83,8 +83,8 @@ public class ProjectClient {
             return;
         }
 
-        List<TaskMgmt> memberSetTask = projectTask.get(newMember);
-        memberSetTask.add(new TaskMgmt(task_title, task_description, task_deadline, task_priority));
+        List<TaskMgmtTester> memberSetTask = projectTask.get(newMember);
+        memberSetTask.add(new TaskMgmtTester(task_title, task_description, task_deadline, task_priority));
     }
 
     /**
@@ -93,10 +93,10 @@ public class ProjectClient {
      * @param emailUpdate The emailUpdate store the email of the member as a string.
      * @return If the member email does not exist.
      */
-    public TaskMgmt getMemberTask(String emailUpdate) {
-        for (ProjectMembers distinctMember : projectMembers) {
+    public TaskMgmtTester getMemberTask(String emailUpdate) {
+        for (ProjectMembersTester distinctMember : projectMembers) {
             if (distinctMember.getMemEmail().equals(emailUpdate)) {
-                List<TaskMgmt> updateMTask = projectTask.get(distinctMember);
+                List<TaskMgmtTester> updateMTask = projectTask.get(distinctMember);
                 if (updateMTask != null && !updateMTask.isEmpty()) {
                     //return updateMTask.getFirst();
                 }
@@ -137,7 +137,7 @@ public class ProjectClient {
      *
      * @return The list of project members in assigning of a task.
      */
-    public List<ProjectMembers> getProjectMembers() {
+    public List<ProjectMembersTester> getProjectMembers() {
         return projectMembers;
     }
 
@@ -146,7 +146,7 @@ public class ProjectClient {
      *
      * @return The list of task to every member in the project management
      */
-    public Map<ProjectMembers, List<TaskMgmt>> getProjectTask() {
+    public Map<ProjectMembersTester, List<TaskMgmtTester>> getProjectTask() {
         return projectTask;
     }
 

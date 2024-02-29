@@ -1,4 +1,4 @@
-package Client;
+package TerminalTester;
 
 import java.io.*;
 import java.time.*;
@@ -6,11 +6,11 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Map;
 
-public class ProjectMgmtClient {
+public class ProjectMgmtClientTester {
 
     public static void main(String[] args) throws IOException {
         BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
-        ProjectClient newProject = null;
+        ProjectClientTester newProject = null;
         try {
             newProject = createProject(keyboard);
             addAndRemoveMembers(newProject, keyboard);
@@ -37,14 +37,14 @@ public class ProjectMgmtClient {
      * @throws IOException Handler exception for user input error.
      */
 
-    private static ProjectClient createProject(BufferedReader keyboard) throws IOException {
+    private static ProjectClientTester createProject(BufferedReader keyboard) throws IOException {
         System.out.println("Enter project name: ");
         String enterProjName = keyboard.readLine();
         System.out.println("Enter project description: ");
         String enterProjDescription = keyboard.readLine();
         System.out.println("Enter project deadline: ");
         LocalDateTime enterProjDeadline = LocalDateTime.parse(keyboard.readLine());
-        return new ProjectClient(enterProjName, enterProjDescription, enterProjDeadline);
+        return new ProjectClientTester(enterProjName, enterProjDescription, enterProjDeadline);
     }
 
     /**
@@ -54,7 +54,7 @@ public class ProjectMgmtClient {
      * @param keyboard          The BufferedReader reads the user input.
      * @throws IOException The error handler that will prompt the user if an error occurs.
      */
-    private static void deleteDaProject(ProjectClient deletePermanently, BufferedReader keyboard) throws IOException {
+    private static void deleteDaProject(ProjectClientTester deletePermanently, BufferedReader keyboard) throws IOException {
         if (deletePermanently == null) {
             System.out.println("There is no existing project.");
             return;
@@ -82,7 +82,7 @@ public class ProjectMgmtClient {
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-    private static void addAndRemoveMembers(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+    private static void addAndRemoveMembers(ProjectClientTester insideProject, BufferedReader keyboard) throws IOException {
         String performAction;
 
         do {
@@ -112,7 +112,7 @@ public class ProjectMgmtClient {
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-    private static void addMemberToProject(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+    private static void addMemberToProject(ProjectClientTester insideProject, BufferedReader keyboard) throws IOException {
         System.out.print("Type [done] if you are done adding members to your project.");
         System.out.println("Enter email members: ");
         String enterMembersEmail = keyboard.readLine();
@@ -127,7 +127,7 @@ public class ProjectMgmtClient {
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-    private static void removeMemberToProject(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+    private static void removeMemberToProject(ProjectClientTester insideProject, BufferedReader keyboard) throws IOException {
         // Remove member in the project
         System.out.println("Enter member email to remove: ");
         String removeMail = keyboard.readLine();
@@ -148,7 +148,7 @@ public class ProjectMgmtClient {
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-    private static void assignTasks(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+    private static void assignTasks(ProjectClientTester insideProject, BufferedReader keyboard) throws IOException {
         String memberEmailInput;
         // Assign task to members
         System.out.println("Assign task to project members");
@@ -169,7 +169,7 @@ public class ProjectMgmtClient {
      * @throws IOException The handler exception occurs if reading of input has errors.
      */
 
-    private static void assignTaskToMembers(ProjectClient insideProject, String membersEmail, BufferedReader keyboard) throws IOException {
+    private static void assignTaskToMembers(ProjectClientTester insideProject, String membersEmail, BufferedReader keyboard) throws IOException {
         // Create title for the member task
         System.out.println("Task title: ");
         String taskTitleInput = keyboard.readLine();
@@ -203,22 +203,22 @@ public class ProjectMgmtClient {
      * @param displayProjectContent The object identifier that will display all the information from the project and each member tasks/
      */
 
-    private static void displayProjectInfo(ProjectClient displayProjectContent) {
+    private static void displayProjectInfo(ProjectClientTester displayProjectContent) {
         System.out.println();
         System.out.println("Project " + displayProjectContent.getProjectName());
         System.out.println("Members: ");
-        for (ProjectMembers members : displayProjectContent.getProjectMembers()) {
+        for (ProjectMembersTester members : displayProjectContent.getProjectMembers()) {
             System.out.println("- " + members.getMemEmail());
         }
 
         // Project format
         System.out.println("task assigned to members: ");
-        for (Map.Entry<ProjectMembers, List<TaskMgmt>> projectEntry : displayProjectContent.getProjectTask().entrySet()) {
-            ProjectMembers member = projectEntry.getKey();
+        for (Map.Entry<ProjectMembersTester, List<TaskMgmtTester>> projectEntry : displayProjectContent.getProjectTask().entrySet()) {
+            ProjectMembersTester member = projectEntry.getKey();
             System.out.println("- Member name: " + member.getMemEmail());
             System.out.println("  Task: ");
-            List<TaskMgmt> tasks = projectEntry.getValue();
-            for (TaskMgmt setTask : tasks) {
+            List<TaskMgmtTester> tasks = projectEntry.getValue();
+            for (TaskMgmtTester setTask : tasks) {
                 System.out.println("   - Title: " + setTask.getTaskTitle());
                 System.out.println("     Description: " + setTask.getTaskDescription());
                 System.out.println("     Deadline: " + setTask.getTaskDeadline());
@@ -248,11 +248,11 @@ public class ProjectMgmtClient {
      * @param keyboard      The BufferedReader read the user input.
      * @throws IOException The error handle if the user enters an invalid input from the choices.
      */
-    private static void updateTaskDetails(ProjectClient insideProject, BufferedReader keyboard) throws IOException {
+    private static void updateTaskDetails(ProjectClientTester insideProject, BufferedReader keyboard) throws IOException {
         System.out.println("Enter the member email you want to update: ");
         String updateMemTask = keyboard.readLine();
 
-        TaskMgmt updateInput = insideProject.getMemberTask(updateMemTask);
+        TaskMgmtTester updateInput = insideProject.getMemberTask(updateMemTask);
 
         if (updateInput != null) {
             System.out.println("     Title: " + updateInput.getTaskTitle());
@@ -296,7 +296,7 @@ public class ProjectMgmtClient {
      * @param keyboard  The BufferedReader reads the user input.
      * @throws IOException The error handler that prompts the user if error occurs.
      */
-    private static void updateDaProject(ProjectClient daProject, BufferedReader keyboard) throws IOException {
+    private static void updateDaProject(ProjectClientTester daProject, BufferedReader keyboard) throws IOException {
         System.out.print("Do you want to update your project? ");
         System.out.println("[name]              Update project name");
         System.out.println("[description]       Update project description");

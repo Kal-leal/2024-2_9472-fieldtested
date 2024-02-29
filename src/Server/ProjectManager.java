@@ -1,10 +1,8 @@
 package Server;
 
-import java.io.PrintWriter;
-import java.util.*;
-
-
-import org.w3c.dom.*;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -18,6 +16,10 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.File;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class ProjectManager {
     private List<Project> projects;
@@ -145,7 +147,7 @@ public class ProjectManager {
 
     public static boolean deleteInfo(String projectName) {
         try {
-            File xmlFile = new File("D:\\Coding projects\\2024-2_9472-fieldtested\\src\\projectInfos\\projects.xml");
+            File xmlFile = new File("XMLfiles/Projects&Tasks/projects.xml");
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc = dBuilder.parse(xmlFile);
@@ -182,7 +184,7 @@ public class ProjectManager {
     public static void updateDueDate(String taskName, String newDueDate) {
         try {
             // Load the XML file from another folder
-            File xmlFile = new File("D:\\Coding projects\\2024-2_9472-fieldtested\\src\\TaskInfos\\tasks.xml");
+            File xmlFile = new File("XMLfiles/Projects&Tasks/tasks.xml");
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc = dBuilder.parse(xmlFile);
@@ -295,7 +297,7 @@ public class ProjectManager {
         }
 
         try {
-            File file = new File("res/tasks.xml");
+            File file = new File("XMLfiles/Projects&Tasks/tasks.xml");
             if (!file.exists()) {
                 createEmptyTasksXml(file);
             }
@@ -390,7 +392,7 @@ public class ProjectManager {
         }
 
         try {
-            File file = new File("res/projects.xml");
+            File file = new File("XMLfiles/Projects&Tasks/projects.xml");
             if (!file.exists()) {
                 System.out.println("No projects found.");
                 return;
@@ -442,7 +444,7 @@ public class ProjectManager {
         }
 
         try {
-            File file = new File("res/projects.xml");
+            File file = new File("XMLfiles/Projects&Tasks/projects.xml");
             if (!file.exists()) {
                 System.out.println("No projects found.");
                 return;
@@ -483,7 +485,7 @@ public class ProjectManager {
         }
 
         try {
-            File file = new File("res/projects.xml");
+            File file = new File("XMLfiles/Projects&Tasks/projects.xml");
             if (!file.exists()) {
                 System.out.println("No projects found.");
                 return;
@@ -524,7 +526,7 @@ public class ProjectManager {
         }
 
         try {
-            File file = new File("res/projects.xml");
+            File file = new File("XMLfiles/Projects&Tasks/projects.xml");
             if (!file.exists()) {
                 System.out.println("No projects found.");
                 return;

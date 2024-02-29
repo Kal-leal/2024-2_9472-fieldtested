@@ -3,7 +3,6 @@ package Server;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
-
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.OutputKeys;
@@ -14,10 +13,10 @@ import javax.xml.transform.stream.StreamResult;
 import java.io.*;
 import java.net.Socket;
 
-public class UserMgmtServer {
+public class UserManager {
     //
 //    private static final int PORT = 8888;
-    private static final String USERS_FOLDER = "LoginInfo/";
+    private static final String USERS_FOLDER = "XMLFiles/LoginInfo/";
     private static final String[] ALLOWED_EMAIL_DOMAINS = {"gmail.com", "yahoo.com", "hotmail.com", "aol.com",
             "msn.com", "slu.edu.ph"};
 

@@ -293,7 +293,7 @@
                                           <Font name="Torus Pro Regular" size="15.0" />
                                        </font>
                                     </Text>
-                                    <Text layoutX="68.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Implement Client-side" wrappingWidth="240.0">
+                                    <Text layoutX="68.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Implement TerminalTester-side" wrappingWidth="240.0">
                                        <font>
                                           <Font name="Torus Pro SemiBold" size="15.0" />
                                        </font>

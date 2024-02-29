@@ -1,8 +1,8 @@
-package Client;
+package TerminalTester;
 
 import java.time.LocalDate;
 
-public class TaskMgmt {
+public class TaskMgmtTester {
     // Private attributes
     private String taskTitle;
     private String taskDescription;
@@ -18,7 +18,7 @@ public class TaskMgmt {
      * @param tDate     The date when will the task be done.
      * @param tPriority The level of task is given.
      */
-    public TaskMgmt(String tTitle, String tDesc, LocalDate tDate, int tPriority) {
+    public TaskMgmtTester(String tTitle, String tDesc, LocalDate tDate, int tPriority) {
         taskTitle = tTitle;
         taskDescription = tDesc;
         taskDeadline = tDate;
@@ -26,7 +26,7 @@ public class TaskMgmt {
         taskCompleted = false;
     }
 
-    // Mutators and Accessors of the TaskMgmt class
+    // Mutators and Accessors of the TaskMgmtTester class
     public void setTaskTitle(String createTitle) {
         taskTitle = createTitle;
     }
