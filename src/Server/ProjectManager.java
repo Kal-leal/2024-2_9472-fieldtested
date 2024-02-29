@@ -17,9 +17,7 @@ import javax.xml.transform.stream.StreamResult;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class ProjectManager {
     private List<Project> projects;
@@ -38,7 +36,7 @@ public class ProjectManager {
                 String[] members = Arrays.copyOfRange(projectDetails, 2, lastIndex); // Members are from index 2 to lastIndex-1
                 System.out.println("Members list: " + Arrays.toString(members));
                 ProjectManager projectManager = new ProjectManager();
-                String filePath = "D:D:\\Coding projects\\2024-2_9472-fieldtested\\src\\projectInfos\\projects..xml";
+                String filePath = "XMLfiles/Projects&Tasks/projects.xml";
                 projectManager.addProject(parts[0], description, dueDate, Arrays.asList(members), new File(filePath));
                 writer.println("SUCCESS");
             } else {
@@ -65,39 +63,33 @@ public class ProjectManager {
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc;
             File file = new File(String.valueOf(filepath));
-            if (!file.exists()) {
+            if (file.exists()) {
+                // If file exists, parse it to use existing data
                 doc = dBuilder.parse(file);
             } else {
+                // If file doesn't exist, create a new document
                 doc = dBuilder.newDocument();
                 Element rootElement = doc.createElement("projects");
                 doc.appendChild(rootElement);
             }
-            int nextId = getNextProjectId(file);
+
+            // Create project element
             Element projectElement = doc.createElement("project");
-            projectElement.setAttribute("id", Integer.toString(nextId));
             doc.getDocumentElement().appendChild(projectElement);
 
-            Element nameElement = doc.createElement("name");
-            nameElement.appendChild(doc.createTextNode(name));
-            projectElement.appendChild(nameElement);
+            // Create and append child elements for project details
+            appendChildElement(doc, projectElement, "name", name);
+            appendChildElement(doc, projectElement, "description", description);
+            appendChildElement(doc, projectElement, "dueDate", dueDate);
 
-            Element descElement = doc.createElement("description");
-            descElement.appendChild(doc.createTextNode(description));
-            projectElement.appendChild(descElement);
-
-            Element dueDateElement = doc.createElement("dueDate");
-            dueDateElement.appendChild(doc.createTextNode(dueDate));
-            projectElement.appendChild(dueDateElement);
-
+            // Create members element and append member elements
             Element membersElement = doc.createElement("members");
             for (String member : members) {
-                Element memberElement = doc.createElement("member");
-                memberElement.appendChild(doc.createTextNode(member));
-                membersElement.appendChild(memberElement);
+                appendChildElement(doc, membersElement, "member", member);
             }
             projectElement.appendChild(membersElement);
-            doc.getDocumentElement().appendChild(projectElement);
 
+            // Write the updated XML back to the file
             TransformerFactory transformerFactory = TransformerFactory.newInstance();
             Transformer transformer = transformerFactory.newTransformer();
             DOMSource source = new DOMSource(doc);
@@ -105,43 +97,58 @@ public class ProjectManager {
             transformer.transform(source, result);
 
             System.out.println("Project added successfully!");
-        } catch (ParserConfigurationException | IOException e) {
-            System.out.println("Error configuring XML parser or file I/O: " + e.getMessage());
-        } catch (Exception e) {
+        } catch (ParserConfigurationException | IOException | TransformerException | SAXException e) {
             System.out.println("Error adding project: " + e.getMessage());
         }
     }
 
-    //New Method for Deletions / Changing Due date(Project Name, Member,Task)
-    public static void handleDeletion(PrintWriter writer, String deletionInfo) {
-        System.out.println(deletionInfo);
-        String[] parts = deletionInfo.trim().split(",");
-        // Check if there are exactly two parts
-        if (parts.length != 2) {
-            writer.println("Invalid deletion format: " + deletionInfo);
-            System.out.println(deletionInfo);
-            return;
-        }
-        String projectName = parts[0];
-        String deletionCriterion = parts[1];
+    // Helper method to create and append child elements to a parent element
+    private void appendChildElement(Document doc, Element parentElement, String tagName, String textContent) {
+        Element childElement = doc.createElement(tagName);
+        childElement.appendChild(doc.createTextNode(textContent));
+        parentElement.appendChild(childElement);
+    }
 
-        if (deletionCriterion.equalsIgnoreCase("project")) {
-            boolean deletionSuccessful = deleteInfo(projectName);
-            if (deletionSuccessful) {
-                System.out.println("Deleted" + projectName);
-                writer.println("Deletion successful for project: " + projectName);
-            } else {
-                System.out.println("Failed" + projectName);
-                writer.println("Failed to delete project: " + projectName);
+    public static void handleDeletion(PrintWriter writer, String deletionInfo) {
+        try {
+            System.out.println(deletionInfo);
+            String[] parts = deletionInfo.trim().split(",");
+            // Check if there are exactly two parts
+            if (parts.length != 2) {
+                writer.println("Invalid deletion format: " + deletionInfo);
+                System.out.println(deletionInfo);
+                return;
             }
-        } else if (deletionCriterion.equalsIgnoreCase("duedate")) {
-            String newDueDate = parts[2]; // Assuming new due date is provided as the third part
-            updateDueDate(projectName, newDueDate);
-            System.out.println("Due date updated successfully for task: " + projectName);
-            writer.println("Due date updated successfully for task: " + projectName);
-        } else {
-            writer.println("Invalid deletion criterion: " + deletionCriterion);
-            System.out.println("Invalid deletion criterion: " + deletionCriterion);
+            String projectName = parts[0];
+            String deletionCriterion = parts[1];
+
+            if (deletionCriterion.equalsIgnoreCase("project")) {
+                boolean deletionSuccessful = deleteInfo(projectName);
+                if (deletionSuccessful) {
+                    System.out.println("Deleted" + projectName);
+                    writer.println("Deletion successful for project: " + projectName);
+                } else {
+                    System.out.println("Failed" + projectName);
+                    writer.println("Failed to delete project: " + projectName);
+                }
+            } else if (deletionCriterion.equalsIgnoreCase("duedate")) {
+                // Note: Assuming new due date is provided as the third part
+                if (parts.length < 3) {
+                    writer.println("Invalid deletion format: " + deletionInfo);
+                    System.out.println(deletionInfo);
+                    return;
+                }
+                String newDueDate = parts[2];
+                updateDueDate(projectName, newDueDate);
+                System.out.println("Due date updated successfully for task: " + projectName);
+                writer.println("Due date updated successfully for task: " + projectName);
+            } else {
+                writer.println("Invalid deletion criterion: " + deletionCriterion);
+                System.out.println("Invalid deletion criterion: " + deletionCriterion);
+            }
+        } catch (Exception e) {
+            System.err.println("Error handling deletion: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -151,9 +158,10 @@ public class ProjectManager {
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc = dBuilder.parse(xmlFile);
-
             Element root = doc.getDocumentElement();
             NodeList projectList = root.getElementsByTagName("project");
+
+            System.out.println("Total projects: " + projectList.getLength());
 
             for (int i = 0; i < projectList.getLength(); i++) {
                 Element project = (Element) projectList.item(i);
@@ -175,12 +183,21 @@ public class ProjectManager {
                 }
             }
             System.out.println("Entry deleted successfully.");
-        } catch (ParserConfigurationException | SAXException | IOException | TransformerException e) {
+        } catch (ParserConfigurationException e) {
+            System.err.println("Parser configuration error: " + e.getMessage());
+            e.printStackTrace();
+        } catch (SAXException e) {
+            System.err.println("Error parsing XML document: " + e.getMessage());
+            e.printStackTrace();
+        } catch (IOException e) {
+            System.err.println("Error reading XML file: " + e.getMessage());
+            e.printStackTrace();
+        } catch (TransformerException e) {
+            System.err.println("Error transforming XML document: " + e.getMessage());
             e.printStackTrace();
         }
         return false;
     }
-
     public static void updateDueDate(String taskName, String newDueDate) {
         try {
             // Load the XML file from another folder
@@ -241,14 +258,15 @@ public class ProjectManager {
         return maxId + 1;
     }
 
-    /*
-    // Method to retrieve all projects with necessary details (Name, Due Date)
-    public void getAllProjects() {
+
+    // Method to retrieve all projects with necessary details
+    public List<Project> getAllProjects() {
+        List<Project> projects = new ArrayList<>();
         try {
-            File file = new File("res/projects.xml");
+            File file = new File("XMLfiles/Projects&Tasks/projects.xml");
             if (!file.exists()) {
                 System.out.println("No projects found.");
-                return;
+                return projects;
             }
 
             // Parse projects.xml file
@@ -256,9 +274,6 @@ public class ProjectManager {
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc = dBuilder.parse(file);
             doc.getDocumentElement().normalize();
-
-            // Create list to store project details
-            List<Project> projects = new ArrayList<>();
 
             // Extract project details
             NodeList projectNodes = doc.getElementsByTagName("project");
@@ -279,16 +294,12 @@ public class ProjectManager {
             // Sort projects by due date
             Collections.sort(projects, Comparator.comparing(Project::getDueDate));
 
-            // Display sorted projects
-            System.out.println("All Projects:");
-            for (Project project : projects) {
-                System.out.println("Name: " + project.getName() + ", Due Date: " + project.getDueDate());
-            }
         } catch (Exception e) {
             System.out.println("Error retrieving projects: " + e.getMessage());
         }
+        return projects;
     }
-    */
+
     // Method to add a task to a specific project
     public void addTask(String projectName, String taskName, String taskDescription, String dueDate, List<String> members) {
         if (projectName == null || projectName.isEmpty() || taskName == null || taskName.isEmpty() || taskDescription == null || taskDescription.isEmpty() || dueDate == null || dueDate.isEmpty()) {
@@ -344,7 +355,6 @@ public class ProjectManager {
         System.out.println("tasks.xml created successfully.");
     }
 
-    //Method to remove project. The method uses the project id attribute to determine what project to be removed.
     public void removeProject(String projectName) {
         if (projectName == null || projectName.isEmpty()) {
             System.out.println("Invalid project name.");
@@ -352,7 +362,7 @@ public class ProjectManager {
         }
 
         try {
-            File file = new File("D:\\Coding projects\\2024-2_9472-fieldtested\\src\\projectInfos\\projects..xml");
+            File file = new File("XMLfiles/Projects&Tasks/projects.xml");
             if (!file.exists()) {
                 System.out.println("No projects found.");
                 return;

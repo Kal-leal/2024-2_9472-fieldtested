@@ -1,23 +1,2 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<projects>
-    <project>
-        <name>IT Project</name>
-        <description>Re-write the paper. </description>
-        <dueDate>02-29-24</dueDate>
-        <members>
-            Harry Potter
-            Peter Parker
-            Kevin McDonald
-        </members>
-    </project>
-    <project>
-        <name>HCI</name>
-        <description>Fix the documentationfor Activity 4 UIs</description>
-        <dueDate>03-02-24</dueDate>
-        <members>
-            Silver Romero
-            Tom Brady
-            Travis Kelce
-        </members>
-    </project>
-</projects>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><projects>
+<project><name>IT Project</name><description>Ron</description><dueDate>03-09-24</dueDate><members><member>Harry</member><member>Hermione</member><member>Neville</member></members></project><project><name>HCI</name><description>Lennox</description><dueDate>04-10-24</dueDate><members><member>James</member><member>Earl</member><member>Jose</member></members></project></projects>

@@ -73,7 +73,7 @@ public class TaskManager {
     // New method for the mvc, using the UI in adding tasks for members
     public void addTask(String name, String description, String dueDate, String projectName, List<String> members) {
         try {
-            File file = new File("src/xml/tasks.xml");
+            File file = new File("XMLfiles/Projects&Tasks/tasks.xml");
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc;
