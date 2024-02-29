@@ -97,7 +97,13 @@ public class EntryController extends Application implements EventHandler<ActionE
             } else if (actionEvent.getSource() == createTaskButton) {
                 createTask(actionEvent);
             } else if (actionEvent.getSource() == backButton) {
+                Stage currentStage = (Stage) closeButton.getScene().getWindow(); // Get current stage
+                currentStage.close();
                 loadAndShowScene("ProjectDashboard.fxml", "Dashboard");
+            } else if (actionEvent.getSource() == backButtonLanding) {
+                Stage currentStage = (Stage) closeButton.getScene().getWindow(); // Get current stage
+                currentStage.close();
+                loadAndShowScene("Landing.fxml", "Landing");
             }
         } catch (Exception e) {
             e.printStackTrace();
