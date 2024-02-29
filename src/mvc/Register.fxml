@@ -27,10 +27,17 @@
                         <Font name="Arial" size="20.0" />
                     </font>
                 </Label>
-                <TextField fx:id="usernameField" layoutX="48.0" layoutY="84.0" prefHeight="26.0" prefWidth="240.0" promptText="Under Maintenance" styleClass="entryField" stylesheets="@../res/style.css">
+                <TextField fx:id="usernameField" layoutX="48.0" layoutY="84.0" prefHeight="26.0" prefWidth="240.0" styleClass="entryField" stylesheets="@../res/style.css">
                <font>
                   <Font name="Torus Pro Thin" size="12.0" />
                </font></TextField>
+                <TextField fx:id="emailField" layoutX="48.0" layoutY="204.0" prefHeight="26.0" prefWidth="240.0" styleClass="entryField" stylesheets="@../res/style.css">
+                    <font>
+                        <Font name="Torus Pro Thin" size="12.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="TEXT" />
+                    </cursor></TextField>
                 <PasswordField fx:id="passwordField" layoutX="48.0" layoutY="267.0" prefHeight="26.0" prefWidth="240.0" styleClass="entryField" stylesheets="@../res/style.css">
                <font>
                   <Font name="Torus Pro Thin" size="9.0" />
@@ -38,23 +45,11 @@
                <cursor>
                   <Cursor fx:constant="TEXT" />
                </cursor></PasswordField>
-                <Button fx:id="registerButton" layoutX="48.0" layoutY="379.0" mnemonicParsing="false" onAction="#handle" prefHeight="30.0" prefWidth="240.0" styleClass="entryItem" stylesheets="@../res/style.css" text="Register">
-                    <font>
-                        <Font name="Torus Pro SemiBold" size="30.0" />
-                    </font>
-                </Button>
             <Label layoutX="50.0" layoutY="175.0" styleClass="entryLabel" stylesheets="@../res/style.css" text="Email Address">
                <font>
                   <Font name="Arial" size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="emailField" layoutX="48.0" layoutY="204.0" prefHeight="26.0" prefWidth="240.0" styleClass="entryField" stylesheets="@../res/style.css">
-               <font>
-                  <Font name="Torus Pro Thin" size="12.0" />
-               </font>
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></TextField>
             <Label layoutX="48.0" layoutY="302.0" styleClass="entryLabel" stylesheets="@../res/style.css" text="Confirm Password">
                <font>
                   <Font name="Arial" size="20.0" />
@@ -93,7 +88,12 @@
                   <Font name="Arial" size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="nameField" layoutX="51.0" layoutY="139.0" prefHeight="26.0" prefWidth="240.0" promptText="Under Maintenance" styleClass="entryField" stylesheets="@../res/style.css">
+                <Button fx:id="registerButton" layoutX="48.0" layoutY="379.0" mnemonicParsing="false" onAction="#handle" prefHeight="30.0" prefWidth="240.0" styleClass="entryItem" stylesheets="@../res/style.css" text="Register">
+                    <font>
+                        <Font name="Torus Pro SemiBold" size="30.0" />
+                    </font>
+                </Button>
+            <TextField fx:id="nameField" disable="true" editable="false" layoutX="51.0" layoutY="139.0" prefHeight="26.0" prefWidth="240.0" promptText="Under Maintenance" styleClass="entryField" stylesheets="@../res/style.css">
                <font>
                   <Font name="Torus Pro Thin" size="12.0" />
                </font>
