@@ -1,38 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projects>
     <project>
-        <name></name>
-        <description></description>
-        <dueDate></dueDate>
+        <name>IT Project</name>
+        <description>Re-write the paper. </description>
+        <dueDate>02-29-24</dueDate>
         <members>
+            Harry Potter
+            Peter Parker
+            Kevin McDonald
         </members>
     </project>
     <project>
-        <name></name>
-        <description></description>
-        <dueDate></dueDate>
+        <name>HCI</name>
+        <description>Fix the documentationfor Activity 4 UIs</description>
+        <dueDate>03-02-24</dueDate>
         <members>
-        </members>
-    </project>
-    <project>
-        <name></name>
-        <description></description>
-        <dueDate></dueDate>
-        <members>
-        </members>
-    </project>
-    <project>
-        <name></name>
-        <description></description>
-        <dueDate></dueDate>
-        <members>
-        </members>
-    </project>
-    <project>
-        <name></name>
-        <description></description>
-        <dueDate></dueDate>
-        <members>
+            Silver Romero
+            Tom Brady
+            Travis Kelce
         </members>
     </project>
 </projects>
