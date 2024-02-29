@@ -74,7 +74,7 @@ public class EntryController extends Application implements EventHandler<ActionE
         return loader.load();
     }
 
-    // Method for changing scenes if certain criteras has met
+    // Method for changing scenes if certain criteria has met
     private void changeScene(String fxml, String title) throws IOException {
         stage.close();
         loadAndShowScene(fxml, title);
@@ -145,7 +145,7 @@ public class EntryController extends Application implements EventHandler<ActionE
 
     // Method for checking registration credentials
     private void checkRegister(Stage registerStage) {
-        try (Socket socket = new Socket("localhost", 8888);
+        try (Socket socket = new Socket("localhost",8888);
              PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
              BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 

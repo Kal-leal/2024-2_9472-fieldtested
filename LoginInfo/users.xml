@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <users>
-        
+
     <user email="test@gmail.com" name="testerunit1" password="12321" username="testerunit1"/>
-        
-    
+
     <user email="testuser2@yahoo.com" name="test user the second" password="password123" username="testuser2"/>
-        
-    
-    <user email="yes1@gmail.com" name="test user 3" password="password3" username="testuser3"/>
-        
-    
-    <user email="user7@gmail.com" name="user seven" password="123123" username="user7"/>
     
     <user email="2200067@slu.edu.ph" name="Jose Dizon" password="123123" username="jcdizon"/>
+
+    <user email="2204070@slu.edu.ph" name="Caryl Villacura" password="123123" username="cvillacura"/>
+
+    <user email="2200698@slu.edu.ph" name="Earl Christian" password="123123" username="ecmb"/>
+
+    <user email="2215699@slu.edu.ph" name="Lymuel Fomak-chong" password="123123" username="lymfc"/>
+
+    <user email="2206736@slu.edu.ph" name="Jose Dizon" password="123123" username="jcdizon"/>
+
+
 </users>
