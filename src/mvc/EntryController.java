@@ -1,5 +1,6 @@
 package mvc;
 
+import Server.Model;
 import Server.ProjectManager;
 import Server.TaskManager;
 import javafx.application.Application;
@@ -17,14 +18,13 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.control.*;
 import javafx.stage.StageStyle;
 import javafx.scene.control.RadioButton;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
+
+import java.io.*;
 import java.net.Socket;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
+import java.util.List;
 
 public class EntryController extends Application implements EventHandler<ActionEvent> {
     private final Stage stage = new Stage();
@@ -327,6 +327,26 @@ public class EntryController extends Application implements EventHandler<ActionE
             e.printStackTrace();
         }
     }
+
+
+    // Method to handle received project details from the server
+    public void handleSentProjDetails() {
+        try (Socket socket = new Socket("localhost", 8888);
+             ObjectInputStream in = new ObjectInputStream(socket.getInputStream())) {
+
+            // Read the list of projects from the input stream
+            List<Model.Project> projects = (List<Model.Project>) in.readObject();
+
+            // Process the received projects and create UI elements
+            //createUIElements(projects);
+
+            System.out.println("Received and processed projects successfully.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     public String getdate() {
         LocalDate selectedDate = deadline.getValue();
