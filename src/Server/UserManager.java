@@ -20,23 +20,6 @@ public class UserManager {
     private static final String[] ALLOWED_EMAIL_DOMAINS = {"gmail.com", "yahoo.com", "hotmail.com", "aol.com",
             "msn.com", "slu.edu.ph"};
 
-//      transfered this to server runner
-//    public static void main(String[] args) {
-//        startServer();
-//    }
-//
-//    private static void startServer() {
-//        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
-//            System.out.println("Server listening on port " + PORT);
-//
-//            while (true) {
-//                Socket clientSocket = serverSocket.accept();
-//                new Thread(() -> handleClient(clientSocket)).start();
-//            }
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
     static void handleClient(Socket clientSocket) {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
