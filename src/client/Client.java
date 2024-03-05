@@ -1,8 +1,8 @@
-package mvc;
+package client;
 
-import Server.Model;
-import Server.ProjectManager;
-import Server.TaskManager;
+import server.model.Model;
+import server.managers.ProjectManager;
+import server.managers.TaskManager;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -26,7 +26,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.List;
 
-public class EntryController extends Application implements EventHandler<ActionEvent> {
+public class Client extends Application implements EventHandler<ActionEvent> {
     private final Stage stage = new Stage();
     TaskManager taskManager = new TaskManager();
     ProjectManager projectManager = new ProjectManager();

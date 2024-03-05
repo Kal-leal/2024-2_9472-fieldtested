@@ -13,11 +13,11 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" stylesheets="" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Server.controllerMethods.ServerRunner">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" stylesheets="" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="server.model.ServerRunner">
     <children>
         <ImageView fitHeight="768.0" fitWidth="1366.0">
             <image>
-                <Image url="@../../res/background.png" />
+                <Image url="@../images/background.png" />
             </image>
         </ImageView>
         <AnchorPane layoutY="-2.0" prefHeight="71.0" prefWidth="1366.0" style="-fx-border-width: 0 0 1 0; -fx-border-color: ffffff;">
@@ -26,7 +26,7 @@
                     <children>
                         <ImageView blendMode="DARKEN" fitHeight="60.0" fitWidth="60.0" layoutX="5.0" layoutY="5.0">
                             <image>
-                                <Image url="@../../res/logoMin.png" />
+                                <Image url="@../images/logoMin.png" />
                             </image>
                         </ImageView>
                         <Text layoutX="68.0" layoutY="45.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="Work">
@@ -262,7 +262,7 @@
                         </HBox>
                                 <HBox prefHeight="38.0" prefWidth="343.0">
                                     <children>
-                                        <TextField fx:id="delete" prefHeight="34.0" prefWidth="195.0" style="-fx-border-color: #000000; -fx-border-width: 0 0 .5 0;" styleClass="newTaskField" stylesheets="@../../res/style.css">
+                                        <TextField fx:id="delete" prefHeight="34.0" prefWidth="195.0" style="-fx-border-color: #000000; -fx-border-width: 0 0 .5 0;" styleClass="newTaskField" stylesheets="@../style.css">
                                             <font>
                                                 <Font name="Arial" size="15.0" />
                                             </font>
@@ -273,7 +273,7 @@
                                                 <Insets left="5.0" right="10.0" />
                                             </HBox.margin>
                                         </TextField>
-                                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#deleteUser" prefHeight="26.0" prefWidth="101.0" text="Delete">
+                                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="101.0" text="Delete">
                                             <HBox.margin>
                                                 <Insets top="6.0" />
                                             </HBox.margin>
@@ -499,12 +499,12 @@
             </Label>
             </children>
         </AnchorPane>
-        <Button fx:id="serverStart" alignment="CENTER" layoutX="619.0" layoutY="103.0" mnemonicParsing="false" onAction="#Start" prefHeight="35.0" prefWidth="130.0" styleClass="createItem" stylesheets="@../../res/style.css" text="Start Server" textFill="#cfcfcf">
+        <Button fx:id="serverStart" alignment="CENTER" layoutX="619.0" layoutY="103.0" mnemonicParsing="false" onAction="#Start" prefHeight="35.0" prefWidth="130.0" styleClass="createItem" stylesheets="@../style.css" text="Start server" textFill="#cfcfcf">
             <font>
                 <Font name="Torus Pro Bold" size="18.0" />
             </font>
         </Button>
-        <Button fx:id="shutdownServer" alignment="CENTER" layoutX="1130.0" layoutY="709.0" mnemonicParsing="false" onAction="#stopServer" prefHeight="36.0" prefWidth="198.0" styleClass="createItem" stylesheets="@../../res/style.css" text="Shutdown Server" textFill="#cfcfcf">
+        <Button fx:id="shutdownServer" alignment="CENTER" layoutX="1130.0" layoutY="709.0" mnemonicParsing="false" onAction="#stopServer" prefHeight="36.0" prefWidth="198.0" styleClass="createItem" stylesheets="@../style.css" text="Shutdown server" textFill="#cfcfcf">
             <font>
                 <Font name="Torus Pro Bold" size="18.0" />
             </font>

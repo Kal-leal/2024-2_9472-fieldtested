@@ -13,16 +13,16 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="540.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.EntryController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="540.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.Client">
    <left>
       <AnchorPane prefHeight="480.0" prefWidth="337.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="51.0" layoutY="146.0" styleClass="entryLabel" stylesheets="@../res/style.css" text="Username or Email">
+            <Label layoutX="51.0" layoutY="146.0" styleClass="entryLabel" stylesheets="@../style.css" text="Username or Email">
                <font>
                   <Font name="Torus Pro SemiBold" size="18.0" />
                </font>
             </Label>
-            <Label layoutX="51.0" layoutY="243.0" styleClass="entryLabel" stylesheets="@../res/style.css" text="Password">
+            <Label layoutX="51.0" layoutY="243.0" styleClass="entryLabel" stylesheets="@../style.css" text="Password">
                <font>
                   <Font name="Torus Pro SemiBold" size="18.0" />
                </font>
@@ -56,7 +56,7 @@
                   <Font name="Arial" size="12.0" />
                </font>
             </Text>
-            <Button fx:id="loginButton" layoutX="51.0" layoutY="349.0" mnemonicParsing="false" onAction="#handle" prefHeight="30.0" prefWidth="240.0" styleClass="entryItem" stylesheets="@../res/style.css" text="Login">
+            <Button fx:id="loginButton" layoutX="51.0" layoutY="349.0" mnemonicParsing="false" onAction="#handle" prefHeight="30.0" prefWidth="240.0" styleClass="entryItem" stylesheets="@../style.css" text="Login">
                <font>
                   <Font name="Arial" size="15.0" />
                </font>
@@ -75,7 +75,7 @@
          <children>
             <ImageView fitHeight="480.0" fitWidth="242.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../res/logo.png" />
+                  <Image url="@../images/logo.png" />
                </image>
             </ImageView>
          </children>

@@ -1,11 +1,11 @@
-package Server.controllerMethods;
-import Server.ProjectManager;
-import Server.UserManager;
+package server.model;
+
+import server.managers.ProjectManager;
+import server.managers.UserManager;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -15,7 +15,6 @@ import java.net.Socket;
 import javafx.concurrent.Task;
 
 public class ServerRunner {
-
     @FXML
     private Button serverStart, shutdownServer;
     @FXML
@@ -103,13 +102,13 @@ public class ServerRunner {
         Platform.runLater(() -> inorActive.setText(text));
     }
 
-    public void deleteUser() {
-    }
-    public void disconnectUser() {
-
-    }
-    public void acceptOrRejectUsers() {
-
-    }
+//    public void deleteUser() {
+//    }
+//    public void disconnectUser() {
+//
+//    }
+//    public void acceptOrRejectUsers() {
+//
+//    }
 
 }

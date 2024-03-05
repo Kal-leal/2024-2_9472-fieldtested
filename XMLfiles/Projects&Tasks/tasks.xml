@@ -1,3 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><tasks>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<tasks>
 
-<task><name>XML Reading</name><description>Fix the server method to read xml file.</description><dueDate>02-22-24</dueDate><projectName>Your Project Name</projectName><member>Back end Programmer</member></task><task><name>Handle Controller</name><description>Fix methods that handle controllers</description><dueDate>02-22-24</dueDate><projectName>Your Project Name</projectName><member>Back end Developers</member></task></tasks>
+    <task>
+        <name>XML Reading</name>
+        <description>Fix the server method to read xml file.</description>
+        <dueDate>02-22-24</dueDate>
+        <projectName>Your Project Name</projectName>
+        <member>Back end Programmer</member>
+    </task>
+    <task>
+        <name>Handle Controller</name>
+        <description>Fix methods that handle controllers</description>
+        <dueDate>02-22-24</dueDate>
+        <projectName>Your Project Name</projectName>
+        <member>Back end Developers</member>
+    </task>
+</tasks>

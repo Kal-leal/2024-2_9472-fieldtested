@@ -1,4 +1,4 @@
-package Server;
+package server.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -179,4 +179,5 @@ public class Model {
             this.password = password;
         }
     }
+
 }

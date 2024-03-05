@@ -77,10 +77,9 @@ public class UserMgmtClientTester {
         String emailOrUsername = scanner.nextLine();
         System.out.print("Enter password: ");
         String password = scanner.nextLine();
-
         writer.println("LOGIN," + emailOrUsername + "," + password);
-
         return true;
+
     }
 
     private static void createAccount(PrintWriter writer, Scanner scanner) {

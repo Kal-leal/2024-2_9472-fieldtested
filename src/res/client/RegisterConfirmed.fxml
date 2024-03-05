@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="150.0" prefWidth="300.0" style="-fx-background-color: EBFFEC; -fx-border-color: Black; -fx-border-width: 2;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.EntryController">
+<AnchorPane prefHeight="150.0" prefWidth="300.0" style="-fx-background-color: EBFFEC; -fx-border-color: Black; -fx-border-width: 2;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.Client">
    <children>
       <Label layoutX="81.0" layoutY="14.0" text="Success!" textFill="GREEN">
          <font>

@@ -1,5 +1,7 @@
-package Server;
+package server.managers;
 
+import server.model.Model;
+import server.model.Project;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;

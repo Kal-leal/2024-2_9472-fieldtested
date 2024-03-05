@@ -1,18 +1,19 @@
-package Server.controllerMethods;
+package server;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.util.Objects;
+import java.io.IOException;
 
 
-public class serverController extends Application {
+public class Server extends Application {
+
 
     @Override
-    public void start (Stage primaryStage) throws Exception {
-    Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("serverDashboard.fxml")));
+    public void start (Stage primaryStage) throws IOException {
+    Parent root = FXMLLoader.load((((getClass().getResource("serverDashboard.fxml")))));
     primaryStage.setTitle("Server Controller");
     primaryStage.setScene(new Scene(root, 1366, 768));
     primaryStage.show();
@@ -21,6 +22,4 @@ public class serverController extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
-
 }

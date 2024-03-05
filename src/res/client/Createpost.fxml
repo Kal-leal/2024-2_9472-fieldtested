@@ -14,11 +14,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.EntryController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.Client">
    <children>
       <ImageView fitHeight="768.0" fitWidth="1366.0">
          <image>
-            <Image url="@../res/background.png" />
+            <Image url="@../images/background.png" />
          </image>
       </ImageView>
       <AnchorPane layoutY="-2.0" prefHeight="71.0" prefWidth="1366.0" style="-fx-border-width: 0 0 1 0; -fx-border-color: ffffff;">
@@ -27,7 +27,7 @@
                <children>
                   <ImageView blendMode="DARKEN" fitHeight="69.0" fitWidth="65.0">
                      <image>
-                        <Image url="@../res/logosymbol.png" />
+                        <Image url="@../images/logosymbol.png" />
                      </image>
                   </ImageView>
                   <Hyperlink layoutX="58.0" layoutY="14.0" style="-fx-border-width: 0 0 0 0;" text="WorkEase" textFill="#21ffae">
@@ -85,7 +85,7 @@
                      <children>
                         <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="17.0" layoutY="10.0">
                            <image>
-                              <Image url="@../res/circle-info-solid.png" />
+                              <Image url="@../images/circle-info-solid.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -94,7 +94,7 @@
                      <children>
                         <ImageView fitHeight="31.0" fitWidth="29.0" layoutX="19.0" layoutY="9.0">
                            <image>
-                              <Image url="@../res/bell-solid.png" />
+                              <Image url="@../images/bell-solid.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -103,7 +103,7 @@
                      <children>
                         <ImageView fitHeight="32.0" fitWidth="30.0" layoutX="20.0" layoutY="9.0">
                            <image>
-                              <Image url="@../res/circle-user-solid.png" />
+                              <Image url="@../images/circle-user-solid.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -316,17 +316,17 @@
                                        <children>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
-                                                <Image url="@../res/comment-dots-solid.png" />
+                                                <Image url="@../images/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="24.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/heart-solid.png" />
+                                                <Image url="@../images/heart-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="148.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/paperclip-solid.png" />
+                                                <Image url="@../images/paperclip-solid.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -383,17 +383,17 @@
                                        <children>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
-                                                <Image url="@../res/comment-dots-solid.png" />
+                                                <Image url="@../images/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="24.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/heart-solid.png" />
+                                                <Image url="@../images/heart-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="148.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/paperclip-solid.png" />
+                                                <Image url="@../images/paperclip-solid.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -450,17 +450,17 @@
                                        <children>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
-                                                <Image url="@../res/comment-dots-solid.png" />
+                                                <Image url="@../images/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="24.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/heart-solid.png" />
+                                                <Image url="@../images/heart-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="148.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/paperclip-solid.png" />
+                                                <Image url="@../images/paperclip-solid.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -519,17 +519,17 @@
                                        <children>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="275.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/comment-dots-solid.png" />
+                                                <Image url="@../images/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="155.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/heart-solid.png" />
+                                                <Image url="@../images/heart-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/paperclip-solid.png" />
+                                                <Image url="@../images/paperclip-solid.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -562,17 +562,17 @@
                                        <children>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/comment-dots-solid.png" />
+                                                <Image url="@../images/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="155.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/heart-solid.png" />
+                                                <Image url="@../images/heart-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/paperclip-solid.png" />
+                                                <Image url="@../images/paperclip-solid.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -605,17 +605,17 @@
                                        <children>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="276.0" layoutY="2.0">
                                              <image>
-                                                <Image url="@../res/comment-dots-solid.png" />
+                                                <Image url="@../images/comment-dots-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="19.0" layoutX="151.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/heart-solid.png" />
+                                                <Image url="@../images/heart-solid.png" />
                                              </image>
                                           </ImageView>
                                           <ImageView fitHeight="22.0" fitWidth="20.0" layoutX="23.0" layoutY="3.0">
                                              <image>
-                                                <Image url="@../res/paperclip-solid.png" />
+                                                <Image url="@../images/paperclip-solid.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -661,7 +661,7 @@
                            <children>
                               <ImageView fitHeight="30.0" fitWidth="29.0" layoutX="14.0" layoutY="8.0">
                                  <image>
-                                    <Image url="@../res/daily-calendar-11034.png" />
+                                    <Image url="@../images/daily-calendar-11034.png" />
                                  </image>
                               </ImageView>
                               <Label layoutX="58.0" layoutY="13.0" text="Calendar" textFill="WHITE">
@@ -684,7 +684,7 @@
                               </Label>
                               <ImageView fitHeight="30.0" fitWidth="29.0" layoutX="18.0" layoutY="8.0">
                                  <image>
-                                    <Image url="@../res/filter-6551.png" />
+                                    <Image url="@../images/filter-6551.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -698,7 +698,7 @@
       <AnchorPane prefHeight="768.0" prefWidth="1366.0" />
       <ImageView fitHeight="768.0" fitWidth="1366.0" opacity="0.6">
          <image>
-            <Image url="@../res/background.png" />
+            <Image url="@../images/background.png" />
          </image>
       </ImageView>
       <VBox layoutX="467.0" layoutY="86.0" prefHeight="525.0" prefWidth="440.0" style="-fx-background-color: #ebe4e7; -fx-background-radius: 20;">
@@ -744,7 +744,7 @@
                <children>
                   <ImageView fitHeight="28.0" fitWidth="28.0">
                      <image>
-                        <Image url="@../res/Upload.png" />
+                        <Image url="@../images/Upload.png" />
                      </image>
                      <HBox.margin>
                         <Insets bottom="5.0" left="10.0" right="10.0" top="10.0" />
@@ -752,7 +752,7 @@
                   </ImageView>
                   <ImageView fitHeight="25.0" fitWidth="25.0">
                      <image>
-                        <Image url="@../res/gif.png" />
+                        <Image url="@../images/gif.png" />
                      </image>
                      <HBox.margin>
                         <Insets bottom="5.0" right="10.0" top="10.0" />
@@ -760,7 +760,7 @@
                   </ImageView>
                   <ImageView fitHeight="24.0" fitWidth="29.0">
                      <image>
-                        <Image url="@../res/requirement.png" />
+                        <Image url="@../images/requirement.png" />
                      </image>
                      <HBox.margin>
                         <Insets bottom="5.0" right="10.0" top="10.0" />
@@ -768,7 +768,7 @@
                   </ImageView>
                   <ImageView fitHeight="23.0" fitWidth="23.0">
                      <image>
-                        <Image url="@../res/happiness.png" />
+                        <Image url="@../images/happiness.png" />
                      </image>
                      <HBox.margin>
                         <Insets bottom="5.0" right="10.0" top="10.0" />
@@ -776,7 +776,7 @@
                   </ImageView>
                   <ImageView fitHeight="24.0" fitWidth="24.0">
                      <image>
-                        <Image url="@../res/calendar.png" />
+                        <Image url="@../images/calendar.png" />
                      </image>
                      <HBox.margin>
                         <Insets bottom="5.0" right="10.0" top="10.0" />
@@ -784,7 +784,7 @@
                   </ImageView>
                   <ImageView fitHeight="26.0" fitWidth="26.0">
                      <image>
-                        <Image url="@../res/location.png" />
+                        <Image url="@../images/location.png" />
                      </image>
                      <HBox.margin>
                         <Insets bottom="5.0" right="10.0" top="10.0" />

@@ -1,4 +1,4 @@
-package Server;
+package server.model;
 
 import java.util.List;
 

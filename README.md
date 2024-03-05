@@ -7,7 +7,7 @@ The Project Management Tool is designed to provide an integrated platform for co
 ## Key Features
 * User Management
     - Unique logins for each team member
-    - Server-managed user accounts, ensuring secure and efficient administration.
+    - server-managed user accounts, ensuring secure and efficient administration.
 * Project Planning and Execution
     - Create projects with detailed descriptions, goals, and timelines
     - Define and assign tasks and milestones within each project
